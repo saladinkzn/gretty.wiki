@@ -15,12 +15,12 @@ task('myJettyRun', type: GrettyStartTask) {
   servicePort = 9900
   statusPort = 9901
   contextPath = '/myWebApp'
-  inplaceResourceBase = "${project.buildDir}/inplaceWebapp"
-  warResourceBase = project.tasks.war.archivePath
-  initParameters = [:]
-  realmInfo = null // RealmInfo class
-  jettyXml = 'jetty.xml'
-  jettyEnvXml = 'jetty-env.xml'
+  initParameter 'param1', 'buildTimeEvaluationParameter'
+  initParameter 'param2', { 'lazyEvaluationParameter' }
+  realm 'auth'
+  realmConfigFile 'WEB-INF/jetty-realm.properties'
+  jettyXmlFile = 'jetty.xml'
+  jettyEnvXmlFile = 'jetty-env.xml'
   onStart {
     println 'Jetty start'
   }
@@ -46,6 +46,8 @@ task('myJettyRun', type: GrettyStartTask) {
   logDir = "${System.getProperty('user.home')}/logs"
   jvmArgs = []
   classPath = null // URL list, defaults to project's runtime classpath
+  inplaceResourceBase = "${project.buildDir}/inplaceWebapp"
+  warResourceBase = project.tasks.war.archivePath
   ExecutorService executorService
 }
 ```
@@ -87,8 +89,6 @@ as /web-app/servlet/init-param element in "web.xml". You can specify more than o
 * `onStart` defines closure to be called just before jetty server is started.
 <a name="onStop"></a>
 * `onStop` defines closure to be called just after jetty server is stopped.
-<a name="overlay"></a>
-* `overlay` defines another project as WAR overlay source. See more information in chapter [WAR Overlays](War-overlays).
 <a name="scanInterval"></a>
 * `scanInterval` defines hot-deployment scan interval, in seconds. See more information in chapter [Hot deployment](Hot-deployment).
 <a name="scanDir"></a>
@@ -115,6 +115,11 @@ as /web-app/servlet/init-param element in "web.xml". You can specify more than o
 * `integrationTestTask` defines name of existing gradle task, which gretty "encloses" with jetty start/stop. See more information in chapter [Integration tests support](Integration-tests-support).
 <a name="jvmargs"></a>
 * `jvmArgs` defines the JVM arguments which will be passed to the Jetty process when it starts. 
+<a name="classPath"></a>
+* `classPath` defines a list of URLs which will be passed as classpath to the Jetty process. Default is project's runtime classpath.
+<a name="inplaceResourceBase"></a>
+* `inplaceResourceBase` defines a directory to be used for inplace web-app (i.e. when `inplace == true`). Default is `"${project.buildDir}/inplaceWebapp"`.
+* `warResourceBase` defines a WAR file to be used for WAR web-app (i.e. when `inplace == false`). Default is `project.ext.finalWarPath ?: project.tasks.war.archivePath`.
 
 GrettyStartTask workflow is illustrated by the following state diagram:
 
