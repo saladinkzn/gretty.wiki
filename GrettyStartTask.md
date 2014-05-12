@@ -66,7 +66,7 @@ The following 4 boolean properties specify "mode" of GrettyStartTask:
   - when true, Gretty does not instruct Jetty to stop and does not wait for Jetty to finish. Instead, Jetty process is still running and Gradle proceeds with normal execution of tasks, which allows to implement integration tests. 
   - when false, Gretty always waits for Jetty process to finish.
 
-Other properties have the same meaning as respective properties in [gretty configuration(Configuration). When they are not specified, they are copied from gretty configuration.
+Other properties have the same meaning as respective properties in [gretty configuration](Configuration). When they are not specified, they are copied from gretty configuration.
 
 GrettyStartTask workflow is illustrated by the following state diagram:
 
