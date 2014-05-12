@@ -64,60 +64,55 @@ task('myJettyRun', type: GrettyStartTask) {
   - when true, Gretty does not instruct Jetty to stop and does not wait for Jetty to finish. Instead, Jetty process is still running and Gradle proceeds with normal execution of tasks, which allows to implement integration tests. 
   - when false, Gretty always waits for Jetty process to finish.
 <a name="port"></a>
-* `port` defines TCP-port used by Jetty for incoming HTTP-requests.
+* `port` defines TCP-port used by Jetty for incoming HTTP-requests. Default value is 8080.
 <a name="servicePort"></a>
-* `servicePort` defines TCP-port used by Gretty to send commands to Jetty process.
+* `servicePort` defines TCP-port used by Gretty to send commands to Jetty process. Default value is 9900.
 <a name="statusPort"></a>
-* `statusPort` defines TCP-port used by Jetty process to send status to Gretty.
+* `statusPort` defines TCP-port used by Jetty process to send status to Gretty. Default value is 9901.
 <a name="contextPath"></a>
 * `contextPath` defines context path for the web-application (defaults to project name). "contextPath" affects only jettyRun[War][Debug], jettyStart[War][Debug] tasks. If you assemble WAR file and deploy it
 to some other servlet container, you'll have to define context path by means of that container.
-* `inplaceResourceBase` defines folder to be used for inplace web-application (defaults to "${project.buildDir}/inplaceWebapp").
-* `warResourceBase` defines folder to be used for WAR web-application (defaults to project.tasks.war.archivePath).
 <a name="initParameter"></a>
 * `initParameter` defines web-application initialization parameter. It has the same meaning/effect, 
 as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter.
-
+<a name="realm"></a>
+* `realm` defines security realm for the given web-application. See more information in chapter [Security Realms](Security-realms).
+<a name="realmConfigFile"></a>
+* `realmConfigFile` defines properties file, containing security realm properties. See more information in chapter [Security Realms](Security-realms).
 <a name="jettyXmlFile"></a>
 * `jettyXmlFile` defines name and/or location of "jetty.xml" file. See more information in chapter [jetty.xml support](jetty.xml-support).
-
 <a name="jettyEnvXmlFile"></a>
 * `jettyEnvXmlFile` defines name and/or location of "jetty-env.xml" file. See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
-
-* `realm` defines security realm for the given web-application. See more information in chapter [Security Realms](Security-realms).
-
-* `realmConfigFile` defines properties file, containing security realm properties. See more information in chapter [Security Realms](Security-realms).
-
+<a name="onStart"></a>
 * `onStart` defines closure to be called just before jetty server is started.
-
+<a name="onStop"></a>
 * `onStop` defines closure to be called just after jetty server is stopped.
-
+<a name="overlay"></a>
 * `overlay` defines another project as WAR overlay source. See more information in chapter [WAR Overlays](War-overlays).
-
+<a name="scanInterval"></a>
 * `scanInterval` defines hot-deployment scan interval, in seconds. See more information in chapter [Hot deployment](Hot-deployment).
-
+<a name="scanDir"></a>
 * `scanDir` defines one or more directories, scanned by hot-deployment. See more information in chapter [Hot deployment](Hot-deployment).
-
+<a name="onScan"></a>
 * `onScan` defines closure to be called on hot-deployment scan. See more information in chapter [Hot deployment](Hot-deployment).
-
+<a name="onScanFilesChanged"></a>
 * `onScanFilesChanged` defines closure to be called whenever hot-deployment detects that files or folders were changed. See more information in chapter [Hot deployment](Hot-deployment).
-
+<a name="fastReload"></a>
 * `fastReload` defines which folders are to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp. See more information in chapter [Fast reload](Fast-reload).
-
+<a name="logbackConfigFile"></a>
 * `logbackConfigFile` defines the absolute or relative path to logback configuration file (.groovy or .xml). See more information in chapter [Logging](Logging).
-
+<a name="loggingLevel"></a>
 * `loggingLevel` defines slf4j logging-level for jetty process. See more information in chapter [Logging](Logging).
-
+<a name="consoleLogEnabled"></a>
 * `consoleLogEnabled` defines, whether log messages are written to the terminal. See more information in chapter [Logging](Logging).
-
+<a name="fileLogEnabled"></a>
 * `fileLogEnabled` defines, whether log messages are written to the log-file. See more information in chapter [Logging](Logging).
-
+<a name="logFileName"></a>
 * `logFileName` defines log file name (without path). See more information in chapter [Logging](Logging).
-
+<a name="logDir"></a>
 * `logDir` defines directory, where log file is created. See more information in chapter [Logging](Logging).
-
+<a name="integrationTestTask"></a>
 * `integrationTestTask` defines name of existing gradle task, which gretty "encloses" with jetty start/stop. See more information in chapter [Integration tests support](Integration-tests-support).
-
 <a name="jvmargs"></a>
 * `jvmArgs` defines the JVM arguments which will be passed to the Jetty process when it starts. 
 
