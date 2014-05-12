@@ -1,4 +1,4 @@
-Sends a service command to the specified port.
+This is task class you can instantiate and configure in your gradle scripts. Many standard Gretty tasks are actually instances of this class.
 
 ### Syntax
 
