@@ -59,15 +59,15 @@ to some other servlet container, you'll have to define context path by means of 
 * `initParameter` defines web-application initialization parameter. It has the same meaning/effect, 
 as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter.
 
+* `realm` defines security realm for the given web-application. See more information in chapter [Security Realms](Security-realms).
+
+* `realmConfigFile` defines properties file, containing security realm properties. See more information in chapter [Security Realms](Security-realms).
+
 <a name="jettyXmlFile"></a>
 * `jettyXmlFile` defines name and/or location of "jetty.xml" file. See more information in chapter [jetty.xml support](jetty.xml-support).
 
 <a name="jettyEnvXmlFile"></a>
 * `jettyEnvXmlFile` defines name and/or location of "jetty-env.xml" file. See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
-
-* `realm` defines security realm for the given web-application. See more information in chapter [Security Realms](Security-realms).
-
-* `realmConfigFile` defines properties file, containing security realm properties. See more information in chapter [Security Realms](Security-realms).
 
 * `onStart` defines closure to be called just before jetty server is started.
 
