@@ -23,8 +23,8 @@ to find corresponding existing file in the following directories:
 - `"$project.webAppDir/WEB-INF"`
 - `"$project.buildDir/classes"`
 - `"$project.buildDir/resources"`
-- `"$JETTY_HOME/etc"`
 - recursively in all abovementioned folders of the overlay sources (if any)
+- `"$JETTY_HOME/etc"`
 
 Gretty sources contain example programs demonstrating support of "jetty.xml" at work:
 - [testJettyXml7](https://github.com/akhikhl/gretty/tree/master/examples/testJettyXml7)
