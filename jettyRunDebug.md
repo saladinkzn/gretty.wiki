@@ -17,4 +17,8 @@ gradle jettyRunDebug
 
 Note that this task does not depend on "war" task, nor does it use "war"-file.
 
+jettyRunDebug workflow is illustrated by the following state diagram:
+
+![jettyRunDebug_StateDiagram.svg](http://akhikhl.github.io/gretty/media/jettyRunDebug_StateDiagram.svg "jettyRun Diagram")
+
 See also: [Debugger support](Debugger-support).
