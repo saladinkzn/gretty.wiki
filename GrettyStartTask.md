@@ -13,6 +13,7 @@ task('myJettyRun', type: GrettyStartTask) {
   integrationTest = false
   port = 8080
   servicePort = 9900
+  statusPort = 9901
   contextPath = '/myWebApp'
   inplaceResourceBase = "${project.buildDir}/inplaceWebapp"
   warResourceBase = project.tasks.war.archivePath
@@ -43,7 +44,6 @@ task('myJettyRun', type: GrettyStartTask) {
   fileLogEnabled = true
   logFileName = project.name
   logDir = "${System.getProperty('user.home')}/logs"
-  integrationTestStatusPort = 9901
   jvmArgs = []
   classPath = null // URL list, defaults to project's runtime classpath
 }
