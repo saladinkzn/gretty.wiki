@@ -1,4 +1,6 @@
-Welcome to the gretty wiki!
+![logo](http://akhikhl.github.io/gretty/media/gretty_logo.png "gretty logo")
+
+Welcome to Gretty wiki!
 
 * [Main features](Main-features)
 * [Usage](Usage)
