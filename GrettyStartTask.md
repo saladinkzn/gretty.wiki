@@ -52,18 +52,18 @@ task('myJettyRun', type: GrettyStartTask) {
 
 Attention: all task properties are optional. 
 
-The following 4 boolean properties specify "mode" of GrettyStartTask:
-* `inplace` (default true)
+The following properties specify "mode" of GrettyStartTask:
+* `inplace` - boolean, default true.
   - when true, Gretty starts web-app without WAR-file, directly against compiled classes and resources in buildDir. 
   - when false, Gretty builds and starts web-app as WAR-file.
-* `interactive` (default true)
+* `interactive` - boolean, default true.
   - when true, Gretty starts web-app and then waits for user keypress. When user presses a key, Gretty stops web-app and Gradle continues normal execution of tasks. 
   - when false, Gretty does not instruct Jetty to stop and simply waits for it to finish. It is assumed that Jetty is stopped from another process, presumably via `gradle jettyStop` or similar. Upon Jetty finish, Gretty stops waiting and Gradle continues normal execution of tasks.
   Attention: `interactive` has no effect, when `integrationTest` is true.
-* `debug` (default false)
+* `debug` - boolean, default false.
   - when true, Gretty starts web-app in suspended mode and listens on port 5005. It is expected that a debugger (IDE) sends debugging instructions over this port. 
   - when false, Gretty starts web-app normally, without debugging.
-* `integrationTest` (default false)
+* `integrationTest` - boolean, default false.
   - when true, Gretty does not instruct Jetty to stop and does not wait for Jetty to finish. Instead, Jetty process is still running and Gradle proceeds with normal execution of tasks, which allows to implement integration tests. 
   - when false, Gretty always waits for Jetty process to finish.
 
