@@ -3,7 +3,6 @@ Sends a service command to the specified port.
 **Syntax:**
 
 ```groovy
-```groovy
 import org.akhikhl.gretty.GrettyStartTask
 // ...
 task('myJettyStop', type: GrettyServiceTask) {
