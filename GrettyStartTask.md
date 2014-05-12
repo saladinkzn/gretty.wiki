@@ -78,11 +78,14 @@ task('myJettyRun', type: GrettyStartTask) {
 * `contextPath` - string, optional, default is [project.gretty.contextPath](Configuration#contextPath).
   Defines context path for the web-application. "contextPath" affects only jettyRun[War][Debug], jettyStart[War][Debug] tasks. If you assemble WAR file and deploy it to some servlet container, you'll have to define context path by means of that container.
 <a name="initParameter"></a>
-* `initParameter` - function(String key, String value), optional, multiple. Defines web-application initialization parameter(s). It has the same meaning/effect as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter. When initParameter is not called, GrettyStartTask copies and uses [project.gretty.initParameters](Configuration#initParameter).
+* `initParameter` - function(String key, String value), optional, multiple. 
+  Defines web-application initialization parameter(s). It has the same meaning/effect as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter. When initParameter is not called, GrettyStartTask borrows init-parameters from gretty configuration.
 <a name="realm"></a>
-* `realm` defines security realm for the given web-application. See more information in chapter [Security Realms](Security-realms).
+* `realm` - string, optional. 
+  Defines security realm for the given web-application. When not specified, GrettyStartTask borrows realm definition from gretty configuration. See more information in chapter [Security Realms](Security-realms). 
 <a name="realmConfigFile"></a>
-* `realmConfigFile` defines properties file, containing security realm properties. See more information in chapter [Security Realms](Security-realms).
+* `realmConfigFile` - string or java.io.File, optional.
+  Defines properties file, containing security realm properties. When realmConfigFile is relative, Gretty tries to resolve it against project.webAppDir. When not specified, GrettyStartTask borrows realm definition from gretty configuration. See more information in chapter [Security Realms](Security-realms).
 <a name="jettyXmlFile"></a>
 * `jettyXmlFile` defines name and/or location of "jetty.xml" file. See more information in chapter [jetty.xml support](jetty.xml-support).
 <a name="jettyEnvXmlFile"></a>
