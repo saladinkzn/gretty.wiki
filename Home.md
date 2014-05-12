@@ -35,4 +35,4 @@ Welcome to the gretty wiki!
 * [Web fragments support](Web-fragments-support)
 * [Integration tests support](Integration-tests-support)
 * [Publishing gretty to sonatype and bintray](Publishing-gretty-to-sonatype-and-bintray)
-* [Copyright and License](Copyright-and-license)
+
