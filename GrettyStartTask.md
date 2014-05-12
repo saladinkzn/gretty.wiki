@@ -1,4 +1,4 @@
-Starts jetty in the specified mode with the specified parameters.
+This is task class you can instantiate and configure in your gradle scripts. Many standard Gretty tasks are actually instances of this class.
 
 ### Syntax
 
