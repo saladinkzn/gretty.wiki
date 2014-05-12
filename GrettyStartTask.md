@@ -46,6 +46,7 @@ task('myJettyRun', type: GrettyStartTask) {
   logDir = "${System.getProperty('user.home')}/logs"
   jvmArgs = []
   classPath = null // URL list, defaults to project's runtime classpath
+  ExecutorService executorService
 }
 ```
 
