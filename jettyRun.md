@@ -1,10 +1,10 @@
-**Syntax:**
+### Syntax
 
 ```shell
 gradle jettyRun
 ```
 
-**Effect:**
+### Effects
 
 1. The web-application gets compiled (if it's not up-to-date).
 2. Embedded jetty starts in separate java process against compiled classes and their dependencies and listens for HTTP-requests on [port](Configuration#port) (default 8080).
@@ -15,6 +15,6 @@ gradle jettyRun
 
 Note that this task does not depend on "war" task, nor does it use "war"-file.
 
-jettyRun workflow is illustrated by the following state diagram:
+### Workflow
 
 ![jettyRun_StateDiagram.svg](http://akhikhl.github.io/gretty/media/jettyRun_StateDiagram.svg "jettyRun Diagram")
