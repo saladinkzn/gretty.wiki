@@ -1,7 +1,6 @@
 Welcome to the gretty wiki!
 
 * [Main features](Main-features)
-* [What's new](Whats-new)
 * [Usage](Usage)
 * [Switching between jetty and servlet-API versions](Switching-between-Jetty-and-servlet-API-versions)
 * Supported tasks
