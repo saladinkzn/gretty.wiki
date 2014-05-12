@@ -15,4 +15,8 @@ gradle jettyRunWarDebug
 6. Gretty waits for jetty process to complete.
 7. Gradle script continues normal execution of tasks.
 
+jettyRunWarDebug workflow is illustrated by the following state diagram:
+
+![jettyRunWarDebug_StateDiagram.svg](http://akhikhl.github.io/gretty/media/jettyRunWarDebug_StateDiagram.svg "jettyRunDebug Diagram")
+
 See also: [Debugger support](#debugger-support).
