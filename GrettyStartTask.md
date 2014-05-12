@@ -45,7 +45,7 @@ task('myJettyRun', type: GrettyStartTask) {
   logDir = "${System.getProperty('user.home')}/logs"
   integrationTestStatusPort = 9901
   jvmArgs = []
-  classPath = null // defaults to project's runtime classpath
+  classPath = null // URL list, defaults to project's runtime classpath
 }
 ```
 
