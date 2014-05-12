@@ -35,7 +35,7 @@ gretty {
   loggingLevel = 'INFO'
   consoleLogEnabled = true
   fileLogEnabled = true
-  logFileName = project.name
+  logFileName = "${project.name}.log"
   logDir = "${System.getProperty('user.home')}/logs"
   integrationTestTask = 'integrationTest'
   jvmArgs = ['-Xms256m', '-Xmx512m']
@@ -74,34 +74,66 @@ gretty {
   Defines name and/or location of "jetty-env.xml" file.<br>
   See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
 <a name="onStart"></a>
-* `onStart` defines closure to be called just before jetty server is started.
+* `onStart` - function(Closure), optional, multiple.<br>
+  Defines closure to be called just before jetty server is started. 
 <a name="onStop"></a>
-* `onStop` defines closure to be called just after jetty server is stopped.
+* `onStop` - function(Closure), optional, multiple.<br>
+  Defines closure to be called just after jetty server is stopped.
 <a name="overlay"></a>
-* `overlay` defines another project as WAR overlay source. See more information in chapter [WAR Overlays](War-overlays).
+* `overlay` - string, optional, multiple.<br>
+  Defines another project as WAR overlay source.<br>
+  See more information in chapter [WAR Overlays](War-overlays).
 <a name="scanInterval"></a>
-* `scanInterval` defines hot-deployment scan interval, in seconds. See more information in chapter [Hot deployment](Hot-deployment).
+* `scanInterval` - integer, optional, default is zero.<br>
+  Defines hot-deployment scan interval, in seconds.<br>
+  See more information in chapter [Hot deployment](Hot-deployment).
 <a name="scanDir"></a>
-* `scanDir` defines one or more directories, scanned by hot-deployment. See more information in chapter [Hot deployment](Hot-deployment).
+* `scanDir` - function(String) or function(java.io.File), optional, multiple.<br>
+  Adds a directory to the list of directories scanned by hot-deployment.<br>
+  See more information in chapter [Hot deployment](Hot-deployment).
 <a name="onScan"></a>
-* `onScan` defines closure to be called on hot-deployment scan. See more information in chapter [Hot deployment](Hot-deployment).
+* `onScan` - function(Closure), optional, multiple.<br>
+  Defines closure to be called on hot-deployment scan.<br>
+  See more information in chapter [Hot deployment](Hot-deployment).
 <a name="onScanFilesChanged"></a>
-* `onScanFilesChanged` defines closure to be called whenever hot-deployment detects that files or folders were changed. See more information in chapter [Hot deployment](Hot-deployment).
+* `onScanFilesChanged` - function(Closure), optional, multiple.<br>
+  Defines closure to be called whenever hot-deployment detects that files or folders were changed.<br>
+  See more information in chapter [Hot deployment](Hot-deployment).
 <a name="fastReload"></a>
-* `fastReload` defines which folders are to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp. See more information in chapter [Fast reload](Fast-reload).
+* `fastReload` - boolean or function(String) or function(java.io.File) or function(Map), optional, multiple.<br>
+  Defines which folders are to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp.
+  - when boolean, enables/disables fast-reload of project.webAppDir.
+  - when function(String) or function(java.io.File), enables fast-reload and adds the specified directory or file to fast-reloaded resources.
+  - when function(Map), enables fast-reload and adds the specified directory to fast-reloaded resources, with additional specification of `pattern` and `excludesPattern` to fine-tune fast-reloading.<br>
+  See more information in chapter [Fast reload](Fast-reload).
 <a name="logbackConfigFile"></a>
-* `logbackConfigFile` defines the absolute or relative path to logback configuration file (.groovy or .xml). See more information in chapter [Logging](Logging).
+* `logbackConfigFile` - string, optional.<br>
+  Defines the absolute or relative path to logback configuration file (.groovy or .xml).<br>
+  See more information in chapter [Logging](Logging).
 <a name="loggingLevel"></a>
-* `loggingLevel` defines slf4j logging-level for jetty process. See more information in chapter [Logging](Logging).
+* `loggingLevel` - string, optional, default is 'INFO'.<br>
+  Defines slf4j logging-level for jetty process.<br>
+  See more information in chapter [Logging](Logging).
 <a name="consoleLogEnabled"></a>
-* `consoleLogEnabled` defines, whether log messages are written to the terminal. See more information in chapter [Logging](Logging).
+* `consoleLogEnabled` - boolean, optional, default is true.<br>
+  Defines, whether log messages are written to the terminal.<br>
+  See more information in chapter [Logging](Logging).
 <a name="fileLogEnabled"></a>
-* `fileLogEnabled` defines, whether log messages are written to the log-file. See more information in chapter [Logging](Logging).
+* `fileLogEnabled` - boolean, optional, default is true.<br>
+  Defines, whether log messages are written to the log-file.<br>
+  See more information in chapter [Logging](Logging).
 <a name="logFileName"></a>
-* `logFileName` defines log file name (without path). See more information in chapter [Logging](Logging).
+* `logFileName` - string, optional, default is `"${project.name}.log"`.<br>
+  Defines log file name (without path).<br>
+  See more information in chapter [Logging](Logging).
 <a name="logDir"></a>
-* `logDir` defines directory, where log file is created. See more information in chapter [Logging](Logging).
+* `logDir` - string, optional, default is `"${System.getProperty('user.home')}/logs"`.<br>
+  Defines directory, where log file is created.<br>
+  See more information in chapter [Logging](Logging).
 <a name="integrationTestTask"></a>
-* `integrationTestTask` defines name of existing gradle task, which gretty "encloses" with jetty start/stop. See more information in chapter [Integration tests support](Integration-tests-support).
+* `integrationTestTask` - string, optional.<br>
+  Defines name of existing gradle task, which gretty "encloses" with jetty start/stop.<br>
+  See more information in chapter [Integration tests support](Integration-tests-support).
 <a name="jvmargs"></a>
-* `jvmArgs` defines the JVM arguments which will be passed to the Jetty process when it starts. 
+* `jvmArgs` - List<String>, optional.<br>
+  Defines JVM arguments for Jetty process.
