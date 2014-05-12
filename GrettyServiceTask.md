@@ -13,7 +13,7 @@ task('myJettyStop', type: GrettyServiceTask) {
 
 * `command` - string, required.<br>
   Defines a string to send to `servicePort` when task is executed.
-* `servicePort` - number, optional, default is [project.gretty.servicePort](Configuration#servicePort).<br>
-  Defines to which port a command is to be sent.
+* `servicePort` - integer, optional, default is [project.gretty.servicePort](Configuration#servicePort).<br>
+  Defines TCP-port to which a command is sent.
 
   
