@@ -112,32 +112,44 @@ task('myJettyRun', type: GrettyStartTask) {
   Defines closure to be called whenever hot-deployment detects that files or folders were changed. See more information in chapter [Hot deployment](Hot-deployment).
 <a name="fastReload"></a>
 * `fastReload` - boolean or function(String) or function(java.io.File) or function(Map), optional, multiple. 
-  - when boolean, enables/disables fast-reload of the default directories.
-  Defines which folders are to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp. See more information in chapter [Fast reload](Fast-reload).
+  Defines which folders are to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp.
+  - when boolean, enables/disables fast-reload of project.webAppDir.
+  - when function(String) or function(java.io.File), enables fast-reload and adds the specified directory or file to fast-reloaded resources.
+  - when function(Map), enables fast-reload and adds the specified directory to fast-reloaded resources, with additional specification of `pattern` and `excludesPattern` to fine-tune fast-reloading.
+  See more information in chapter [Fast reload](Fast-reload).
 <a name="logbackConfigFile"></a>
-* `logbackConfigFile` defines the absolute or relative path to logback configuration file (.groovy or .xml). See more information in chapter [Logging](Logging).
+* `logbackConfigFile` - string, optional, default is [project.gretty.logbackConfigFile](Configuration#logbackConfigFile).
+  Defines the absolute or relative path to logback configuration file (.groovy or .xml). See more information in chapter [Logging](Logging).
 <a name="loggingLevel"></a>
-* `loggingLevel` defines slf4j logging-level for jetty process. See more information in chapter [Logging](Logging).
+* `loggingLevel` - string, optional, default is [project.gretty.loggingLevel](Configuration#loggingLevel).
+  Defines slf4j logging-level for jetty process. See more information in chapter [Logging](Logging).
 <a name="consoleLogEnabled"></a>
-* `consoleLogEnabled` defines, whether log messages are written to the terminal. See more information in chapter [Logging](Logging).
+* `consoleLogEnabled` - boolean, optional, default is [project.gretty.consoleLogEnabled](Configuration#consoleLogEnabled).
+  Defines, whether log messages are written to the terminal. See more information in chapter [Logging](Logging).
 <a name="fileLogEnabled"></a>
-* `fileLogEnabled` defines, whether log messages are written to the log-file. See more information in chapter [Logging](Logging).
+* `fileLogEnabled` - boolean, optional, default is [project.gretty.fileLogEnabled](Configuration#fileLogEnabled).
+  Defines, whether log messages are written to the log-file. See more information in chapter [Logging](Logging).
 <a name="logFileName"></a>
-* `logFileName` defines log file name (without path). See more information in chapter [Logging](Logging).
+* `logFileName` - string, optional, default is [project.gretty.logFileName](Configuration#logFileName).
+  Defines log file name (without path). See more information in chapter [Logging](Logging).
 <a name="logDir"></a>
-* `logDir` defines directory, where log file is created. See more information in chapter [Logging](Logging).
-<a name="integrationTestTask"></a>
-* `integrationTestTask` defines name of existing gradle task, which gretty "encloses" with jetty start/stop. See more information in chapter [Integration tests support](Integration-tests-support).
+* `logDir` - string, optional, default is [project.gretty.logDir](Configuration#logDir).
+  Defines directory, where log file is created. See more information in chapter [Logging](Logging).
 <a name="jvmargs"></a>
-* `jvmArgs` defines the JVM arguments which will be passed to the Jetty process when it starts. 
+* `jvmArgs` - List<String>, optional, default is [project.gretty.jvmArgs](Configuration#jvmArgs).
+  Defines JVM arguments for Jetty process.
 <a name="classPath"></a>
-* `classPath` defines a list of URLs which will be passed as classpath to the Jetty process. Default is project's runtime classpath.
+* `classPath` - List<URL>, optional, default is project's runtime classpath.
+  Defines a classpath for Jetty process. 
 <a name="inplaceResourceBase"></a>
-* `inplaceResourceBase` defines a directory to be used for inplace web-app (i.e. when `inplace == true`). Default is `"${project.buildDir}/inplaceWebapp"`.
+* `inplaceResourceBase` - string, optional, default is `"${project.buildDir}/inplaceWebapp"`.
+  Defines a directory to be used for inplace web-app (i.e. when `inplace == true`).
 <a name="warResourceBase"></a>
-* `warResourceBase` defines a WAR file to be used for WAR web-app (i.e. when `inplace == false`). Default is `project.ext.finalWarPath ?: project.tasks.war.archivePath`.
+* `warResourceBase` - string, optional, default is `project.ext.finalWarPath ?: project.tasks.war.archivePath`.
+  Defines a WAR file to be used for WAR web-app (i.e. when `inplace == false`).
 <a name="executorService"></a>
-* `executorService` defines an ExecutorService to be used for asynchronous communication to Jetty process. Default is `project.ext.executorService ?: Executors.newSingleThreadExecutor()`.
+* `executorService` - java.util.concurrent.ExecutorService, optional, default is `project.ext.executorService ?: Executors.newSingleThreadExecutor()`. 
+  Defines an ExecutorService to be used for asynchronous communication to Jetty process. 
 
 GrettyStartTask workflow is illustrated by the following state diagram:
 
