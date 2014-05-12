@@ -7,7 +7,6 @@ import org.akhikhl.gretty.GrettyStartTask
 // ...
 task('myJettyRun', type: GrettyStartTask) {
   dependsOn { tasks.prepareInplaceWebApp }
-  autoStart = true
   inplace = true
   interactive = true
   debug = false
