@@ -18,4 +18,4 @@ When you run `gradle integrationTest` from command-line, Gretty starts Jetty bef
 
 ![integrationTest_StateDiagram.svg](http://akhikhl.github.io/gretty/media/integrationTest_StateDiagram.svg "integrationTest Diagram")
 
-See also: tasks [jettyBeforeIntegrationTest](jettybeforeintegrationtest) and [jettyAfterIntegrationTest](jettyafterintegrationtest).
+See also: [jettyBeforeIntegrationTest task](jettyBeforeIntegrationTest-task) and [jettyAfterIntegrationTest task](jettyAfterIntegrationTest-task).

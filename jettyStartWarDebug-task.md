@@ -17,6 +17,6 @@ gradle jettyStartWarDebug
 
 ![jettyStartWarDebug_StateDiagram.svg](http://akhikhl.github.io/gretty/media/jettyStartWarDebug_StateDiagram.svg "jettyStartWarDebug Diagram")
 
-See also: tasks [jettyStop](jettystop) and [jettyRestart](jettyRestart).
+See also: [jettyStop task](jettyStop-task) and [jettyRestart task](jettyRestart-task).
 
 See also: [Debugger support](Debugger-support).

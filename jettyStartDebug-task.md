@@ -21,6 +21,6 @@ Note that this task does not stop Jetty. It is assumed that another gradle proce
 
 ![jettyStartDebug_StateDiagram.svg](http://akhikhl.github.io/gretty/media/jettyStartDebug_StateDiagram.svg "jettyStartDebug Diagram")
 
-See also: tasks [jettyStop](jettystop) and [jettyRestart](jettyRestart).
+See also: [jettyStop task](jettyStop-task) and [jettyRestart task](jettyRestart-task).
 
 See also: [Debugger support](Debugger-support).
