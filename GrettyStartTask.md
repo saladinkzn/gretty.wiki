@@ -55,4 +55,4 @@ they are borrowed from [gretty configuration](#configuration).
 
 GrettyStartTask workflow is represented by the following state diagram:
 
-![GrettyStartTask_StateDiagram.svg](media/GrettyStartTask_StateDiagram.svg "GrettyStartTask Diagram")
+![GrettyStartTask_StateDiagram.svg](http://akhikhl.github.io/gretty/media/GrettyStartTask_StateDiagram.svg "GrettyStartTask Diagram")
