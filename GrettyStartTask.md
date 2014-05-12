@@ -79,31 +79,41 @@ task('myJettyRun', type: GrettyStartTask) {
   Defines context path for the web-application. "contextPath" affects only jettyRun[War][Debug], jettyStart[War][Debug] tasks. If you assemble WAR file and deploy it to some servlet container, you'll have to define context path by means of that container.
 <a name="initParameter"></a>
 * `initParameter` - function(String key, String value), optional, multiple. 
-  Defines web-application initialization parameter(s). It has the same meaning/effect as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter. When initParameter is not called, GrettyStartTask borrows init-parameters from gretty configuration.
+  Defines web-application initialization parameter(s). It has the same meaning/effect as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter. When initParameter was not called, GrettyStartTask borrows init-parameters from gretty configuration.
 <a name="realm"></a>
-* `realm` - string, optional. 
+* `realm` - string, optional.
   Defines security realm for the given web-application. When not specified, GrettyStartTask borrows realm definition from gretty configuration. See more information in chapter [Security Realms](Security-realms). 
 <a name="realmConfigFile"></a>
 * `realmConfigFile` - string or java.io.File, optional.
   Defines properties file, containing security realm properties. When realmConfigFile is relative, Gretty tries to resolve it against project.webAppDir. When not specified, GrettyStartTask borrows realm definition from gretty configuration. See more information in chapter [Security Realms](Security-realms).
 <a name="jettyXmlFile"></a>
-* `jettyXmlFile` defines name and/or location of "jetty.xml" file. See more information in chapter [jetty.xml support](jetty.xml-support).
+* `jettyXmlFile` - string or java.io.File, optional, default is [project.gretty.jettyXmlFile](Configuration#jettyXmlFile).
+  Defines name and/or location of "jetty.xml" file. See more information in chapter [jetty.xml support](jetty.xml-support).
 <a name="jettyEnvXmlFile"></a>
-* `jettyEnvXmlFile` defines name and/or location of "jetty-env.xml" file. See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
+* `jettyEnvXmlFile` - string or java.io.File, default is [project.gretty.jettyEnvXmlFile](Configuration#jettyEnvXmlFile).
+  Defines name and/or location of "jetty-env.xml" file. See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
 <a name="onStart"></a>
-* `onStart` defines closure to be called just before jetty server is started.
+* `onStart` - function(Closure), optional, multiple. 
+  Defines closure to be called just before jetty server is started.
 <a name="onStop"></a>
-* `onStop` defines closure to be called just after jetty server is stopped.
+* `onStop` - function(Closure), optional, multiple.
+  Defines closure to be called just after jetty server is stopped.
 <a name="scanInterval"></a>
-* `scanInterval` defines hot-deployment scan interval, in seconds. See more information in chapter [Hot deployment](Hot-deployment).
+* `scanInterval` - integer, optional, default is [project.gretty.scanInterval](Configuration#scanInterval).
+  Defines hot-deployment scan interval, in seconds. See more information in chapter [Hot deployment](Hot-deployment).
 <a name="scanDir"></a>
-* `scanDir` defines one or more directories, scanned by hot-deployment. See more information in chapter [Hot deployment](Hot-deployment).
+* `scanDir` - function(String) or function(java.io.File), optional, multiple. 
+  Adds a directory to the list of directories scanned by hot-deployment. See more information in chapter [Hot deployment](Hot-deployment).
 <a name="onScan"></a>
-* `onScan` defines closure to be called on hot-deployment scan. See more information in chapter [Hot deployment](Hot-deployment).
+* `onScan` - function(Closure), optional, multiple.
+  Defines closure to be called on hot-deployment scan. See more information in chapter [Hot deployment](Hot-deployment).
 <a name="onScanFilesChanged"></a>
-* `onScanFilesChanged` defines closure to be called whenever hot-deployment detects that files or folders were changed. See more information in chapter [Hot deployment](Hot-deployment).
+* `onScanFilesChanged` - function(Closure), optional, multiple.
+  Defines closure to be called whenever hot-deployment detects that files or folders were changed. See more information in chapter [Hot deployment](Hot-deployment).
 <a name="fastReload"></a>
-* `fastReload` defines which folders are to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp. See more information in chapter [Fast reload](Fast-reload).
+* `fastReload` - boolean or function(String) or function(java.io.File) or function(Map), optional, multiple. 
+  - when boolean, enables/disables fast-reload of the default directories.
+  Defines which folders are to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp. See more information in chapter [Fast reload](Fast-reload).
 <a name="logbackConfigFile"></a>
 * `logbackConfigFile` defines the absolute or relative path to logback configuration file (.groovy or .xml). See more information in chapter [Logging](Logging).
 <a name="loggingLevel"></a>
