@@ -2,7 +2,7 @@ Internal task, please, don't invoke it on command line!
 
 Gretty automatically defines and invokes this task, when you define ["integrationTestTask"](Integration-tests-support) property.
 
-**Effect:**
+### Effects
 
 1. Sends "stop" signal to localhost:[servicePort](Configuration#servicePort) (default 9900).
 2. When "stop" signal comes, jetty process stops.

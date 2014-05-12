@@ -1,5 +1,4 @@
-Gretty provides you a very simple way to start jetty before integration tests and stop it after.
-All you have to do is to specify "integrationTestTask" property:
+### Syntax
 
 ```groovy
 gretty {
@@ -9,13 +8,13 @@ gretty {
 }
 ```
 
-and then do "gradle integrationTest" from command-line.
+### Effects
 
-As a side effect, gretty starts jetty before the given task and stops it after.
+When you run `gradle integrationTest` from command-line, Gretty starts Jetty before `integrationTest` task and stops it after.
 
-**Attention:** gretty does not define integration test task nor does it augment it in any way. All it does is start and stop jetty.
+**Attention:** Gretty does not define integration test task nor does it augment it in any way. All it does is start and stop Jetty.
 
-integrationTest workflow is illustrated by the following state diagram:
+### Workflow
 
 ![integrationTest_StateDiagram.svg](http://akhikhl.github.io/gretty/media/integrationTest_StateDiagram.svg "integrationTest Diagram")
 

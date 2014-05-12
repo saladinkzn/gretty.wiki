@@ -1,6 +1,6 @@
 Starts jetty in the specified mode with the specified parameters.
 
-**Syntax:**
+### Syntax
 
 ```groovy
 import org.akhikhl.gretty.GrettyStartTask
@@ -51,6 +51,8 @@ task('myJettyRun', type: GrettyStartTask) {
   ExecutorService executorService
 }
 ```
+
+### Properties
 
 * `inplace` - boolean, optional, default true.
   - when true, Gretty starts web-app without WAR-file, directly against compiled classes and resources in buildDir. 
@@ -165,6 +167,6 @@ task('myJettyRun', type: GrettyStartTask) {
 * `executorService` - java.util.concurrent.ExecutorService, optional, default is `project.ext.executorService ?: Executors.newSingleThreadExecutor()`.<br>
   Defines an ExecutorService to be used for asynchronous communication to Jetty process. 
 
-GrettyStartTask workflow is illustrated by the following state diagram:
+### Workflow
 
 ![GrettyStartTask_StateDiagram.svg](http://akhikhl.github.io/gretty/media/GrettyStartTask_StateDiagram.svg "GrettyStartTask Diagram")

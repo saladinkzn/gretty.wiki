@@ -1,10 +1,10 @@
-**Syntax:**
+### Syntax
 
 ```shell
 gradle jettyStartWar
 ```
 
-**Effect:**
+### Effects
 
 1. The web-application gets compiled and assembled into WAR-file (if it's not up-to-date).
 2. Embedded jetty starts in separate java process against WAR-file and listens for HTTP-requests on [port](Configuration#port) (default 8080).
@@ -13,7 +13,7 @@ gradle jettyStartWar
 
 Note that this task does not stop Jetty. It is assumed that another gradle process stops it, supposedly `gradle jettyStop`.
 
-jettyStartWar workflow is illustrated by the following state diagram:
+### Workflow
 
 ![jettyStartWar_StateDiagram.svg](http://akhikhl.github.io/gretty/media/jettyStartWar_StateDiagram.svg "jettyStartWar Diagram")
 

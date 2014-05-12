@@ -1,6 +1,6 @@
 Sends a service command to the specified port.
 
-**Syntax:**
+### Syntax
 
 ```groovy
 import org.akhikhl.gretty.GrettyStartTask

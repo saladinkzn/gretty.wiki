@@ -1,10 +1,10 @@
-**Syntax:**
+### Syntax
 
 ```shell
 gradle jettyRunWarDebug
 ```
 
-**Effect:**
+### Effects
 
 1. The web-application gets compiled and assembled into WAR-file (if it's not up-to-date).
 2. Embedded jetty starts in separate java process against WAR-file.
@@ -15,7 +15,7 @@ gradle jettyRunWarDebug
 6. Gretty waits for jetty process to complete.
 7. Gradle script continues normal execution of tasks.
 
-jettyRunWarDebug workflow is illustrated by the following state diagram:
+### Workflow
 
 ![jettyRunWarDebug_StateDiagram.svg](http://akhikhl.github.io/gretty/media/jettyRunWarDebug_StateDiagram.svg "jettyRunDebug Diagram")
 
