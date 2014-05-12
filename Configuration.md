@@ -8,10 +8,10 @@ gretty {
   contextPath = '/myWebApp'
   initParameter 'param1', 'buildTimeEvaluationParameter'
   initParameter 'param2', { 'lazyEvaluationParameter' }
-  jettyXmlFile 'jetty.xml'
-  jettyEnvXmlFile 'jetty-env.xml'
   realm 'auth'
   realmConfigFile 'WEB-INF/jetty-realm.properties'
+  jettyXmlFile 'jetty.xml'
+  jettyEnvXmlFile 'jetty-env.xml'
   onStart {
     println 'Jetty start'
   }
