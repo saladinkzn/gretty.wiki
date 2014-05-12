@@ -43,14 +43,17 @@ gretty {
 ```
 
 <a name="port"></a>
-* `port` defines TCP-port used by Jetty for incoming HTTP-requests. Default value is 8080.
+* `port` - integer, optional, default is 8080.<br>
+  Defines TCP-port used by Jetty for incoming HTTP-requests.
 <a name="servicePort"></a>
-* `servicePort` defines TCP-port used by Gretty to send commands to Jetty process. Default value is 9900.
+* `servicePort` - integer, optional, default is 9900.<br>
+  Defines TCP-port used by Gretty to send commands to Jetty process.
 <a name="statusPort"></a>
-* `statusPort` defines TCP-port used by Jetty process to send status to Gretty. Default value is 9901.
+* `statusPort` - integer, optional, default is 9901.<br>
+  Defines TCP-port used by Jetty process to send status to Gretty.
 <a name="contextPath"></a>
-* `contextPath` defines context path for the web-application (defaults to project name). "contextPath" affects only jettyRun[War][Debug], jettyStart[War][Debug] tasks. If you assemble WAR file and deploy it
-to some other servlet container, you'll have to define context path by means of that container.
+* `contextPath` - string, optional, default is `project.name`.
+  Defines context path for the web-application. `contextPath` affects only jettyRun[War][Debug], jettyStart[War][Debug] tasks. If you assemble WAR file and deploy it to some servlet container, you must define context path by means of that container.
 <a name="initParameter"></a>
 * `initParameter` defines web-application initialization parameter. It has the same meaning/effect, 
 as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter.
