@@ -1,4 +1,4 @@
-When you apply Gretty, it facilitates project with the following configuration:
+When you apply Gretty plugin, it adds extension object `gretty` to the project. It supports the following properties:
 
 ```groovy
 gretty {
