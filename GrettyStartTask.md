@@ -82,16 +82,20 @@ task('myJettyRun', type: GrettyStartTask) {
   Defines web-application initialization parameter(s). It has the same meaning/effect as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter. When initParameter was not called, GrettyStartTask borrows init-parameters from gretty configuration.
 <a name="realm"></a>
 * `realm` - string, optional.<br>
-  Defines security realm for the given web-application. When not specified, GrettyStartTask borrows realm definition from gretty configuration. See more information in chapter [Security Realms](Security-realms). 
+  Defines security realm for the given web-application. When not specified, GrettyStartTask borrows realm definition from gretty configuration.<br>
+  See more information in chapter [Security Realms](Security-realms). 
 <a name="realmConfigFile"></a>
 * `realmConfigFile` - string or java.io.File, optional.<br>
-  Defines properties file, containing security realm properties. When realmConfigFile is relative, Gretty tries to resolve it against project.webAppDir. When not specified, GrettyStartTask borrows realm definition from gretty configuration. See more information in chapter [Security Realms](Security-realms).
+  Defines properties file, containing security realm properties. When realmConfigFile is relative, Gretty tries to resolve it against project.webAppDir. When not specified, GrettyStartTask borrows realm definition from gretty configuration.<br>
+  See more information in chapter [Security Realms](Security-realms).
 <a name="jettyXmlFile"></a>
 * `jettyXmlFile` - string or java.io.File, optional, default is [project.gretty.jettyXmlFile](Configuration#jettyXmlFile).<br>
-  Defines name and/or location of "jetty.xml" file. See more information in chapter [jetty.xml support](jetty.xml-support).
+  Defines name and/or location of "jetty.xml" file.<br>
+  See more information in chapter [jetty.xml support](jetty.xml-support).
 <a name="jettyEnvXmlFile"></a>
 * `jettyEnvXmlFile` - string or java.io.File, default is [project.gretty.jettyEnvXmlFile](Configuration#jettyEnvXmlFile).<br>
-  Defines name and/or location of "jetty-env.xml" file. See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
+  Defines name and/or location of "jetty-env.xml" file.<br>
+  See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
 <a name="onStart"></a>
 * `onStart` - function(Closure), optional, multiple.<br>
   Defines closure to be called just before jetty server is started.
@@ -100,41 +104,51 @@ task('myJettyRun', type: GrettyStartTask) {
   Defines closure to be called just after jetty server is stopped.
 <a name="scanInterval"></a>
 * `scanInterval` - integer, optional, default is [project.gretty.scanInterval](Configuration#scanInterval).<br>
-  Defines hot-deployment scan interval, in seconds. See more information in chapter [Hot deployment](Hot-deployment).
+  Defines hot-deployment scan interval, in seconds.<br>
+  See more information in chapter [Hot deployment](Hot-deployment).
 <a name="scanDir"></a>
 * `scanDir` - function(String) or function(java.io.File), optional, multiple.<br>
-  Adds a directory to the list of directories scanned by hot-deployment. See more information in chapter [Hot deployment](Hot-deployment).
+  Adds a directory to the list of directories scanned by hot-deployment.<br>
+  See more information in chapter [Hot deployment](Hot-deployment).
 <a name="onScan"></a>
 * `onScan` - function(Closure), optional, multiple.<br>
-  Defines closure to be called on hot-deployment scan. See more information in chapter [Hot deployment](Hot-deployment).
+  Defines closure to be called on hot-deployment scan.<br>
+  See more information in chapter [Hot deployment](Hot-deployment).
 <a name="onScanFilesChanged"></a>
 * `onScanFilesChanged` - function(Closure), optional, multiple.<br>
-  Defines closure to be called whenever hot-deployment detects that files or folders were changed. See more information in chapter [Hot deployment](Hot-deployment).
+  Defines closure to be called whenever hot-deployment detects that files or folders were changed.<br>
+  See more information in chapter [Hot deployment](Hot-deployment).
 <a name="fastReload"></a>
 * `fastReload` - boolean or function(String) or function(java.io.File) or function(Map), optional, multiple.<br>
   Defines which folders are to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp.
   - when boolean, enables/disables fast-reload of project.webAppDir.
   - when function(String) or function(java.io.File), enables fast-reload and adds the specified directory or file to fast-reloaded resources.
-  - when function(Map), enables fast-reload and adds the specified directory to fast-reloaded resources, with additional specification of `pattern` and `excludesPattern` to fine-tune fast-reloading.
+  - when function(Map), enables fast-reload and adds the specified directory to fast-reloaded resources, with additional specification of `pattern` and `excludesPattern` to fine-tune fast-reloading.<br>
   See more information in chapter [Fast reload](Fast-reload).
 <a name="logbackConfigFile"></a>
 * `logbackConfigFile` - string, optional, default is [project.gretty.logbackConfigFile](Configuration#logbackConfigFile).<br>
-  Defines the absolute or relative path to logback configuration file (.groovy or .xml). See more information in chapter [Logging](Logging).
+  Defines the absolute or relative path to logback configuration file (.groovy or .xml).<br>
+  See more information in chapter [Logging](Logging).
 <a name="loggingLevel"></a>
 * `loggingLevel` - string, optional, default is [project.gretty.loggingLevel](Configuration#loggingLevel).<br>
-  Defines slf4j logging-level for jetty process. See more information in chapter [Logging](Logging).
+  Defines slf4j logging-level for jetty process.<br>
+  See more information in chapter [Logging](Logging).
 <a name="consoleLogEnabled"></a>
 * `consoleLogEnabled` - boolean, optional, default is [project.gretty.consoleLogEnabled](Configuration#consoleLogEnabled).<br>
-  Defines, whether log messages are written to the terminal. See more information in chapter [Logging](Logging).
+  Defines, whether log messages are written to the terminal.<br>
+  See more information in chapter [Logging](Logging).
 <a name="fileLogEnabled"></a>
 * `fileLogEnabled` - boolean, optional, default is [project.gretty.fileLogEnabled](Configuration#fileLogEnabled).<br>
-  Defines, whether log messages are written to the log-file. See more information in chapter [Logging](Logging).
+  Defines, whether log messages are written to the log-file.<br>
+  See more information in chapter [Logging](Logging).
 <a name="logFileName"></a>
 * `logFileName` - string, optional, default is [project.gretty.logFileName](Configuration#logFileName).<br>
-  Defines log file name (without path). See more information in chapter [Logging](Logging).
+  Defines log file name (without path).<br>
+  See more information in chapter [Logging](Logging).
 <a name="logDir"></a>
 * `logDir` - string, optional, default is [project.gretty.logDir](Configuration#logDir).<br>
-  Defines directory, where log file is created. See more information in chapter [Logging](Logging).
+  Defines directory, where log file is created.<br>
+  See more information in chapter [Logging](Logging).
 <a name="jvmargs"></a>
 * `jvmArgs` - List<String>, optional, default is [project.gretty.jvmArgs](Configuration#jvmArgs).<br>
   Defines JVM arguments for Jetty process.
