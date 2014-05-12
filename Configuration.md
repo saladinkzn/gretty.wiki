@@ -55,16 +55,24 @@ gretty {
 * `contextPath` - string, optional, default is `project.name`.
   Defines context path for the web-application. `contextPath` affects only jettyRun[War][Debug], jettyStart[War][Debug] tasks. If you assemble WAR file and deploy it to some servlet container, you must define context path by means of that container.
 <a name="initParameter"></a>
-* `initParameter` defines web-application initialization parameter. It has the same meaning/effect, 
-as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter.
+* `initParameter` function(String key, String value), optional, multiple.<br>
+  Defines web-application initialization parameter(s). It has the same meaning/effect as /web-app/servlet/init-param element in "web.xml". You can specify more than one initParameter.
 <a name="realm"></a>
-* `realm` defines security realm for the given web-application. See more information in chapter [Security Realms](Security-realms).
+* `realm` - string, optional.<br>
+  Defines security realm for the given web-application.<br>
+  See more information in chapter [Security Realms](Security-realms).
 <a name="realmConfigFile"></a>
-* `realmConfigFile` defines properties file, containing security realm properties. See more information in chapter [Security Realms](Security-realms).
+* `realmConfigFile` - string or java.io.File, optional.<br>
+  Defines properties file, containing security realm properties.<br>
+  See more information in chapter [Security Realms](Security-realms).
 <a name="jettyXmlFile"></a>
-* `jettyXmlFile` defines name and/or location of "jetty.xml" file. See more information in chapter [jetty.xml support](jetty.xml-support).
+* `jettyXmlFile` - string or java.io.File, optional, default is "jetty.xml".<br>
+  Defines name and/or location of "jetty.xml" file.<br>
+  See more information in chapter [jetty.xml support](jetty.xml-support).
 <a name="jettyEnvXmlFile"></a>
-* `jettyEnvXmlFile` defines name and/or location of "jetty-env.xml" file. See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
+* `jettyEnvXmlFile` - string or java.io.File, optional, default is "jetty-env.xml".<br>
+  Defines name and/or location of "jetty-env.xml" file.<br>
+  See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
 <a name="onStart"></a>
 * `onStart` defines closure to be called just before jetty server is started.
 <a name="onStop"></a>
