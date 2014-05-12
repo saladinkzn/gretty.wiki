@@ -66,7 +66,8 @@ task('myJettyRun', type: GrettyStartTask) {
   - when true, Gretty does not instruct Jetty to stop and does not wait for Jetty to finish. Instead, Jetty process is still running and Gradle proceeds with normal execution of tasks, which allows to implement integration tests. 
   - when false, Gretty always waits for Jetty process to finish.
 <a name="port"></a>
-* `port` defines TCP-port used by Jetty for incoming HTTP-requests. Default value is 8080.
+* `port` - integer, optional, default is [project.gretty.port](Configuration#port).
+  Defines TCP-port used by Jetty for incoming HTTP-requests.
 <a name="servicePort"></a>
 * `servicePort` defines TCP-port used by Gretty to send commands to Jetty process. Default value is 9900.
 <a name="statusPort"></a>
@@ -119,7 +120,10 @@ as /web-app/servlet/init-param element in "web.xml". You can specify more than o
 * `classPath` defines a list of URLs which will be passed as classpath to the Jetty process. Default is project's runtime classpath.
 <a name="inplaceResourceBase"></a>
 * `inplaceResourceBase` defines a directory to be used for inplace web-app (i.e. when `inplace == true`). Default is `"${project.buildDir}/inplaceWebapp"`.
+<a name="warResourceBase"></a>
 * `warResourceBase` defines a WAR file to be used for WAR web-app (i.e. when `inplace == false`). Default is `project.ext.finalWarPath ?: project.tasks.war.archivePath`.
+<a name="executorService"></a>
+* `executorService` defines an ExecutorService to be used for asynchronous communication to Jetty process. Default is `project.ext.executorService ?: Executors.newSingleThreadExecutor()`.
 
 GrettyStartTask workflow is illustrated by the following state diagram:
 
