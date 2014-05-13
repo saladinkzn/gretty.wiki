@@ -4,6 +4,7 @@ Welcome to Gretty wiki!
 * [Usage](Usage)
 * [Switching between jetty and servlet-API versions](Switching-between-Jetty-and-servlet-API-versions)
 * Supported tasks
+  <a name="supportedTasks"></a>
   * [jettyRun task](jettyRun-task)
   * [run task](run-task)
   * [jettyRunDebug task](jettyRunDebug-task)
