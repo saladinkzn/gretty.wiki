@@ -170,3 +170,5 @@ task('myJettyRun', type: GrettyStartTask) {
 ### Workflow
 
 ![GrettyStartTask_StateDiagram.svg](http://akhikhl.github.io/gretty/media/GrettyStartTask_StateDiagram.svg "GrettyStartTask Diagram")
+
+See also: [Gretty supported tasks](Home#supportedTasks).
