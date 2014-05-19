@@ -158,12 +158,6 @@ See more information in chapter link:Security-realms[Security Realms].
 | Name and/or location of "jetty-env.xml" file. See more information in chapter
 link:jetty-env.xml-support[jetty-env.xml support].
 
-| overlay
-| function(String) or function(Project)
-| -
-| Adds another project (in the same project tree) as WAR overlay source. 
-See more information in chapter link:War-overlays[WAR Overlays].
-
 | scanDir
 | function(String) or function(java.io.File)
 | -
@@ -175,6 +169,12 @@ See more information in chapter link:Hot-deployment[Hot deployment].
 | false
 | Adds folders to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp. 
 See more information in chapter link:Fast-reload[Fast reload].
+
+| overlay
+| function(String) or function(Project)
+| -
+| Adds another project (in the same project tree) as WAR overlay source. 
+See more information in chapter link:War-overlays[WAR Overlays].
 
 | integrationTestTask
 | String
