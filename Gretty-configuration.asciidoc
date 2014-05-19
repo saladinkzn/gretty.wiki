@@ -23,7 +23,7 @@ Gretty extension supports the following properties:
 | Property
 | Type
 | Default
-| Description
+| Purpose
 
 | port
 | int
@@ -43,40 +43,68 @@ Gretty extension supports the following properties:
 | contextPath
 | String
 | "/${project.name}"
-| Context path for the web-application. +contextPath+ affects only
-jettyRun[War][Debug], jettyStart[War][Debug] tasks. If you assemble WAR
-file and deploy it to some servlet container, you must define context
+| Context path for the web-application. +
++contextPath+ affects only gretty tasks. 
+If you assemble WAR file and deploy it to some servlet container, you must define context
 path by means of that container.
 
 | initParameter
 | function(String key, String value)
 | -
-| Adds web-application initialization parameter. It has the same meaning/effect as
-+/web-app/servlet/init-param+ element in "web.xml". You can specify more
-than one initParameter.
+| Adds web-application initialization parameter. +
+It has the same meaning/effect as +/web-app/servlet/init-param+ element in "web.xml". 
+You can specify more than one initParameter.
+
+| realm
+| String
+| null
+| Security realm for the given web-application. See more information in chapter
+link:Security-realms[Security Realms].
+
+| realmConfigFile
+| String or java.io.File
+| "jetty-realm.properties"
+| Properties file, containing security realm properties. 
+See more information in chapter link:Security-realms[Security Realms].
+
+| jettyXmlFile
+| String or java.io.File
+| "jetty.xml"
+| Name and/or location of "jetty.xml" file. See more information in chapter
+link:jetty.xml-support[jetty.xml support].
+
+| jettyEnvXmlFile
+| String or java.io.File
+| "jetty-env.xml"
+| Name and/or location of "jetty-env.xml" file. See more information in chapter
+link:jetty-env.xml-support[jetty-env.xml support].
+
+| onStart
+| function(Closure)
+| -
+| Adds closure to be called just before jetty server is started.
+
+| onStop
+| function(Closure)
+| -
+| Closure to be called just after jetty server is stopped.
+
+| overlay
+| function(String) or function(Project)
+| -
+| Another project (in the same project tree) as WAR overlay source. 
+See more information in chapter link:War-overlays[WAR Overlays].
+
+| scanInterval
+| int
+| 0
+| Hot-deployment scan interval, in seconds. 
+See more information in chapter link:Hot-deployment[Hot deployment].
+
+| 
 |===
 
- * `initParameter` , optional, multiple. Defines 
- * `realm` - string, optional. Defines security
-realm for the given web-application. See more information in chapter
-link:Security-realms[Security Realms]. * `realmConfigFile` - string or
-java.io.File, optional. Defines properties file, containing security
-realm properties. See more information in chapter
-link:Security-realms[Security Realms]. * `jettyXmlFile` - string or
-java.io.File, optional, default is "jetty.xml". Defines name and/or
-location of "jetty.xml" file. See more information in chapter
-link:jetty.xml-support[jetty.xml support]. * `jettyEnvXmlFile` - string
-or java.io.File, optional, default is "jetty-env.xml". Defines name
-and/or location of "jetty-env.xml" file. See more information in chapter
-link:jetty-env.xml-support[jetty-env.xml support]. * `onStart` -
-function(Closure), optional, multiple. Defines closure to be called just
-before jetty server is started. * `onStop` - function(Closure),
-optional, multiple. Defines closure to be called just after jetty server
-is stopped. * `overlay` - string, optional, multiple. Defines another
-project as WAR overlay source. See more information in chapter
-link:War-overlays[WAR Overlays]. * `scanInterval` - integer, optional,
-default is zero. Defines hot-deployment scan interval, in seconds. See
-more information in chapter link:Hot-deployment[Hot deployment]. *
+
 `scanDir` - function(String) or function(java.io.File), optional,
 multiple. Adds a directory to the list of directories scanned by
 hot-deployment. See more information in chapter link:Hot-deployment[Hot
