@@ -19,3 +19,11 @@ apply from: 'https://raw.github.com/akhikhl/gretty/master/pluginScripts/gretty9.
   This adds jetty 9.1.0.v20131115 and servlet API 3.1.0 to the web-application.
   
 **Attention:** please *do not* add several variants of grettyX.plugin at the same time. Only one of the abovementioned plugins should be used in the same web-application.
+
+Of course, you can download any of these scripts from github to the project folder and include it like this:
+
+```groovy
+apply from: 'gretty7.plugin'
+```
+
+or feel free copying (and modifying) the declarations from this script to your "build.gradle".
