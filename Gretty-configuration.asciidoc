@@ -157,7 +157,7 @@ See more information in chapter link:Logging[].
 
 | logDir
 | String
-| "${System.getProperty('user.home')}/logs"
+| "${user.home}/logs"
 | Directory, where the log file is created.
 See more information in chapter link:Logging[].
 
