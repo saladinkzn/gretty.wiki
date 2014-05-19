@@ -1,0 +1,14 @@
+[[syntax]]
+Syntax
+^^^^^^
+
+code,shell---------- code,shell
+gradle run
+----------
+
+[[effects]]
+Effects
+^^^^^^^
+
+"run" task is the same as link:jettyRun-task[jettyRun task]. It was
+implemented for better integration of gretty with netbeans IDE.
