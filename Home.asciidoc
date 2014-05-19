@@ -4,9 +4,9 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 
 :toc:
 
-* link::Getting-started[Getting started]
-* [Main features](Main-features)
-* [Switching between jetty and servlet-API versions](Switching-between-Jetty-and-servlet-API-versions)
+* link:Getting-started[Getting started]
+* link:Main-features[Main features]
+* link:Switching-between-Jetty-and-servlet-API-versions[Switching between jetty and servlet-API versions]
 * [Gretty tasks](Gretty-tasks)
 * [Gretty configuration](Gretty-configuration)
 * [Gretty task classes](Gretty-task-classes)
