@@ -1,3 +1,5 @@
+* NEW :star: [Multiple web-apps support](Multiple-web-apps-support). Gretty can start arbitrary number of web-apps: either projects or compiled WARs. This feature also works nicely with integration tests.
+
 * [Easy switch between jetty and servlet-API versions](Switching-between-jetty-and-servlet-API-versions). 
   Gretty supports jetty 7, 8 and 9 and servlet API 2.5, 3.0.1 and 3.1.0.
   
@@ -22,5 +24,3 @@
 * [Web fragments support](Web-fragments-support). Gretty supports META-INF/web-fragment.xml and META-INF/resources in dependency libraries - both in inplace and WAR tasks.
 
 * [Integration tests support](Integration-tests-support). Gretty can start jetty before integration tests and stop it after.
-
-* NEW :star: [Multiple web-apps support](Multiple-web-apps-support). Gretty can start arbitrary number of web-apps: either projects or compiled WARs. This feature also works nicely with integration tests.
