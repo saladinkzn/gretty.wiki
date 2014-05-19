@@ -1,7 +1,3 @@
-link:jettyRun-task[jettyRun task]:: 
-  Starts web-app inplace, in interactive mode.
-section term:: definition of second term
-
 * [jettyRun task](jettyRun-task)
 * [run task](run-task)
 * [jettyRunDebug task](jettyRunDebug-task)
