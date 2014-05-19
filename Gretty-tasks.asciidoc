@@ -1,15 +1,55 @@
-* link:jettyRun-task[jettyRun task]
-* link:run-task[run task]
-* link:jettyRunDebug-task[jettyRunDebug task]
-* link:debug-task[debug task]
-* link:jettyRunWar-task[jettyRunWar task]
-* link:jettyRunWarDebug-task[jettyRunWarDebug task]
-* link:jettyStart-task[jettyStart task]
-* link:jettyStartDebug-task[jettyStartDebug task]
-* link:jettyStartWar-task[jettyStartWar task]
-* link:jettyStartWarDebug-task[jettyStartWarDebug task]
-* link:jettyStop-task[jettyStop task]
-* link:jettyRestart-task[jettyRestart task]
-* link:jettyBeforeIntegrationTest-task[jettyBeforeIntegrationTest task]
-* link:jettyAfterIntegrationTest-task[jettyAfterIntegrationTest task]
+[cols="1,2", options="header"]
+|===
+| Task | Function | Stopped by | Uses WAR | Debug
 
+| link:jettyRun-task[jettyRun task]
+| Starts web-app
+| keypress
+| no
+| no
+
+| link:run-task[run task]
+| same
+| same
+| same
+| same
+
+| link:jettyRunDebug-task[jettyRunDebug task]
+| Starts web-app
+| keypress 
+| no
+| yes
+
+| link:debug-task[debug task]
+| Same as jettyDebugRun.
+
+| link:jettyRunWar-task[jettyRunWar task]
+| Starts web-app on WAR-file, in interactive mode.
+
+| link:jettyRunWarDebug-task[jettyRunWarDebug task]
+| Starts web-app on WAR-file, in debug and interactive mode.
+
+| link:jettyStart-task[jettyStart task]
+| Starts web-app inplace (stopped by \'jettyStop\').
+
+| link:jettyStartDebug-task[jettyStartDebug task]
+| Starts web-app inplace, in debug mode (stopped by \'jettyStop\').
+
+| link:jettyStartWar-task[jettyStartWar task]
+| Starts web-app on WAR-file (stopped by \'jettyStop\').
+
+| link:jettyStartWarDebug-task[jettyStartWarDebug task]
+| Starts web-app on WAR-file, in debug mode (stopped by \'jettyStop\').
+
+| link:jettyStop-task[jettyStop task]
+| Sends \'stop\' command to running jetty server.
+
+| link:jettyRestart-task[jettyRestart task]
+| Sends \'restart\' command to running jetty server.
+
+| link:jettyBeforeIntegrationTest-task[jettyBeforeIntegrationTest task]
+| Starts jetty server before integration test.
+
+| link:jettyAfterIntegrationTest-task[jettyAfterIntegrationTest task]
+| Stops jetty server after integration test.
+|===
