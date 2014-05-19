@@ -7,7 +7,7 @@ gradle jettyStart
 ### Effects
 
 1. The web-application gets compiled (if it's not up-to-date).
-2. Embedded jetty starts in separate java process against compiled classes and their dependencies and listens for HTTP-requests on [port](JettyConfiguration#port) (default 8080).
+2. Embedded jetty starts in separate java process against compiled classes and their dependencies and listens for HTTP-requests on [port](Jetty-configuration#port) (default 8080).
 3. Gretty waits for jetty process to complete.
 4. Gradle script continues normal execution of tasks.
 
