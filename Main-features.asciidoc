@@ -1,31 +1,33 @@
-* NEW :star: link:Multiple-web-apps-support[Multiple web-apps support].
-Gretty can start arbitrary number of web-apps: either projects or
+link:Gretty-tasks[Start/stop/test/debug web-apps with Gretty tasks]::
+  Gretty implements simple to use and flexible gradle tasks, which fully 
+automate starting, stopping, testing and debugging web-apps. Tasks work
+out-of-the-box, without additional configuration, but are fully 
+configurable/customizable.
+link:Multiple-web-apps-support[Multiple web-apps support]::
+  Gretty can start arbitrary number of web-apps: either projects or
 compiled WARs. This feature also works nicely with integration tests.
-* link:Switching-between-jetty-and-servlet-API-versions[Easy switch
-between jetty and servlet-API versions]. Gretty supports jetty 7, 8 and
-9 and servlet API 2.5, 3.0.1 and 3.1.0.
-* link:War-overlays[WAR Overlays]. Gretty can generate WAR overlays
-automatically, each time you build your project.
-* link:Security-realms[Security Realms]. Gretty supports jetty security
-realms.
-* link:Hot-deployment[Hot deployment]. Gretty accurately reloads your
-web-application, as soon as assets or compiled classes have changed.
-* link:Fast-reload[Fast reload]. You can specify that certain folders or
-files, when changed, should not cause webapp restart, but should be
-simply copied into running webapp.
-* link:Debugger-support[Debugger support]. Gretty integrates nicely with
-Java IDE debuggers.
-* Logging. Gretty incorporates logback logging, although it does not
-force it on your web-application.
-* link:jetty.xml-support[jetty.xml support]. Gretty automatically uses
-jetty.xml, if it's present.
-* link:jetty-env.xml-support[jetty-env.xml support]. Gretty
-automatically uses jetty-env.xml, if it's present.
-* link:JEE-annotations-support[JEE annotations support]. Gretty supports
-JEE annotations out-of-the-box, no effort needed.
-* link:Web-fragments-support[Web fragments support]. Gretty supports
-META-INF/web-fragment.xml and META-INF/resources in dependency libraries
-- both in inplace and WAR tasks.
-* link:Integration-tests-support[Integration tests support]. Gretty can
-start jetty before integration tests and stop it after.
-
+link:Switching-between-jetty-and-servlet-API-versions[Easy switch between jetty and servlet-API versions]::
+  Gretty supports jetty 7, 8 and 9 and servlet API 2.5, 3.0.1 and 3.1.0 out-of-the-box. Switch is done by changing one line in "build.gradle".
+link:War-overlays[WAR Overlays]::
+  Gretty can generate WAR overlays automatically, each time you build your project.
+  Also overlays are supported for inplace running and for debugging tasks.
+link:Security-realms[Security Realms]::
+  Gretty supports jetty security realms out-of-the-box.
+link:Hot-deployment[Hot deployment]::
+  Gretty accurately reloads your web-application, as soon as assets or compiled classes have changed.
+link:Fast-reload[Fast reload]::
+  You can specify that certain folders or files, when changed, should not cause webapp restart, but should be simply copied into running webapp.
+link:Debugger-support[Debugger support]::
+  Gretty integrates nicely with Java IDE debuggers.
+link:Logging[]::
+  Gretty provides out-of-the-box logback logging, although it does not force it on your web-app.
+link:jetty.xml-support[jetty.xml support]::
+  Gretty automatically uses jetty.xml, if it's present.
+link:jetty-env.xml-support[jetty-env.xml support]::
+  Gretty automatically uses jetty-env.xml, if it's present.
+link:JEE-annotations-support[JEE annotations support]::
+  Gretty supports JEE annotations out-of-the-box, no effort needed.
+link:Web-fragments-support[Web fragments support]::
+  Gretty supports META-INF/web-fragment.xml and META-INF/resources in dependency libraries - both in inplace and WAR tasks.
+link:Integration-tests-support[Integration tests support]::
+  Gretty can start jetty before integration tests and stop it after.
