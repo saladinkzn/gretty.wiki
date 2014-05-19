@@ -127,7 +127,7 @@ See more information in chapter link:Fast-reload[Fast reload].
 
 | logbackConfigFile
 | String
-| "logback.groovy" | "logback.xml"
+| "logback.groovy" or "logback.xml"
 | Absolute or relative path to logback configuration file (.groovy or .xml). 
 See more information in chapter link:Logging[].
 
