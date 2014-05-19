@@ -5,8 +5,10 @@
 * [Main features](Main-features)
 * [Usage](Usage)
 * [Switching between jetty and servlet-API versions](Switching-between-Jetty-and-servlet-API-versions)
-* [Jetty tasks](Jetty-tasks)
-* [Jetty configuration](Jetty-configuration)
+* [Gretty tasks](Gretty-tasks)
+* [Gretty configuration](Gretty-configuration)
+* [Farm tasks](Farm-tasks)
+* [Gretty configuration](Gretty-configuration)
 * Task classes
   * [GrettyStartTask](GrettyStartTask)
   * [GrettyServiceTask](GrettyServiceTask)

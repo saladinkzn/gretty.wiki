@@ -4,7 +4,7 @@ Gretty automatically defines and invokes this task, when you define ["integratio
 
 ### Effects
 
-1. Sends "stop" signal to localhost:[servicePort](Jetty-configuration#servicePort) (default 9900).
+1. Sends "stop" signal to localhost:[servicePort](Gretty-configuration#servicePort) (default 9900).
 2. When "stop" signal comes, jetty process stops.
 3. Gradle script waits for jetty process to complete.
 4. Gradle script continues normal execution of tasks.

@@ -3,7 +3,7 @@ Specifically for such cases Gretty implements "fast reload" feature.
 
 Gretty fast reload assumes the following defaults:
 
-* [fastReload](Jetty-configuration#fastReload) property is set to false, that means that fast reload feature is disabled. Effect: any resource changes will cause full restart of web-application (as far as scanInterval is specified, see [Hot deployment](Hot-deployment)).
+* [fastReload](Gretty-configuration#fastReload) property is set to false, that means that fast reload feature is disabled. Effect: any resource changes will cause full restart of web-application (as far as scanInterval is specified, see [Hot deployment](Hot-deployment)).
 
 * Fast reload always excludes the following files: `'*.jar', '*.class', 'web.xml', 'web-fragment.xml', 'jetty.xml', 'jetty-env.xml', 'WEB-INF/lib/**', 'WEB-INF/classes/**'`. That means: these files, when changed, are always causing full restart of web-application.
 
