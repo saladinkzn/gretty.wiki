@@ -1,8 +1,10 @@
-![logo](http://akhikhl.github.io/gretty/media/gretty_logo.png "gretty logo")
+image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 
-### Welcome to Gretty wiki!
+=== Welcome to Gretty wiki!
 
-* [Getting started](Getting-started)
+:toc:
+
+* link::Getting-started[Getting started]
 * [Main features](Main-features)
 * [Switching between jetty and servlet-API versions](Switching-between-Jetty-and-servlet-API-versions)
 * [Gretty tasks](Gretty-tasks)
