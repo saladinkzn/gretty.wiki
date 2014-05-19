@@ -10,7 +10,7 @@ That's all! Now you can start your web-app with the command:
 gradle jettyRun
 ```
 
-you can also use other [tasks for running and debugging](Gretty-tasks) your web-app or [configure Gretty](GrettyConfiguration) to your needs.
+you can also use other [tasks for running and debugging](Gretty-tasks) your web-app or [configure Gretty](Gretty-configuration) to your needs.
 
 Alternatively, you can download the script from https://raw.github.com/akhikhl/gretty/master/pluginScripts/gretty.plugin 
 to the project folder and include it like this:
