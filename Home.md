@@ -24,4 +24,5 @@
 * [Web fragments support](Web-fragments-support)
 * [Integration tests support](Integration-tests-support)
 * [Publishing gretty to sonatype and bintray](Publishing-gretty-to-sonatype-and-bintray)
+* [Troubleshooting](Troubleshooting)
 
