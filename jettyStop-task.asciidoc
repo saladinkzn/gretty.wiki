@@ -1,0 +1,16 @@
+[[syntax]]
+Syntax
+^^^^^^
+
+code,shell---------------- code,shell
+gradle jettyStop
+----------------
+
+[[effects]]
+Effects
+^^^^^^^
+
+Does not build source code whatsoever, only sends "stop" signal to
+localhost:link:Gretty-configuration#servicePort[servicePort]. Usually
+"jettyStop" is used to stop Gretty/Jetty process started by
+"jettyStart[War][Debug]".
