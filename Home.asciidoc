@@ -1,3 +1,5 @@
+link:https://github.com/akhikhl/gretty[Project home] | link:Home[Wiki home] | link:Main-features[Main features] | link:https://github.com/akhikhl/gretty/blob/master/whatsnew.md[What's new]
+
 image::http://akhikhl.github.io/gretty/media/gretty_logo.png[logo]
 
 === Welcome to Gretty wiki!
