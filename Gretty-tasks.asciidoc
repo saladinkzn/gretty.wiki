@@ -1,55 +1,80 @@
-[cols="1,2", options="header"]
+[cols="3,3,1,1,1", options="header"]
 |===
-| Task | Function | Stopped by | Uses WAR | Debug
+| Tasks
+| Purpose
+| Stopped by 
+| Uses WAR 
+| Debug
 
-| link:jettyRun-task[jettyRun task]
+| link:jettyRun-task[jettyRun], link:run-task[run]
 | Starts web-app
 | keypress
 | no
 | no
 
-| link:run-task[run task]
-| same
-| same
-| same
-| same
-
-| link:jettyRunDebug-task[jettyRunDebug task]
+| link:jettyRunDebug-task[jettyRunDebug], link:debug-task[debug]
 | Starts web-app
 | keypress 
 | no
 | yes
 
-| link:debug-task[debug task]
-| Same as jettyDebugRun.
+| link:jettyRunWar-task[jettyRunWar]
+| Starts web-app
+| keypress 
+| yes
+| no
 
-| link:jettyRunWar-task[jettyRunWar task]
-| Starts web-app on WAR-file, in interactive mode.
+| link:jettyRunWarDebug-task[jettyRunWarDebug]
+| Starts web-app
+| keypress 
+| yes
+| yes
 
-| link:jettyRunWarDebug-task[jettyRunWarDebug task]
-| Starts web-app on WAR-file, in debug and interactive mode.
+| link:jettyStart-task[jettyStart]
+| Starts web-app
+| jettyStop
+| no
+| no
 
-| link:jettyStart-task[jettyStart task]
-| Starts web-app inplace (stopped by \'jettyStop\').
+| link:jettyStartDebug-task[jettyStartDebug]
+| Starts web-app
+| jettyStop
+| no
+| yes
 
-| link:jettyStartDebug-task[jettyStartDebug task]
-| Starts web-app inplace, in debug mode (stopped by \'jettyStop\').
+| link:jettyStartWar-task[jettyStartWar]
+| Starts web-app
+| jettyStop
+| yes
+| no
 
-| link:jettyStartWar-task[jettyStartWar task]
-| Starts web-app on WAR-file (stopped by \'jettyStop\').
+| link:jettyStartWarDebug-task[jettyStartWarDebug]
+| Starts web-app
+| jettyStop
+| yes
+| yes
 
-| link:jettyStartWarDebug-task[jettyStartWarDebug task]
-| Starts web-app on WAR-file, in debug mode (stopped by \'jettyStop\').
+| link:jettyStop-task[jettyStop]
+| Stops web-app
+| -
+| -
+| -
 
-| link:jettyStop-task[jettyStop task]
-| Sends \'stop\' command to running jetty server.
+| link:jettyRestart-task[jettyRestart]
+| Restarts web-app
+| -
+| -
+| -
 
-| link:jettyRestart-task[jettyRestart task]
-| Sends \'restart\' command to running jetty server.
-
-| link:jettyBeforeIntegrationTest-task[jettyBeforeIntegrationTest task]
+| link:jettyBeforeIntegrationTest-task[jettyBeforeIntegrationTest]
 | Starts jetty server before integration test.
+| jettyAfterIntegrationTest
+| no
+| no
 
-| link:jettyAfterIntegrationTest-task[jettyAfterIntegrationTest task]
+| link:jettyAfterIntegrationTest-task[jettyAfterIntegrationTest]
 | Stops jetty server after integration test.
+| -
+| -
+| -
 |===
