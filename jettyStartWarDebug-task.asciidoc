@@ -1,0 +1,32 @@
+[[syntax]]
+Syntax
+^^^^^^
+
+code,shell------------------------- code,shell
+gradle jettyStartWarDebug
+-------------------------
+
+[[effects]]
+Effects
+^^^^^^^
+
+1.  The web-application gets compiled and assembled into WAR-file (if
+it's not up-to-date).
+2.  Embedded jetty starts in separate java process against WAR-file.
+*important*: Upon start, the process is in suspended-mode and listens
+for debugger commands on port 5005.
+3.  Upon resume, jetty process starts listening for HTTP-requests on
+link:Gretty-configuration#port[port] (default 8080).
+4.  Gretty waits for jetty process to complete.
+5.  Gradle script continues normal execution of tasks.
+
+[[workflow]]
+Workflow
+^^^^^^^^
+
+image:http://akhikhl.github.io/gretty/media/jettyStartWarDebug_StateDiagram.svg[jettyStartWarDebug_StateDiagram.svg,title="jettyStartWarDebug Diagram"]
+
+See also: link:jettyStop-task[jettyStop task] and
+link:jettyRestart-task[jettyRestart task].
+
+See also: link:Debugger-support[Debugger support].
