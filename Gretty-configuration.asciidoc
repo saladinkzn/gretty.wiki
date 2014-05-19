@@ -1,63 +1,63 @@
-When you apply Gretty plugin, it adds extension object `gretty` to the
-project. It supports the following properties:
+When you apply Gretty plugin, it adds +gretty+ extension to the
+project. You can (but you don't have to) customize every aspect of Gretty plugin
+with the help of gretty extension:
 
-code,groovy------------------------------------------------------------------------------
-code,groovy
+[source,groovy]
+----
 gretty {
-  port = 8080
-  servicePort = 9900
-  statusPort = 9901
-  contextPath = '/myWebApp'
-  initParameter 'param1', 'buildTimeEvaluationParameter'
-  initParameter 'param2', { 'lazyEvaluationParameter' }
-  realm 'auth'
-  realmConfigFile 'WEB-INF/jetty-realm.properties'
-  jettyXmlFile 'jetty.xml'
-  jettyEnvXmlFile 'jetty-env.xml'
-  onStart {
-    println 'Jetty start'
-  }
-  onStop {
-    println 'Jetty stop'
-  }
-  overlay ':ProjectA'
-  overlay ':ProjectB'
-  scanInterval = 5
-  scanDir 'dir1'
-  scanDir 'dir2'
-  onScan {
-    println 'Scanning files for changes'
-  }
-  onScanFilesChanged { fileList ->
-    println "Files were changed: $fileList"
-  }
-  fastReload true
-  fastReload baseDir: 'xyz', pattern: /.*\.html/, excludesPattern: /abc\.html/
-  logbackConfigFile = 'xyz/logback.groovy'
-  loggingLevel = 'INFO'
-  consoleLogEnabled = true
-  fileLogEnabled = true
-  logFileName = "${project.name}.log"
-  logDir = "${System.getProperty('user.home')}/logs"
-  integrationTestTask = 'integrationTest'
-  jvmArgs = ['-Xms256m', '-Xmx512m']
+  port = 8081
+  contextPath = '/MyWebApp'
+  // ... many more properties
 }
-------------------------------------------------------------------------------
+----
 
- * `port` - integer, optional, default is 8080. Defines TCP-port used by
-Jetty for incoming HTTP-requests. * `servicePort` - integer, optional,
-default is 9900. Defines TCP-port used by Gretty to send commands to
-Jetty process. * `statusPort` - integer, optional, default is 9901.
-Defines TCP-port used by Jetty process to send status to Gretty. *
-`contextPath` - string, optional, default is `project.name`. Defines
-context path for the web-application. `contextPath` affects only
+All gretty tasks, when invoked on given project, use properties of gretty extension.
+
+If you don't specify any properties in gretty extension (or omit it altogether),
+gretty tasks run with reasonable defaults.
+
+Gretty extension supports the following properties:
+
+[cols="1,1,1,6", options="header"]
+|===
+| Property
+| Type
+| Default
+| Description
+
+| port
+| int
+| 8080
+| TCP-port used by Jetty for incoming HTTP-requests.
+
+| servicePort
+| int
+| 9900
+| TCP-port used by Gretty to send commands to Jetty process.
+
+| statusPort
+| int
+| 9901
+| TCP-port used by Jetty process to send status back to Gretty.
+
+| contextPath
+| String
+| "/${project.name}"
+| Context path for the web-application. +contextPath+ affects only
 jettyRun[War][Debug], jettyStart[War][Debug] tasks. If you assemble WAR
 file and deploy it to some servlet container, you must define context
-path by means of that container. * `initParameter` function(String key,
-String value), optional, multiple. Defines web-application
-initialization parameter(s). It has the same meaning/effect as
-/web-app/servlet/init-param element in "web.xml". You can specify more
-than one initParameter. * `realm` - string, optional. Defines security
+path by means of that container.
+
+| initParameter
+| function(String key, String value)
+| -
+| Adds web-application initialization parameter. It has the same meaning/effect as
++/web-app/servlet/init-param+ element in "web.xml". You can specify more
+than one initParameter.
+|===
+
+ * `initParameter` , optional, multiple. Defines 
+ * `realm` - string, optional. Defines security
 realm for the given web-application. See more information in chapter
 link:Security-realms[Security Realms]. * `realmConfigFile` - string or
 java.io.File, optional. Defines properties file, containing security
