@@ -5,6 +5,7 @@
 * [Getting started](Getting-started)
 * [Main features](Main-features)
 * [Switching between jetty and servlet-API versions](Switching-between-Jetty-and-servlet-API-versions)
+* [Multiple web apps support](Multiple-web-apps-support)
 * [Gretty tasks](Gretty-tasks)
 * [Gretty configuration](Gretty-configuration)
 * [Gretty task classes](Gretty-task-classes)
