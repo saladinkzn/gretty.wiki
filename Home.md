@@ -7,22 +7,6 @@
 * [Switching between jetty and servlet-API versions](Switching-between-Jetty-and-servlet-API-versions)
 * [Jetty tasks](JettyTasks)
 * [Jetty configuration](JettyConfiguration)
-* Supported tasks
-  <a name="supportedTasks"></a>
-  * [jettyRun task](jettyRun-task)
-  * [run task](run-task)
-  * [jettyRunDebug task](jettyRunDebug-task)
-  * [debug task](debug-task)
-  * [jettyRunWar task](jettyRunWar-task)
-  * [jettyRunWarDebug task](jettyRunWarDebug-task)
-  * [jettyStart task](jettyStart-task)
-  * [jettyStartDebug task](jettyStartDebug-task)
-  * [jettyStartWar task](jettyStartWar-task)
-  * [jettyStartWarDebug task](jettyStartWarDebug-task)
-  * [jettyStop task](jettyStop-task)
-  * [jettyRestart task](jettyRestart-task)
-  * [jettyBeforeIntegrationTest task](jettyBeforeIntegrationTest-task)
-  * [jettyAfterIntegrationTest task](jettyAfterIntegrationTest-task)
 * Task classes
   * [GrettyStartTask](GrettyStartTask)
   * [GrettyServiceTask](GrettyServiceTask)
