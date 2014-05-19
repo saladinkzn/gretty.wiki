@@ -1,10 +1,16 @@
-Add the following to "build.gradle" of your web-application:
+Add the following to "build.gradle" of your web-app:
 
 ```groovy
 apply from: 'https://raw.github.com/akhikhl/gretty/master/pluginScripts/gretty.plugin'
 ```
 
-then do "gradle jettyRun" from command-line.
+That's all! Now you can start your web-app with the command:
+
+```bash
+gradle jettyRun
+```
+
+you can also use other [tasks for running and debugging](Home#supportedTasks) your web-app or [configure Gretty](GrettyConfiguration) to your needs.
 
 Alternatively, you can download the script from https://raw.github.com/akhikhl/gretty/master/pluginScripts/gretty.plugin 
 to the project folder and include it like this:
@@ -33,26 +39,6 @@ repositories {
 apply plugin: 'gretty'
 ```
 
-* **Gotcha:** don't try to apply from "grettyX-X.plugin" AND define classpath for gretty simultaneously:
-
-  ```groovy
-  // ATTENTION: this script does not work! It contains error!
-  buildscript {
-    repositories {
-      jcenter()
-    }
-    
-    dependencies {
-      classpath 'org.akhikhl.gretty:gretty-plugin:+'
-    }
-  }
-
-  repositories {
-    jcenter()
-  }
-
-  apply from: 'https://raw.github.com/akhikhl/gretty/master/pluginScripts/gretty.plugin'
-  ```
-  The following happens, when you try to use this script: gradle loads gretty-plugin JARs twice, class-loading gets confused and you get exceptions like GroovyCastException.
+If you experience problems starting Gretty, first look into [troubleshooting](Troubleshooting) section. If it does not help, raise an issue at [Gretty issue tracker](https://github.com/akhikhl/gretty/issues) or [send an email](mailto:akhikhl@gmail.com) to Gretty developer.
 
 All versions of gretty are available at jcenter and maven central under the group 'org.akhikhl.gretty'.
