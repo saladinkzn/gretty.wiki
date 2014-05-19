@@ -1,12 +1,10 @@
-image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
+![logo](http://akhikhl.github.io/gretty/media/gretty_logo.png "gretty logo")
 
-=== Welcome to Gretty wiki!
+### Welcome to Gretty wiki!
 
-:toc:
-
-* link:Getting-started[Getting started]
-* link:Main-features[Main features]
-* link:Switching-between-Jetty-and-servlet-API-versions[Switching between jetty and servlet-API versions]
+* [Getting started](Getting-started)
+* [Main features](Main-features)
+* [Switching between jetty and servlet-API versions](Switching-between-Jetty-and-servlet-API-versions)
 * [Gretty tasks](Gretty-tasks)
 * [Gretty configuration](Gretty-configuration)
 * [Gretty task classes](Gretty-task-classes)
@@ -28,4 +26,3 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 * [Integration tests support](Integration-tests-support)
 * [Publishing gretty to sonatype and bintray](Publishing-gretty-to-sonatype-and-bintray)
 * [Troubleshooting](Troubleshooting)
-
