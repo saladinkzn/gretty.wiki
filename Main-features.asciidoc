@@ -1,3 +1,5 @@
+image::http://akhikhl.github.io/gretty/media/gretty_logo.png[logo]
+
 link:Gretty-tasks[Start/stop/test/debug web-apps with Gretty tasks]::
   Gretty implements simple to use and flexible gradle tasks, which fully 
 automate starting, stopping, testing and debugging web-apps. Tasks work
