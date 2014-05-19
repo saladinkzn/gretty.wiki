@@ -1,0 +1,32 @@
+[[syntax]]
+Syntax
+^^^^^^
+
+code,groovy-------------------------------------------------------------------------
+code,groovy
+gretty {
+  // ...
+  integrationTestTask = 'integrationTest' // name of existing gradle task
+  // ...
+}
+-------------------------------------------------------------------------
+
+[[effects]]
+Effects
+^^^^^^^
+
+When you run `gradle integrationTest` from command-line, Gretty starts
+Jetty before `integrationTest` task and stops it after.
+
+*Attention:* Gretty does not define integration test task nor does it
+augment it in any way. All it does is start and stop Jetty.
+
+[[workflow]]
+Workflow
+^^^^^^^^
+
+image:http://akhikhl.github.io/gretty/media/integrationTest_StateDiagram.svg[integrationTest_StateDiagram.svg,title="integrationTest Diagram"]
+
+See also:
+link:jettyBeforeIntegrationTest-task[jettyBeforeIntegrationTest task]
+and link:jettyAfterIntegrationTest-task[jettyAfterIntegrationTest task].
