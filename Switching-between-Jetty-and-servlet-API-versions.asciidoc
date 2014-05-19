@@ -1,6 +1,6 @@
 To use specific version of jetty and servlet API, add one of the
 following to "build.gradle" of your web-application (instead of
-'gretty.plugin'):
+"gretty.plugin"):
 
 [source,groovy]
 ----
