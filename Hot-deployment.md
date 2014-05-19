@@ -2,7 +2,7 @@ Gretty supports hot deployment: whenever the classes, jars or resources [compris
 
 Gretty hot deployment assumes the following defaults:
 
-* [scanInterval](Configuration#scanInterval) is set to zero, that means that hot deployment is disabled. You need to assign it to non-zero value to enable hot deployment.
+* [scanInterval](JettyConfiguration#scanInterval) is set to zero, that means that hot deployment is disabled. You need to assign it to non-zero value to enable hot deployment.
 
 Hot deployment scans the following folders:
 
@@ -18,7 +18,7 @@ Current implementation of hot deployment does not detect changes in Gretty confi
 
 You can fine-tune hot deployment by adjusting the following configuration properties:
 
-* [scanDir](Configuration#scanDir) defines one or more directories, scanned by hot-deployment. The directory could be a string, denoting relative (to the project) or absolute path, or instance of java.io.File class. You should not call "scanDir" for the following folders:
+* [scanDir](JettyConfiguration#scanDir) defines one or more directories, scanned by hot-deployment. The directory could be a string, denoting relative (to the project) or absolute path, or instance of java.io.File class. You should not call "scanDir" for the following folders:
 
   * `"${projectDir}/build/classes/main"`
   * `"${projectDir}/build/resources/main"`
@@ -28,6 +28,6 @@ You can fine-tune hot deployment by adjusting the following configuration proper
 
   Also you should not call scanDir for dependency jars or overlay WARs - all these things are already scanned by hot deployment.
 
-* [onScan](Configuration#onScan) defines closure to be called on hot-deployment scan, i.e. each scanInterval seconds. The function is called unconditionally, regardless of whether hot deployment detects changed files or not.
+* [onScan](JettyConfiguration#onScan) defines closure to be called on hot-deployment scan, i.e. each scanInterval seconds. The function is called unconditionally, regardless of whether hot deployment detects changed files or not.
 
-* [onScanFilesChanged](Configuration#onScanFileChanged) defines closure to be called whenever hot-deployment detects that files or folders were changed. The closure receives List<File> as the parameter, which holds all changed files and folders.
+* [onScanFilesChanged](JettyConfiguration#onScanFileChanged) defines closure to be called whenever hot-deployment detects that files or folders were changed. The closure receives List<File> as the parameter, which holds all changed files and folders.

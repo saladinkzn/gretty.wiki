@@ -1,6 +1,6 @@
 This is task class you can instantiate and configure in your gradle scripts. Many standard Gretty tasks are actually instances of this class.
 
-**Attention:** this is "low-level" class. You will have to program properties and dependencies on other tasks yourself. If this is too much and you want that "things just work", consider using [jettyRun task](jettyRun-task) or other [supported tasks](Home#supportedTasks).
+**Attention:** this is "low-level" class. You will have to program properties and dependencies on other tasks yourself. If this is too much and you want that "things just work", consider using [jettyRun task](jettyRun-task) or other [supported tasks](JettyTasks).
 
 ### Syntax
 
@@ -70,16 +70,16 @@ task('myJettyRun', type: GrettyStartTask) {
   - when true, Gretty does not instruct Jetty to stop and does not wait for Jetty to finish. Instead, Jetty process is still running and Gradle proceeds with normal execution of tasks, which allows to implement integration tests. 
   - when false, Gretty always waits for Jetty process to finish.
 <a name="port"></a>
-* `port` - integer, optional, default is [project.gretty.port](Configuration#port).<br>
+* `port` - integer, optional, default is [project.gretty.port](JettyConfiguration#port).<br>
   Defines TCP-port used by Jetty for incoming HTTP-requests.
 <a name="servicePort"></a>
-* `servicePort` - integer, optional, default is [project.gretty.servicePort](Configuration#servicePort).<br>
+* `servicePort` - integer, optional, default is [project.gretty.servicePort](JettyConfiguration#servicePort).<br>
   Defines TCP-port used by Gretty to send commands to Jetty process.
 <a name="statusPort"></a>
-* `statusPort` - integer, optional, default is [project.gretty.statusPort](Configuration#statusPort).<br>
+* `statusPort` - integer, optional, default is [project.gretty.statusPort](JettyConfiguration#statusPort).<br>
   Defines TCP-port used by Jetty process to send status to Gretty.
 <a name="contextPath"></a>
-* `contextPath` - string, optional, default is [project.gretty.contextPath](Configuration#contextPath).<br>
+* `contextPath` - string, optional, default is [project.gretty.contextPath](JettyConfiguration#contextPath).<br>
   Defines context path for the web-application. "contextPath" affects only jettyRun[War][Debug], jettyStart[War][Debug] tasks. If you assemble WAR file and deploy it to some servlet container, you'll have to define context path by means of that container.
 <a name="initParameter"></a>
 * `initParameter` - function(String key, String value), optional, multiple.<br>
@@ -93,11 +93,11 @@ task('myJettyRun', type: GrettyStartTask) {
   Defines properties file, containing security realm properties. When realmConfigFile is relative, Gretty tries to resolve it against project.webAppDir. When not specified, GrettyStartTask borrows realm definition from gretty configuration.<br>
   See more information in chapter [Security Realms](Security-realms).
 <a name="jettyXmlFile"></a>
-* `jettyXmlFile` - string or java.io.File, optional, default is [project.gretty.jettyXmlFile](Configuration#jettyXmlFile).<br>
+* `jettyXmlFile` - string or java.io.File, optional, default is [project.gretty.jettyXmlFile](JettyConfiguration#jettyXmlFile).<br>
   Defines name and/or location of "jetty.xml" file.<br>
   See more information in chapter [jetty.xml support](jetty.xml-support).
 <a name="jettyEnvXmlFile"></a>
-* `jettyEnvXmlFile` - string or java.io.File, default is [project.gretty.jettyEnvXmlFile](Configuration#jettyEnvXmlFile).<br>
+* `jettyEnvXmlFile` - string or java.io.File, default is [project.gretty.jettyEnvXmlFile](JettyConfiguration#jettyEnvXmlFile).<br>
   Defines name and/or location of "jetty-env.xml" file.<br>
   See more information in chapter [jetty-env.xml support](jetty-env.xml-support).
 <a name="onStart"></a>
@@ -107,7 +107,7 @@ task('myJettyRun', type: GrettyStartTask) {
 * `onStop` - function(Closure), optional, multiple.<br>
   Defines closure to be called just after jetty server is stopped.
 <a name="scanInterval"></a>
-* `scanInterval` - integer, optional, default is [project.gretty.scanInterval](Configuration#scanInterval).<br>
+* `scanInterval` - integer, optional, default is [project.gretty.scanInterval](JettyConfiguration#scanInterval).<br>
   Defines hot-deployment scan interval, in seconds.<br>
   See more information in chapter [Hot deployment](Hot-deployment).
 <a name="scanDir"></a>
@@ -130,31 +130,31 @@ task('myJettyRun', type: GrettyStartTask) {
   - when function(Map), enables fast-reload and adds the specified directory to fast-reloaded resources, with additional specification of `pattern` and `excludesPattern` to fine-tune fast-reloading.<br>
   See more information in chapter [Fast reload](Fast-reload).
 <a name="logbackConfigFile"></a>
-* `logbackConfigFile` - string, optional, default is [project.gretty.logbackConfigFile](Configuration#logbackConfigFile).<br>
+* `logbackConfigFile` - string, optional, default is [project.gretty.logbackConfigFile](JettyConfiguration#logbackConfigFile).<br>
   Defines the absolute or relative path to logback configuration file (.groovy or .xml).<br>
   See more information in chapter [Logging](Logging).
 <a name="loggingLevel"></a>
-* `loggingLevel` - string, optional, default is [project.gretty.loggingLevel](Configuration#loggingLevel).<br>
+* `loggingLevel` - string, optional, default is [project.gretty.loggingLevel](JettyConfiguration#loggingLevel).<br>
   Defines slf4j logging-level for jetty process.<br>
   See more information in chapter [Logging](Logging).
 <a name="consoleLogEnabled"></a>
-* `consoleLogEnabled` - boolean, optional, default is [project.gretty.consoleLogEnabled](Configuration#consoleLogEnabled).<br>
+* `consoleLogEnabled` - boolean, optional, default is [project.gretty.consoleLogEnabled](JettyConfiguration#consoleLogEnabled).<br>
   Defines, whether log messages are written to the terminal.<br>
   See more information in chapter [Logging](Logging).
 <a name="fileLogEnabled"></a>
-* `fileLogEnabled` - boolean, optional, default is [project.gretty.fileLogEnabled](Configuration#fileLogEnabled).<br>
+* `fileLogEnabled` - boolean, optional, default is [project.gretty.fileLogEnabled](JettyConfiguration#fileLogEnabled).<br>
   Defines, whether log messages are written to the log-file.<br>
   See more information in chapter [Logging](Logging).
 <a name="logFileName"></a>
-* `logFileName` - string, optional, default is [project.gretty.logFileName](Configuration#logFileName).<br>
+* `logFileName` - string, optional, default is [project.gretty.logFileName](JettyConfiguration#logFileName).<br>
   Defines log file name (without path).<br>
   See more information in chapter [Logging](Logging).
 <a name="logDir"></a>
-* `logDir` - string, optional, default is [project.gretty.logDir](Configuration#logDir).<br>
+* `logDir` - string, optional, default is [project.gretty.logDir](JettyConfiguration#logDir).<br>
   Defines directory, where log file is created.<br>
   See more information in chapter [Logging](Logging).
 <a name="jvmargs"></a>
-* `jvmArgs` - List<String>, optional, default is [project.gretty.jvmArgs](Configuration#jvmArgs).<br>
+* `jvmArgs` - List<String>, optional, default is [project.gretty.jvmArgs](JettyConfiguration#jvmArgs).<br>
   Defines JVM arguments for Jetty process.
 <a name="classPath"></a>
 * `classPath` - List<URL>, optional, default is project's runtime classpath.<br>
@@ -173,4 +173,4 @@ task('myJettyRun', type: GrettyStartTask) {
 
 ![GrettyStartTask_StateDiagram.svg](http://akhikhl.github.io/gretty/media/GrettyStartTask_StateDiagram.svg "GrettyStartTask Diagram")
 
-See also: [Gretty supported tasks](Home#supportedTasks).
+See also: [Gretty supported tasks](JettyTasks).

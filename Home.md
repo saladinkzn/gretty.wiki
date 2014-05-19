@@ -5,6 +5,8 @@
 * [Main features](Main-features)
 * [Usage](Usage)
 * [Switching between jetty and servlet-API versions](Switching-between-Jetty-and-servlet-API-versions)
+* [Jetty tasks](JettyTasks)
+* [Jetty configuration](JettyConfiguration)
 * Supported tasks
   <a name="supportedTasks"></a>
   * [jettyRun task](jettyRun-task)
@@ -24,7 +26,6 @@
 * Task classes
   * [GrettyStartTask](GrettyStartTask)
   * [GrettyServiceTask](GrettyServiceTask)
-* [Configuration](Configuration)
 * [WAR Overlays](War-overlays)
 * [Security Realms](Security-realms)
 * [Hot deployment](Hot-deployment)
