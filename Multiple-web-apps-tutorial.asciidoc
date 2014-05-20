@@ -170,9 +170,9 @@ farm {
 ----
 ====
 
-== Farm-specific server properties
+== Farms and server-specific properties
 
-Farm configuration defines it's own set of server-specific properties. When you run a farm, all server-specific properties defined in gretty configurations are ignored and server-specific properties defined in farm configuration are used. For example:
+Farm configuration defines it's own set of server-specific properties. When you run a farm task, it uses server-specific properties defined in farm configuration and ignores server-specific properties defined in gretty configurations. For example:
 
 [source,groovy]
 ----
@@ -186,6 +186,27 @@ farm {
 }
 ----
 
-When you invoke `gradle farmRun`, it will use port 9191, not 8181.
+When you invoke `gradle farmRun`, it serves port 9191, not 8181.
 
-NOTE: farm does not define any webapp-specific properties, like contextPath, initParameter etc. Instead, it applies any web-app specific properties, defined in gretty configurations, to their respective webapps.
+When you invoke `gradle jettyRun`, it serves port 8181, because jettyXXX tasks don't use farms.
+
+NOTE: farm does not define any farm-wide webapp-specific properties, like contextPath, initParameter etc. Instead, it applies all web-app specific properties, defined in gretty configurations, to their respective webapps.
+
+== Webapp-specific properties override
+
+Farms support a mechanism for overriding any webapp-specific properties:
+
+[source,groovy]
+----
+gretty {
+  contextPath = '/abc'
+}
+
+farm {
+  webapp project, contextPath: '/def'
+}
+----
+
+When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
+
+When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
