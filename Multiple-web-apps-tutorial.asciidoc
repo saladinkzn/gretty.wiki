@@ -2,7 +2,7 @@ Gretty can start arbitrary number of web-apps: either projects or compiled WARs.
 
 This chapter represents informal step-by-step tutorial for multiple web-apps feature. When you are done with this, you can systematically learn link:Multiple-web-apps-formal-concept[Multiple web-apps formal concept], link:Farm-tasks[Farm tasks], link:Farm-configuration[Farm configuration] and link:Farm-task-classes[Farm task classes].
 
-== Multiple web-apps setup
+== Simplest multiple web-apps setup
 
 Create three empty folders: ProjectA, ProjectB and ProjectC, so that folder tree looks like this:
 
@@ -71,4 +71,4 @@ Press any key to stop the jetty server.
 
 Of course, web-apps yet contain no pages, no servlets, so you should not expect anything interesting in the browser. But, as soon as you add pages or/and servlets to the web-apps, things will get real.
 
-Now explanation on the details of what we just did. We defined three gradle projects: two were facilitated with gretty plugin and one - with gretty-farm plugin. The ones with gretty plugin are usual web-apps, with src/main/webapp, configuration files, servlets etc.etc. The one with gretty-farm plugin is special. It defines *farm* - logical group of web-apps that should be run together. By default all subprojects of farm project, which are facilitated with gretty plugin, are automatically added to the farm. Gretty-farm plugin also defines new, distinct set of tasks for running farms: farmRun, farmRunDebug, farmRunWar, farmRunWarDebug, etc. (see complete list of farm tasks link:Farm-tasks[here]).
+Now explanation on the details of what we just did. We defined three gradle projects: two were facilitated with gretty plugin and one - with gretty-farm plugin. The ones with gretty plugin are usual web-apps, potentially with src/main/webapp, configuration files, servlets etc.etc. The one with gretty-farm plugin is special. It defines *farm* - logical group of web-apps that should be run together. By default all subprojects of farm project, which are facilitated with gretty plugin, are automatically added to the farm. Gretty-farm plugin also defines new, distinct set of tasks for running farms: farmRun, farmRunDebug, farmRunWar, farmRunWarDebug, etc. (see complete list of farm tasks link:Farm-tasks[here]).
