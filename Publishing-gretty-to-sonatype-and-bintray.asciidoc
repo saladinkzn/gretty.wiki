@@ -1,36 +1,51 @@
-Gretty sources are configured for publishing gretty artifacts to
-sonatype and bintray. Publishing typically consists of two steps:
+IMPORTANT: you only need this topic, if you are maintainer of Gretty and you are going to publish it's artifacts to Bintray and Maven Central.
+
+Gretty sources are configured for publishing gretty artifacts to Bintray and Maven Central. Publishing typically consists of two steps:
 
 1.  Define publishing-specific properties
 2.  Invoke publishing task.
 
 Below are the detailed instructions.
 
-[[publishing-to-sonatype]]
-Publishing to sonatype
-^^^^^^^^^^^^^^^^^^^^^^
+== Publishing to sonatype
 
-1.  Create GPG signing key, add it to your public key ring.
-2.  Publish public GPG key to public keyserver, for example, to
-keyserver.ubuntu.com
-3.  Create file "gradle.properties" in ~/.gradle, insert the following
-content to it:
+. Create GPG signing key, add it to your public key ring.
+. Publish public GPG key to public keyserver, for example, to keyserver.ubuntu.com
+. Create file "gradle.properties" in ~/.gradle, insert the following content to it:
++
+----
+signing.keyId={gpg-key-id}
+signing.password={gpg-key-passphrase}
+signing.secretKeyRingFile=/home/yourUserName/.gnupg/secring.gpg
+sonatypeUsername={sonatype-username}
+sonatypePassword={sonatype-password}
+----
++
+(Please substitute real values instead of curly braces).
 
-`gradle   signing.keyId={gpg-key-id}   signing.password={gpg-key-passphrase}   signing.secretKeyRingFile=/home/yourUserName/.gnupg/secring.gpg   sonatypeUsername={sonatype-username}   sonatypePassword={sonatype-password}` +
- (Please substitute real values instead of curly braces). 4. Run from
-command line: `shell gradle uploadArchives -PpublishToSonatype=true`
+. Run from command line: 
++
+[code,bash]
+----
+gradle uploadArchives -PpublishToSonatype=true
+----
 
-[[publishing-to-bintray]]
-Publishing to bintray
-^^^^^^^^^^^^^^^^^^^^^
+== Publishing to bintray
 
-1.  Upload private and public armored GPG key at
-https://bintray.com/profile/edit, section "GPG Signing".
-2.  Tick the checkbox "Sign this repository's files with key from: ..."
-at https://bintray.com/yourUserName/maven/edit?tab=general
-3.  Create file "gradle.properties" in ~/.gradle, insert the following
-content to it:
+. Upload private and public armored GPG key to https://bintray.com/profile/edit, section "GPG Signing".
+. Tick the checkbox "Sign this repository's files with key from: ..." at https://bintray.com/yourUserName/maven/edit?tab=general
+. Create file "gradle.properties" in ~/.gradle, insert the following content to it:
++
+----
+bintrayUser={bintray-user-name}
+bintrayKey={bintray-API-key}
+----
++
+(Please substitute real values instead of curly braces). 
 
-`groovy   bintrayUser={bintray-user-name}   bintrayKey={bintray-API-key}`
-(Please substitute real values instead of curly braces). 4. Run from
-command line: `bash   gradle bintrayUpload`
+. Run from command line: 
++
+[code,bash]
+----
+gradle bintrayUpload
+----
