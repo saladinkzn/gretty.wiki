@@ -1,18 +1,21 @@
 image::http://akhikhl.github.io/gretty/media/gretty_logo.png[logo]
 
-link:Gretty-tasks[Start/stop/test/debug web-apps with Gretty tasks]::
-  Gretty implements simple to use and flexible gradle tasks, which fully 
-automate starting, stopping, testing and debugging web-apps. Tasks work
-out-of-the-box, without additional configuration, but are fully 
-configurable/customizable.
-link:Multiple-web-apps-support[Multiple web-apps support]::
-  Gretty can start arbitrary number of web-apps: either projects or
-compiled WARs. This feature also works nicely with integration tests.
-link:Switching-between-jetty-and-servlet-API-versions[Easy switch between jetty and servlet-API versions]::
-  Gretty supports jetty 7, 8 and 9 and servlet API 2.5, 3.0.1 and 3.1.0 out-of-the-box. Switch is done by changing one line in "build.gradle".
-link:War-overlays[WAR Overlays]::
-  Gretty can generate WAR overlays automatically, each time you build your project.
-  Also overlays are supported for inplace running and for debugging tasks.
+== link:Gretty-tasks[Gradle tasks]
+Gretty provides gradle tasks, which fully automate starting, stopping, testing and debugging web-apps. 
+Tasks work out-of-the-box, without additional configuration, but are fully configurable/customizable.
+
+== link:Multiple-web-apps-support[Multiple web-apps support]
+Gretty can start arbitrary number of web-apps: either projects or compiled WARs. 
+This feature works nicely with integration tests and is fully configurable/customizable.
+
+== link:Switching-between-jetty-and-servlet-API-versions[Switch between jetty and servlet-API versions]::
+Gretty supports jetty 7, 8 and 9 and servlet API 2.5, 3.0.1 and 3.1.0 out-of-the-box. 
+Switch between versions is done by changing one line in "build.gradle".
+
+== link:War-overlays[Web-app overlays]::
+Gretty can generate WAR overlays automatically, each time you build your project.
+Overlays are also supported when running inplace (without WAR) and when debugging.
+
 link:Security-realms[Security Realms]::
   Gretty supports jetty security realms out-of-the-box.
 link:Hot-deployment[Hot deployment]::
