@@ -30,8 +30,8 @@ Gretty supports jetty security realms out-of-the-box.
 See more information at link:Security-realms[Security Realms].
 
 == Hot deployment
-Gretty accurately reloads your web-application, as soon as assets or code have changed. +
-*New and super hot:* Gretty automatically recompiles and then restarts your web-app, as soon as source code files have changed.
+Gretty automatically reloads your web-application, as soon as some assets have changed. +
+Gretty automatically recompiles and then reloads your web-app, as soon as source code files have changed.
  +
 See more information at link:Hot-deployment[Hot deployment].
 
