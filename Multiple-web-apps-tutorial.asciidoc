@@ -10,5 +10,42 @@ Create three gradle projects: ProjectA, ProjectB and ProjectC, so that project s
 ProjectA
 |-- ProjectB
 |-- ProjectC
-\-- settings.gradle // contains include 'ProjectB', 'ProjectC'
+\-- settings.gradle // include 'ProjectB', 'ProjectC'
 ----
+
+Populate ProjectB and ProjectC with java sources and web-app config. You can take https://github.com/akhikhl/gretty/tree/master/examples/helloGretty9[sources of helloGretty9] web-app as a starting point.
+
+IMPORTANT: Both projects should belong to the same project tree. This is implemented with the help of "settings.gradle". See also: http://www.gradle.org/docs/current/userguide/multi_project_builds.html[Chapter 56. Multi-project Builds] in Gradle documentation.
+
+Create file "ProjectA/build.gradle", insert code:
+
+[source,groovy]
+----
+buildscript {
+  repositories {
+    mavenLocal()
+    jcenter()
+  }
+
+  dependencies {
+    classpath 'org.akhikhl.gretty:gretty9-plugin:+'
+  }
+}
+
+apply plugin: 'gretty-farm'
+----
+
+Create file "ProjectA/ProjectB/build.gradle", insert code:
+
+[source,groovy]
+----
+apply plugin: 'gretty'
+----
+
+Create file "ProjectA/ProjectC/build.gradle", insert code:
+
+[source,groovy]
+----
+apply plugin: 'gretty'
+----
+
