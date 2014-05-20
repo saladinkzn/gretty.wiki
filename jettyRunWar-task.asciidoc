@@ -1,28 +1,21 @@
-[[syntax]]
-Syntax
-^^^^^^
+jettyRunWar starts web-app on WAR-file, in interactive mode.
 
-code,shell------------------ code,shell
+== Syntax
+
+[source,bash]
+----
 gradle jettyRunWar
-------------------
+----
 
-[[effects]]
-Effects
-^^^^^^^
-
-1.  The web-application gets compiled and assembled into WAR-file (if
-it's not up-to-date).
-2.  Embedded jetty starts in separate java process against WAR-file and
-listens for HTTP-requests on link:Gretty-configuration#port[port]
-(default 8080).
-3.  Gretty waits for the user keypress.
-4.  When user presses any key (in the same terminal), jetty process
-shuts down.
+== Effects
+.  The web-application gets compiled and assembled into WAR-file (if it's not up-to-date).
+.  Embedded jetty starts in separate java process against WAR-file and listens for HTTP-requests 
+on link:Gretty-configuration#port[port] (default 8080).
+.  Gretty waits for the user keypress.
+.  When user presses any key (in the same terminal), jetty process shuts down.
 5.  Gretty waits for jetty process to complete.
 6.  Gradle script continues normal execution of tasks.
 
-[[workflow]]
-Workflow
-^^^^^^^^
+== Workflow
 
-image:http://akhikhl.github.io/gretty/media/jettyRunWar_StateDiagram.svg[jettyRunWar_StateDiagram.svg,title="jettyRun Diagram"]
+image::http://akhikhl.github.io/gretty/media/jettyRunWar_StateDiagram.svg[]
