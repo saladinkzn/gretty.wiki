@@ -1,4 +1,4 @@
-Starts web-app on WAR-file.
+jettyStartWar starts web-app on WAR-file.
 
 == Syntax
 
