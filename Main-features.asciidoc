@@ -10,7 +10,7 @@ See more information at link:Gretty-tasks[Gretty tasks] and link:Farm-tasks[Farm
 Gretty can start arbitrary number of web-apps: either projects or compiled WARs. 
 This feature works nicely with integration tests and is fully configurable/customizable.
  +
-See more information at link:Multiple-web-apps-support[Multiple web-apps support].
+See more information at link:Multiple-web-apps-tutorial[Multiple web-apps tutorial] and link:Multiple-web-apps-formal-concept[Multiple web-apps formal concept].
 
 == Switch between jetty and servlet-API versions
 Gretty supports jetty 7, 8 and 9 and servlet API 2.5, 3.0.1 and 3.1.0 out-of-the-box. 
