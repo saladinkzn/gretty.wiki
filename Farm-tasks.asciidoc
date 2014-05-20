@@ -68,6 +68,12 @@ When you insert `apply plugin: 'gretty-farm'` to "build.gradle", Gretty facilita
 | -
 | -
 
+| link:farmIntegrationTest-task[farmIntegrationTest task]
+| Invokes integrationTest task on web-app projects of default farm
+| -
+| -
+| -
+
 | link:farmBeforeIntegrationTest-task[farmBeforeIntegrationTest]
 | Starts web-apps of default farm before integration tests
 | farmAfterIntegrationTest
@@ -159,6 +165,12 @@ then Gretty facilitates the project with the following gradle tasks:
 
 | link:farmRestart-task[farmRestartXYZ]
 | Restarts web-apps of farm "XYZ"
+| -
+| -
+| -
+
+| link:farmIntegrationTest-task[farmIntegrationTest task]
+| Invokes integrationTest task on web-app projects of farm "XYZ"
 | -
 | -
 | -
