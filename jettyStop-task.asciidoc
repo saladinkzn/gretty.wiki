@@ -9,6 +9,6 @@ gradle jettyStop
 
 == Effects
 
-jettyStop does not build source code, it only sends "stop" signal to
+jettyStop does not build source code, it only sends "stop" command to
 localhost:link:Gretty-configuration#servicePort[servicePort]. Usually
 jettyStop is used to stop Gretty/Jetty process started by jettyStart[War][Debug].
