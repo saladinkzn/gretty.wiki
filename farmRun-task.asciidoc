@@ -9,7 +9,7 @@ gradle farmRun
 
 == Effects
 . Each farm web-app gets compiled (if it's not up-to-date).
-. If farm configuration link:Multiple-web-apps-tutorial#Mixing-inplace--and-WAR-mode[overrides inplace property] for some web-apps to `false`, then each of these web-apps is assembled into WAR-file (if it’s not up-to-date).
+. If farm configuration link:Multiple-web-apps-tutorial#Mixing-inplace-and-WAR-mode[overrides inplace property] for some web-apps to `false`, then each of these web-apps is assembled into WAR-file (if it’s not up-to-date).
 . Embedded jetty starts in separate java process against compiled
 classes and their dependencies (and, optionally, WAR-files) and listens for HTTP-requests on
 link:Farm-configuration#port[port] (default 8080).
