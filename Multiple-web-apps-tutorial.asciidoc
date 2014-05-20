@@ -4,18 +4,22 @@ This chapter represents informal step-by-step tutorial for multiple web-apps fea
 
 == Multiple web-apps setup
 
-Create three gradle projects: ProjectA, ProjectB and ProjectC, so that project structure looks this way:
+Create three empty folders: ProjectA, ProjectB and ProjectC, so that folder tree looks like this:
 
 ----
 ProjectA
 |-- ProjectB
-|-- ProjectC
-\-- settings.gradle // include 'ProjectB', 'ProjectC'
+\-- ProjectC
 ----
 
-Populate ProjectB and ProjectC with java sources and web-app config. You can take https://github.com/akhikhl/gretty/tree/master/examples/helloGretty9[sources of helloGretty9] web-app as a starting point.
+Create file "ProjectA/settings.gradle", insert code: 
 
-IMPORTANT: Both projects should belong to the same project tree. This is implemented with the help of "settings.gradle". See also: http://www.gradle.org/docs/current/userguide/multi_project_builds.html[Chapter 56. Multi-project Builds] in Gradle documentation.
+[source,groovy]
+----
+include 'ProjectA', 'ProjectB'
+----
+
+Explanation: we organize multi-project setup, so that multiple web-apps can be started/stopped by gretty-farm plugin.
 
 Create file "ProjectA/build.gradle", insert code:
 
@@ -23,12 +27,11 @@ Create file "ProjectA/build.gradle", insert code:
 ----
 buildscript {
   repositories {
-    mavenLocal()
     jcenter()
   }
 
   dependencies {
-    classpath 'org.akhikhl.gretty:gretty9-plugin:+'
+    classpath 'org.akhikhl.gretty:gretty-plugin:+'
   }
 }
 
@@ -49,3 +52,23 @@ Create file "ProjectA/ProjectC/build.gradle", insert code:
 apply plugin: 'gretty'
 ----
 
+Done! Now you can run multiple web-apps by running the following command in ProjectA:
+
+[source,bash]
+----
+gradle farmRun
+----
+
+Expected output:
+
+----
+Jetty server 9.1.0.v20131115 started.
+:ProjectB runs at the address http://localhost:8080/ProjectB
+:ProjectC runs at the address http://localhost:8080/ProjectC
+servicePort: 9900, statusPort: 9901
+Press any key to stop the jetty server.
+----
+
+Of course, web-apps yet contain no pages, no servlets, so you should not expect anything interesting in the browser. But, as soon as you add pages or/and servlets to the web-apps, things will get real.
+
+Now explanation on the details of what we just did. We defined three gradle projects: two were facilitated with gretty plugin and one - with gretty-farm plugin. The ones with gretty plugin are usual web-apps, with src/main/webapp, configuration files, servlets etc.etc. The one with gretty-farm plugin is special. It defines *farm* - logical group of web-apps that should be run together. By default all subprojects of farm project, which are facilitated with gretty plugin, are automatically added to the farm. Gretty-farm plugin also defines new, distinct set of tasks for running farms: farmRun, farmRunDebug, farmRunWar, farmRunWarDebug, etc. (see complete list of farm tasks link:Farm-tasks[here]).
