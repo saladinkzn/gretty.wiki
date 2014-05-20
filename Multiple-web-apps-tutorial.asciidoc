@@ -211,7 +211,7 @@ When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
 
 When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
 
-== Mixing inplace- and WAR-mode
+== Mixing inplace and WAR mode
 
 By default, farmRun, farmRunDebug, farmStart, farmStartDebug tasks start all web-apps "inplace", without creating WAR-files. 
 
