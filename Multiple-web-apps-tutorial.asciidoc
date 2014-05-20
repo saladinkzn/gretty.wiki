@@ -90,7 +90,7 @@ farm {
 }
 ----
 
-here we express project locations in project-path syntax: first +:+ symbol corresponds to the root project, subsequent +:+ symbols correspond to file separators, so project path ":A:B:C" corresponds to file path "rootProject/A/B/C".
+here we express project locations in project-path syntax: first ":" symbol corresponds to the root project, subsequent ":" symbols correspond to file separators, so project path ":A:B:C" corresponds to file path "rootProject/A/B/C".
 
 == Multiple farms
 
@@ -138,7 +138,7 @@ webapp project(':ProjectA')
 ----
 ====
 
-TIP: You can even run multiple farms in parallel, provided that each farm gets distinct set of TCP-ports (see more information on farm TCP-ports link:Farm-configuration[here].
+TIP: You can even invoke tasks for different farms in parallel, provided that each farm gets distinct set of TCP-ports (see more information on farm TCP-ports link:Farm-configuration[here].
 
 == Combining web-app and farm
 
@@ -194,7 +194,7 @@ NOTE: farm does not define any farm-wide web-app-specific properties, like conte
 
 == Webapp-specific properties override
 
-Farms support a mechanism for overriding any web-app-specific properties:
+Farms support a mechanism for overriding any link:Gretty-configuration#webappSpecificProperties[web-app-specific properties]:
 
 [source,groovy]
 ----
@@ -210,6 +210,27 @@ farm {
 When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
 
 When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
+
+== Mixing inplace- and WAR-mode
+
+By default, farmRun, farmRunDebug, farmStart, farmStartDebug tasks start all web-apps "inplace", without creating WAR-files. 
+
+By default, farmRunWar, farmRunWarDebug, farmStartWar, farmStartWarDebug tasks start all web-apps via WAR-files.
+
+You can change this behavior with property override mechanism:
+
+[source,groovy]
+----
+farm {
+  webapp ':ProjectA'
+  webapp ':ProjectB', inplace: true  // farm tasks always run it inplace
+  webapp ':ProjectC', inplace: false // farm tasks always run it as WAR-file
+}
+----
+
+When you invoke `gradle farmRun` for this configuration, ProjectA and ProjectB start inplace, while ProjectC starts as WAR-file.
+
+When you invoke `gradle farmRunWar` for this configuration, ProjectA and ProjectC start as WAR-files, while ProjectB starts inplace.
 
 == Non-project WAR-based web-apps
 
