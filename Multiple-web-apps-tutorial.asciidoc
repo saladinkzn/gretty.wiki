@@ -211,6 +211,24 @@ When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
 
 When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
 
-== Debugging farm
+== Debugging a farm
 
-It is possible to debug a farm with running web-apps under any IDE with Java debugger support (like Netbeans or Eclipse). Gretty-farm plugin provides tasks with suffix `Debug` for it. There is one important requirement: the project, containing a farm, must be a JVM project (Java, Groovy, etc.), otherwise IDE refuses connecting to debugged JVM process over port 5005. This requirement is easily fulfilled, when you apply gretty-farm plugin to one of the web-apps, as link:#Combining-web-app-and-farm[described before].
+Gretty supports debugging a farm with running web-apps under any Java IDE (like Netbeans or Eclipse). Gretty-farm plugin provides tasks with suffix `Debug` for it. 
+
+IMPORTANT: The project, containing a farm, must be a JVM project (Java, Groovy, etc.), otherwise IDE refuses connecting to debugged JVM process over port 5005. This requirement is easily fulfilled, when you apply gretty-farm plugin to one of the web-apps, as link:#Combining-web-app-and-farm[described before].
+
+== Non-project WAR-based web-apps
+
+Farms support adding web-apps directly from WAR-file, without gradle project:
+
+[source,groovy]
+----
+farm {
+  webapp '/path/to/some/folder/MyWebApp1.war'
+  webapp '/path/to/some/folder/MyWebApp2.war'
+}
+----
+
+Of course, you can intermix project and non-project web-apps and run them all on the same Jetty server.
+
+TIP: Sometimes you will want to customize web-app-specific properties for non-project WAR-based web-app. This is achieved via link:Webapp-specific-properties-override[Webapp-specific properties override] mechanism.
