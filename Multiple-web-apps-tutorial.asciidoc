@@ -159,6 +159,7 @@ Everything added by gretty plugin relates to single web-app only. +
 Everything added by gretty-farm plugin relates to multiple web-apps, that you refer in farm configuration.
 
 [TIP]
+====
 Farm can refer current project using the following syntax:
 
 [code,groovy]
@@ -167,6 +168,7 @@ farm {
   webapp project
 }
 ----
+====
 
 == Farm-specific server properties
 
@@ -183,3 +185,7 @@ farm {
   webapp project
 }
 ----
+
+When you invoke `gradle farmRun`, it will use port 9191, not 8181.
+
+NOTE: farm does not define any webapp-specific properties, like contextPath, initParameter etc. Instead, it applies any web-app specific properties, defined in gretty configurations, to their respective webapps.
