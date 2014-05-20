@@ -1,5 +1,4 @@
-Gretty automatically invokes this task, when you define
-link:Farm-configuration#integrationTestTask[integrationTestTask] property in farm configuration.
+Gretty automatically invokes this task before farmIntegrationTest task.
 
 WARNING: Internal task, please, don't invoke it on command line!
 
