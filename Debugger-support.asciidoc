@@ -4,8 +4,8 @@ jettyRun starts web-application "normally", while jettyRunDebug starts
 web-application in suspended mode and listens for debugger commands on
 port 5005.
 
-Author of Gretty plugin tested debugging only under netbeans IDE. It
-should also work under eclipse IDE, but it's not tested yet.
+Author of Gretty plugin tested debugging only under Netbeans IDE. It
+should also work under other IDEs, but it's not tested yet.
 
 Author of Gretty plugin invites all interested parties to testing Gretty
 debugging features under other IDEs.
