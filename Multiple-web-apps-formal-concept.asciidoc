@@ -3,7 +3,13 @@ Provided that you already learned link:Multiple-web-apps-tutorial[Multiple web a
 == Definitions
 
 Farm:: 
-  Farm is a group of web-apps, that should be run together, on the same Jetty server. Farm has corresponding configuration object, created by gretty-farm plugin and customizable in gradle script.
+  Group of web-apps, that should run together, on the same Jetty server.
+
+Unnamed farm::
+  Farm configuration, accessed as `project.farm`. Gretty-farm plugin automatically creates unnamed farm.
 
 Farms::
-  Farms is a collection of farms (actually map [name:farm])
+  Collection of farm configurations (actually map [name:farm]), accessed as `project.farms`. Gretty-farm plugin automatically creates farms collection, by default containing only unnamed farm.
+
+Farm tasks::
+  Set of tasks specific to concrete farm. For unnamed farm, there are tasks "farmRun", "farmRunDebug", etc. For named farm "XYZ", there are tasks "farmRunXYZ", "farmRunDebugXYZ", etc. Gretty-farm plugin automatically creates farm tasks for unnamed farm and any farms defined in gradle script.
