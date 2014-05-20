@@ -1,3 +1,5 @@
+When you insert +apply plugin: \'gretty'+ to "build.gradle", Gretty plugin facilitates the project with the following gradle tasks:
+
 [cols="3,3,1,1,1", options="header"]
 |===
 | Tasks
