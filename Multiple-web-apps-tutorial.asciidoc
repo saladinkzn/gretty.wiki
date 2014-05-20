@@ -210,3 +210,7 @@ farm {
 When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
 
 When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
+
+== Debugging farm
+
+It is possible to run farms with web-apps under any Java Debugger. Gretty-farm plugin provides tasks with suffix `Debug` for it. There is one important requirement, when running debug tasks under IDE: the project, containing a farm, must be a JVM project (Java, Groovy, etc.), otherwise IDE refuses connecting to debugged JVM process over port 5005. This requirement is easily fulfilled, when you apply gretty-farm plugin to one of the web-apps, as link:#Combining-web-app-and-farm[described before].
