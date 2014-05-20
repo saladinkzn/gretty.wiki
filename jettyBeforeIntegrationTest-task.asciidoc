@@ -1,16 +1,14 @@
 Internal task, please, don't invoke it on command line!
 
-Gretty automatically defines and invokes this task, when you define
-link:Integration-tests-support["integrationTestTask"] property.
+Gretty automatically invokes this task, when you define
+link:Gretty-configuration#integrationTestTasl[integrationTestTask] property in gretty configuration.
 
-[[effects]]
-Effects
-^^^^^^^
+== Effects
 
-1.  Embedded jetty starts in separate java process against compiled
+. Embedded jetty starts in separate java process against compiled
 classes and their dependencies and listens for HTTP-requests on
 link:Gretty-configuration#port[port] (default 8080).
-2.  Gradle script waits until jetty is online.
-3.  Gradle script proceeds to integration test task.
+. Gradle script waits until jetty is online.
+. Gradle script proceeds to integration test task.
 
 See also: link:Integration-tests-support[integration tests support].
