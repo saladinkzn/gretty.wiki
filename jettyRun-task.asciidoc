@@ -21,4 +21,4 @@ Note that this task does not depend on "war" task, nor does it use WAR-file.
 
 == Workflow
 
-image:http://akhikhl.github.io/gretty/media/jettyRun_StateDiagram.svg[jettyRun_StateDiagram.svg,title="jettyRun Diagram"]
+image::http://akhikhl.github.io/gretty/media/jettyRun_StateDiagram.svg[]
