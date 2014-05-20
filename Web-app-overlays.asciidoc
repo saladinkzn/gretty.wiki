@@ -24,7 +24,7 @@ This allows to effectively customize web-app.
 
 You can specify more than one overlay source. 
 
-You can specify recursive overlay sources - that is, the projects, referenced by +overlay+ property, can contain gretty configuration with +overlay+ referencing other projects and so on.
+You can specify recursive overlay sources - that is, the projects, added by +overlay+ function, can contain gretty configuration with +overlay+ referencing other projects and so on.
 
 Note that "overlay" property "understands" only gradle projects of the same project tree as an input. You can not specify maven artifacts as overlay sources.
 
