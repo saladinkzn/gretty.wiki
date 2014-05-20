@@ -1,4 +1,4 @@
-farmRun task starts farm web-apps in interactive mode.
+farmRun task starts farm web-apps inplace, in interactive mode.
 
 == Syntax
 
