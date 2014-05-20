@@ -30,7 +30,7 @@ Gretty extension supports the following server-specific properties:
 | []
 | Additional JVM arguments to Jetty process.
 
-| port
+| [[port]] port
 | int
 | 8080
 | TCP-port used by Jetty for incoming HTTP-requests.
