@@ -1,4 +1,4 @@
-jettyRestart sends "restart" command to running jetty server.
+jettyRestart sends "restart" command to a running jetty server.
 
 == Syntax
 
