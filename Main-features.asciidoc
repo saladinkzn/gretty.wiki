@@ -50,12 +50,12 @@ Gretty provides link:http://logback.qos.ch/[logback] logging out-of-the-box, alt
  +
 See more information at link:Logging[].
 
-== "jetty.xml" support
+== jetty.xml support
 Gretty automatically uses jetty.xml, if it's present.
  +
 See more information at link:jetty.xml-support[jetty.xml support].
 
-== "jetty-env.xml" support
+== jetty-env.xml support
 Gretty automatically uses jetty-env.xml, if it's present.
  +
 See more information at link:jetty-env.xml-support[jetty-env.xml support].
