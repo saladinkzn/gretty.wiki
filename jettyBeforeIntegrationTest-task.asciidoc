@@ -1,7 +1,7 @@
 Internal task, please, don't invoke it on command line!
 
 Gretty automatically invokes this task, when you define
-link:Gretty-configuration#integrationTestTasl[integrationTestTask] property in gretty configuration.
+link:Gretty-configuration#integrationTestTask[integrationTestTask] property in gretty configuration.
 
 == Effects
 
