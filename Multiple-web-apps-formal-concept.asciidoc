@@ -1,0 +1,9 @@
+Provided that you already learned link:Multiple-web-apps-tutorial[Multiple web apps tutorial], now we can start with formal definitions for Multiple web-apps feature.
+
+== Definitions
+
+Farm:: 
+  Farm is a group of web-apps, that should be run together, on the same Jetty server. Farm has corresponding configuration object, created by gretty-farm plugin and customizable in gradle script.
+
+Farms::
+  Farms is a collection of farms (actually map [name:farm])
