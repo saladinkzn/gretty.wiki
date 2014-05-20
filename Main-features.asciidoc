@@ -12,27 +12,36 @@ This feature works nicely with integration tests and is fully configurable/custo
 Gretty supports jetty 7, 8 and 9 and servlet API 2.5, 3.0.1 and 3.1.0 out-of-the-box. 
 Switch between versions is done by changing one line in "build.gradle".
 
-== link:War-overlays[Web-app overlays]::
+== link:War-overlays[Web-app overlays]
 Gretty can generate WAR overlays automatically, each time you build your project.
 Overlays are also supported when running inplace (without WAR) and when debugging.
 
-link:Security-realms[Security Realms]::
-  Gretty supports jetty security realms out-of-the-box.
-link:Hot-deployment[Hot deployment]::
-  Gretty accurately reloads your web-application, as soon as assets or compiled classes have changed.
-link:Fast-reload[Fast reload]::
-  You can specify that certain folders or files, when changed, should not cause webapp restart, but should be simply copied into running webapp.
-link:Debugger-support[Debugger support]::
-  Gretty integrates nicely with Java IDE debuggers.
-link:Logging[]::
-  Gretty provides out-of-the-box logback logging, although it does not force it on your web-app.
-link:jetty.xml-support[jetty.xml support]::
-  Gretty automatically uses jetty.xml, if it's present.
-link:jetty-env.xml-support[jetty-env.xml support]::
-  Gretty automatically uses jetty-env.xml, if it's present.
-link:JEE-annotations-support[JEE annotations support]::
-  Gretty supports JEE annotations out-of-the-box, no effort needed.
-link:Web-fragments-support[Web fragments support]::
-  Gretty supports META-INF/web-fragment.xml and META-INF/resources in dependency libraries - both in inplace and WAR tasks.
-link:Integration-tests-support[Integration tests support]::
-  Gretty can start jetty before integration tests and stop it after.
+== link:Security-realms[Security Realms]
+Gretty supports jetty security realms out-of-the-box.
+
+== link:Hot-deployment[Hot deployment]
+Gretty accurately reloads your web-application, as soon as assets or compiled classes have changed.
+
+== link:Fast-reload[Fast reload]
+You can specify that certain folders or files, when changed, should not cause webapp restart, but should be simply copied into running webapp.
+
+== link:Debugger-support[Debugger support]
+Gretty integrates nicely with Java IDE debuggers.
+
+== link:Logging[]
+Gretty provides logback logging out-of-the-box, although it does not force it on your web-app.
+
+== link:jetty.xml-support[jetty.xml support]
+Gretty automatically uses jetty.xml, if it's present.
+
+== link:jetty-env.xml-support[jetty-env.xml support]
+Gretty automatically uses jetty-env.xml, if it's present.
+
+== link:JEE-annotations-support[JEE annotations support]
+Gretty supports JEE annotations out-of-the-box, no effort needed.
+
+== link:Web-fragments-support[Web fragments support]
+Gretty supports META-INF/web-fragment.xml and META-INF/resources in dependency libraries - both in inplace and WAR tasks.
+
+== link:Integration-tests-support[Integration tests support]
+Gretty can start jetty before integration tests and stop it after.
