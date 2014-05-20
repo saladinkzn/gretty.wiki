@@ -23,6 +23,7 @@ If explicitly defined jettyXmlFile represents an absolute path, gretty will try 
 If implicitly or explicitly defined jettyXmlFile represents a relative
 path, gretty tries to find corresponding existing file in the following
 directories: 
+
 * `"$project.projectDir"` 
 * `"$project.webAppDir/WEB-INF"`
 * `"$project.buildDir/classes"`
