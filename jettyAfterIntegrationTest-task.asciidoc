@@ -1,17 +1,13 @@
-Internal task, please, don't invoke it on command line!
-
 Gretty automatically defines and invokes this task, when you define
-link:Integration-tests-support["integrationTestTask"] property.
+link:Gretty-configuration#integrationTestTask[integrationTestTask] property in gretty configuration.
 
-[[effects]]
-Effects
-^^^^^^^
+WARNING: Internal task, please, don't invoke it on command line!
 
-1.  Sends "stop" signal to
-localhost:link:Gretty-configuration#servicePort[servicePort] (default
-9900).
-2.  When "stop" signal comes, jetty process stops.
-3.  Gradle script waits for jetty process to complete.
-4.  Gradle script continues normal execution of tasks.
+== Effects
+
+. Sends "stop" signal to localhost:link:Gretty-configuration#servicePort[servicePort] (default 9900).
+. When "stop" signal comes, jetty process stops.
+. Gradle script waits for jetty process to complete.
+. Gradle script continues normal execution of tasks.
 
 See also: link:Integration-tests-support[integration tests support].
