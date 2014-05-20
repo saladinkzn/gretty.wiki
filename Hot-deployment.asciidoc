@@ -11,44 +11,48 @@ non-zero value to enable hot deployment.
 
 Hot deployment scans the following folders:
 
-* +"${projectDir}/src/main/java"+
-* +"${projectDir}/src/main/resources"+
-* +"${projectDir}/src/main/groovy"+
-* +"${projectDir}/build/classes/main"+
-* +"${projectDir}/build/resources/main"+
-* +"${projectDir}/src/main/webapp"+
+* `"${projectDir}/src/main/java"`
+* `"${projectDir}/src/main/resources"`
+* `"${projectDir}/src/main/groovy"`
+* `"${projectDir}/build/classes/main"`
+* `"${projectDir}/build/resources/main"`
+* `"${projectDir}/src/main/webapp"`
 
 as well as all dependency jars and overlay-WARs, comprising the
 web-application.
-
-IMPORTANT: Current implementation of hot deployment does not detect changes in
-Gretty configuration. That means: whenever you change and save
-"build.gradle", containing Gretty configuration, you need to restart the
-web-application "by hand", only then the changes will have effect.
 
 You can fine-tune hot deployment by adjusting the following
 configuration properties:
 
 * link:Gretty-configuration#scanDir[scanDir] defines one or more
-directories, scanned by hot-deployment. The directory could be a string,
-denoting relative (to the project) or absolute path, or instance of
-java.io.File class. You should not call "scanDir" for the following
-folders:
-* `"${projectDir}/build/classes/main"`
-* `"${projectDir}/build/resources/main"`
-* `"${projectDir}/src/main/webapp"`
-
-since hot-deployment already scans these folders by default.
-
-Also you should not call scanDir for dependency jars or overlay WARs -
-all these things are already scanned by hot deployment.
+directories, scanned by hot-deployment. The directory could be a string 
+or instance of java.io.File class, denoting relative (to the project) or absolute path.
 
 * link:Gretty-configuration#onScan[onScan] defines closure to be called
 on hot-deployment scan, i.e. each scanInterval seconds. The function is
 called unconditionally, regardless of whether hot deployment detects
 changed files or not.
+
 * link:Gretty-configuration#onScanFileChanged[onScanFilesChanged]
 defines closure to be called whenever hot-deployment detects that files
 or folders were changed. The closure receives List as the parameter,
 which holds all changed files and folders.
 
+[IMPORTANT]
+====
+You should not call "scanDir" for the following folders:
+
+** `"${projectDir}/build/classes/main"`
+** `"${projectDir}/build/resources/main"`
+** `"${projectDir}/src/main/webapp"`
+
+since hot-deployment already scans these folders by default.
+====
+
+IMPORTANT: You should not call scanDir for dependency jars or overlay WARs -
+all these things are already scanned by hot deployment.
+
+IMPORTANT: Current implementation of hot deployment does not detect changes in
+Gretty configuration. That means: whenever you change and save
+"build.gradle", containing Gretty configuration, you need to restart the
+web-application "by hand", only then the changes will have effect.
