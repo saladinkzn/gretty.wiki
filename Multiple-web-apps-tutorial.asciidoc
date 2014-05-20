@@ -132,7 +132,7 @@ You can even run multiple farms in parallel, provided that each farm gets distin
 
 == Combining web-app and farm
 
-Gretty-farm plugin does not have to be applied to the root project, you can apply it to arbitrary gradle project in the same project tree:
+Gretty-farm plugin does not have to be applied to the root project. You can apply it to arbitrary gradle project in the same project tree, for example to some web-app:
 
 [source,groovy]
 ----
