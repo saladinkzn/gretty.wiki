@@ -1,6 +1,7 @@
 Gretty supports hot deployment: whenever the classes, jars or resources
-[comprising the web-application] are updated, the web-application
-automatically restarts itself.
+[comprising the web-app] are updated, Gretty automatically reloads web-app.
+
+Since version 0.0.18 Gretty has new cool feature: it automatically recompiles and then reloads your web-app, as soon as source code files have changed. 
 
 Gretty hot deployment assumes the following defaults:
 
@@ -10,21 +11,17 @@ non-zero value to enable hot deployment.
 
 Hot deployment scans the following folders:
 
-* `"${projectDir}/build/classes/main"`
-* `"${projectDir}/build/resources/main"`
-* `"${projectDir}/src/main/webapp"`
+* +"${projectDir}/src/main/java"+
+* +"${projectDir}/src/main/resources"+
+* +"${projectDir}/src/main/groovy"+
+* +"${projectDir}/build/classes/main"+
+* +"${projectDir}/build/resources/main"+
+* +"${projectDir}/src/main/webapp"+
 
 as well as all dependency jars and overlay-WARs, comprising the
 web-application.
 
-_Attention_: Gretty hot deployment does not detect changes in the source
-code files. That means: whenever you just save ".java", ".groovy" or
-resource file - nothing happens. But as soon as you compile things - for
-example, invoke "build" (or "compileJava" or "compileGroovy" or
-"processResources") - hot deployment detects changes and restarts
-web-application.
-
-Current implementation of hot deployment does not detect changes in
+IMPORTANT: Current implementation of hot deployment does not detect changes in
 Gretty configuration. That means: whenever you change and save
 "build.gradle", containing Gretty configuration, you need to restart the
 web-application "by hand", only then the changes will have effect.
