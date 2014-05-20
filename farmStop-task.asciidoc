@@ -9,7 +9,7 @@ gradle farmStop
 
 == Effects
 
-farmStop does not build source code, it only sends "stop" signal to
+farmStop does not build source code, it only sends "stop" command to
 localhost:link:Farm-configuration#servicePort[servicePort]. Usually
 farmStop is used to stop Gretty/Jetty process started by farmStart[War][Debug].
 
