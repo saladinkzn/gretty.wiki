@@ -9,6 +9,6 @@ gradle jettyRestart
 
 == Effects
 
-jettyRestart does not build source code, it only sends "restart" signal to
+jettyRestart does not build source code, it only sends "restart" command to
 localhost:link:Gretty-configuration#servicePort[servicePort]. Usually
 jettyRestart is used to restart Gretty/Jetty process started by jettyStart[War][Debug].
