@@ -129,7 +129,7 @@ Gretty extension supports the following web-app-specific properties:
 | String
 | "/${project.name}"
 | Context path for the web-application. +
-+contextPath+ affects only gretty tasks.
+contextPath affects only gretty tasks.
 If you assemble WAR file and deploy it to some servlet container, you must define context
 path by means of that container.
 
@@ -139,6 +139,9 @@ path by means of that container.
 | Adds web-application initialization parameter. +
 It has the same meaning/effect as +/web-app/servlet/init-param+ element in "web.xml". 
 You can specify more than one initParameter.
+initParameter affects only gretty tasks.
+If you assemble WAR file and deploy it to some servlet container, you must define init-parameters
+in "web.xml".
 
 | [[realm]] realm
 | String
