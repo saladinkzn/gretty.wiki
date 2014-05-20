@@ -1,5 +1,5 @@
-Gretty automatically defines and invokes this task, when you define
-link:Gretty-configuration#integrationTestTask[integrationTestTask] property in gretty configuration.
+Gretty automatically invokes this task after integration test task, referred in 
+link:Gretty-configuration#integrationTestTask[integrationTestTask] property of gretty configuration.
 
 WARNING: Internal task, please, don't invoke it on command line!
 
