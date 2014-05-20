@@ -20,4 +20,4 @@ link:Gretty-configuration#port[port] (default 8080).
 
 image:http://akhikhl.github.io/gretty/media/jettyStartWarDebug_StateDiagram.svg[]
 
-See also: link:jettyStop-task[jettyStop task], link:jettyRestart-task[jettyRestart task], link:Debugger-support[Debugger support].
+See also: link::jettyStop-task[jettyStop task], link:jettyRestart-task[jettyRestart task], link:Debugger-support[Debugger support].
