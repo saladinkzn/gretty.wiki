@@ -25,7 +25,7 @@ Gretty extension supports the following server-specific properties:
 | Default
 | Purpose
 
-| jvmArgs
+| [[jvmArgs]] jvmArgs
 | List<String>
 | []
 | Additional JVM arguments to Jetty process.
@@ -35,81 +35,81 @@ Gretty extension supports the following server-specific properties:
 | 8080
 | TCP-port used by Jetty for incoming HTTP-requests.
 
-| servicePort
+| [[servicePort]] servicePort
 | int
 | 9900
 | TCP-port used by Gretty to send commands to Jetty process.
 
-| statusPort
+| [[statusPort]] statusPort
 | int
 | 9901
 | TCP-port used by Jetty process to send status back to Gretty.
 
-| jettyXmlFile
+| [[jettyXmlFile]] jettyXmlFile
 | String or java.io.File
 | "jetty.xml"
 | Name and/or location of "jetty.xml" file. See more information in chapter
 link:jetty.xml-support[jetty.xml support].
 
-| scanInterval
+| [[scanInterval]] scanInterval
 | int
 | 0
 | Hot-deployment scan interval, in seconds. 
 See more information in chapter link:Hot-deployment[Hot deployment].
 
-| logbackConfigFile
+| [[logbackConfigFile]] logbackConfigFile
 | String
 | "logback.groovy" or "logback.xml"
 | Absolute or relative path to logback configuration file (.groovy or .xml). 
 See more information in chapter link:Logging[].
 
-| loggingLevel
+| [[loggingLevel]] loggingLevel
 | String
 | "INFO"
 | slf4j logging-level for jetty process.
 See more information in chapter link:Logging[].
 
-| consoleLogEnabled
+| [[consoleLogEnabled]] consoleLogEnabled
 | boolean
 | true
 | Defines whether log messages are written to the terminal.
 See more information in chapter link:Logging[].
 
-| fileLogEnabled
+| [[fileLogEnabled]] fileLogEnabled
 | boolean
 | true
 | Defines, whether log messages are written to the log-file.
 See more information in chapter link:Logging[].
 
-| logFileName
+| [[logFileName]] logFileName
 | String
 | "${project.name}.log"
 | Log file name (without path).
 See more information in chapter link:Logging[].
 
-| logDir
+| [[logDir]] logDir
 | String
 | "${user.home}/logs"
 | Directory, where the log file is created.
 See more information in chapter link:Logging[].
 
-| onStart
+| [[onStart]] onStart
 | function(Closure)
 | -
 | Adds closure to be called just before jetty server is started.
 
-| onStop
+| [[onStop]] onStop
 | function(Closure)
 | -
 | Adds closure to be called just after jetty server is stopped.
 
-| onScan
+| [[onScan]] onScan
 | function(Closure)
 | -
 | Adds closure to be called on hot-deployment scan. 
 See more information in chapter link:Hot-deployment[Hot deployment].
 
-| onScanFilesChanged
+| [[onScanFilesChanged]] onScanFilesChanged
 | function(Closure)
 | -
 | Adds closure to be called whenever hot-deployment detects that files or folders were changed. 
@@ -125,7 +125,7 @@ Gretty extension supports the following web-app-specific properties:
 | Default
 | Purpose
 
-| contextPath
+| [[contextPath]] contextPath
 | String
 | "/${project.name}"
 | Context path for the web-application. +
@@ -133,50 +133,50 @@ Gretty extension supports the following web-app-specific properties:
 If you assemble WAR file and deploy it to some servlet container, you must define context
 path by means of that container.
 
-| initParameter
+| [[initParameter]] initParameter
 | function(String key, String value)
 | -
 | Adds web-application initialization parameter. +
 It has the same meaning/effect as +/web-app/servlet/init-param+ element in "web.xml". 
 You can specify more than one initParameter.
 
-| realm
+| [[realm]] realm
 | String
 | null
 | Security realm for the given web-application. See more information in chapter
 link:Security-realms[Security Realms].
 
-| realmConfigFile
+| [[realmConfigFile]] realmConfigFile
 | String or java.io.File
 | "jetty-realm.properties"
 | Properties file, containing security realm properties. 
 See more information in chapter link:Security-realms[Security Realms].
 
-| jettyEnvXmlFile
+| [[jettyEnvXmlFile]] jettyEnvXmlFile
 | String or java.io.File
 | "jetty-env.xml"
 | Name and/or location of "jetty-env.xml" file. See more information in chapter
 link:jetty-env.xml-support[jetty-env.xml support].
 
-| scanDir
+| [[scanDir]] scanDir
 | function(String) or function(java.io.File)
 | -
 | Adds a directory to the list of directories scanned by hot-deployment. 
 See more information in chapter link:Hot-deployment[Hot deployment].
 
-| fastReload 
+| [[fastReload]] fastReload 
 | boolean or function(String) or function(java.io.File) or function(Map)
 | false
 | Adds folders to be fast-reloaded on change, i.e. copied to running webapp without restarting webapp. 
 See more information in chapter link:Fast-reload[Fast reload].
 
-| overlay
+| [[overlay]] overlay
 | function(String) or function(Project)
 | -
 | Adds another project (in the same project tree) as WAR overlay source. 
 See more information in chapter link:War-overlays[WAR Overlays].
 
-| integrationTestTask
+| [[integrationTestTask]] integrationTestTask
 | String
 | "integrationTest"
 | Name of gradle task in the same project, which gretty "encloses" with jetty start/stop. 
