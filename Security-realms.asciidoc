@@ -1,4 +1,4 @@
-Gretty configuration supports two properties related to Jetty realms - +realm+ and +realmConfigFile+.
+Gretty configuration supports two properties related to Jetty realms - +realm+ and +realmConfigFile+. When both properties are defined, Gretty applies the specified security realm to a running web-app.
 
 == Syntax
 
