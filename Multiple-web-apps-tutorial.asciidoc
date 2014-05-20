@@ -211,12 +211,6 @@ When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
 
 When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
 
-== Debugging a farm
-
-Gretty supports debugging a farm with running web-apps under any Java IDE (like Netbeans or Eclipse). Gretty-farm plugin provides tasks with suffix `Debug` for it. 
-
-IMPORTANT: The project, containing a farm, must be a JVM project (Java, Groovy, etc.), otherwise IDE refuses connecting to debugged JVM process over port 5005. This requirement is easily fulfilled, when you apply gretty-farm plugin to one of the web-apps, as link:#Combining-web-app-and-farm[described before].
-
 == Non-project WAR-based web-apps
 
 Farms support adding web-apps directly from WAR-file, without gradle project:
@@ -231,4 +225,26 @@ farm {
 
 Of course, you can intermix project and non-project web-apps and run them all on the same Jetty server.
 
-TIP: Sometimes you will want to customize web-app-specific properties for non-project WAR-based web-app. This is achieved via link:Webapp-specific-properties-override[Webapp-specific properties override] mechanism.
+TIP: Sometimes you will want to customize web-app-specific properties for non-project WAR-based web-app. This is achieved via link:#Webapp-specific-properties-override[webapp-specific properties override] mechanism.
+
+== Non-project repository-based web-apps
+
+Farms support adding web-apps from maven or ivy dependencies, without gradle project:
+
+[source,groovy]
+----
+farm {
+  webapp 'com.somecompany.product:MyWebApp1:0.0.1'  
+  webapp 'com.somecompany.product:MyWebApp2:0.0.2'
+}
+----
+
+Of course, you can intermix project and non-project web-apps and run them all on the same Jetty server.
+
+TIP: Sometimes you will want to customize web-app-specific properties for non-project repository-based web-app. This is achieved via link:#Webapp-specific-properties-override[webapp-specific properties override] mechanism.
+
+== Debugging a farm
+
+Gretty supports debugging a farm with running web-apps under any Java IDE (like Netbeans or Eclipse). Gretty-farm plugin provides tasks with suffix `Debug` for it. 
+
+IMPORTANT: The project, containing a farm, must be a JVM project (Java, Groovy, etc.), otherwise IDE refuses connecting to debugged JVM process over port 5005. This requirement is easily fulfilled, when you apply gretty-farm plugin to one of the web-apps, as link:#Combining-web-app-and-farm[described before].
