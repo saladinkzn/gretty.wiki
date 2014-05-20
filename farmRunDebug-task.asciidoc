@@ -1,4 +1,4 @@
-farmRunDebug task starts farm web-apps in interactive and debug mode.
+farmRunDebug task starts farm web-apps inplace, in interactive and debug mode.
 
 == Syntax
 
