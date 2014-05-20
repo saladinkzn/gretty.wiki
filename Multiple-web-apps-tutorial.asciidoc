@@ -1,6 +1,6 @@
 Gretty can start arbitrary number of web-apps: either projects or compiled WARs. This feature works nicely with integration tests and debugging and is fully configurable/customizable.
 
-This chapter represents informal step-by-step tutorial for multiple web-apps feature. When you are done with this, you can systematically learn link:Multiple-web-apps-formal-concept[Multiple web-apps formal concept], link:Farm-tasks[Farm tasks], link:Farm-configuration[Farm configuration] and link:Farm-task-classes[Farm task classes].
+This chapter represents informal step-by-step tutorial for multiple web-apps feature. When you are done with this, you can systematically learn link:Farm-tasks[Farm tasks], link:Farm-configuration[Farm configuration] and link:Farm-task-classes[Farm task classes].
 
 == Simplest configureless setup
 
