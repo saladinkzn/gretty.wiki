@@ -1,30 +1,32 @@
-When you add "overlay" property to gretty configuration:
++overlay+ function of gretty configuration adds the specified project as an _overlay source_ to the current project.
 
-code,groovy--------------------- code,groovy
+== Syntax
+
+[source,groovy]
+----
 gretty {
   // ...
   overlay ':overlay1'
   overlay ':overlay2'
   // ...
 }
----------------------
+----
 
-the mentioned projects are added to current project as _overlay
-sources_. This produces the following effects:
+== Effects
 
-1.  When performing jettyRun[War][Debug] and jettyStart[War][Debug],
-runtime classpath of overlay sources is added to the current project.
+. When performing jettyRun[Debug] and jettyStart[Debug],
+runtime classpath of overlay sources is added to the runtime classpath of the current project.
 Classpath of the current project has priority.
-2.  When assembling WAR file, overlay sources are added (overlayed) to
-the current project. The files of the current project have priority over
-overlay source files. This allows to effectively customize
-web-application.
+. When assembling WAR file, the compiled resources and classes of the overlay sources 
+are added (overlayed) to the current project. 
+The files of the current project have priority over overlay source files. 
+This allows to effectively customize web-app.
 
-You can specify more than one overlay source.
+You can specify more than one overlay source. 
 
-Note that "overlay" property "understands" only gradle projects of the
-same project tree as an input. You can not specify maven artifacts as
-overlay sources.
+You can specify recursive overlay sources - that is, the projects, referenced by +overlay+ property, can contain gretty configuration with +overlay+ referencing other projects and so on.
+
+Note that "overlay" property "understands" only gradle projects of the same project tree as an input. You can not specify maven artifacts as overlay sources.
 
 Gretty sources contain example programs, demonstrating use of overlays:
 
