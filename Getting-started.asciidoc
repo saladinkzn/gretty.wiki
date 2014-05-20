@@ -25,8 +25,7 @@ to the project folder and include it like this:
 apply from: 'gretty.plugin'
 ----
 
-or feel free copying (and modifying) the declarations from this script
-to your "build.gradle", like this:
+or feel free inserting to your "build.gradle":
 
 [source,groovy]
 ----
