@@ -1,4 +1,4 @@
-Gretty automatically invokes this task before farmIntegrationTest task.
+Gretty automatically invokes this task before link:farmIntegrationTest-task[farmIntegrationTest task].
 
 WARNING: Internal task, please, don't invoke it on command line!
 
