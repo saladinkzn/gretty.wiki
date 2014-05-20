@@ -7,7 +7,7 @@ Gretty configuration supports two properties related to Jetty realms - +realm+ a
 gretty {
   // ...
   realm 'auth'
-  realmConfigFile 'WEB-INF/jetty-realm.properties'
+  realmConfigFile 'jetty-realm.properties'
   // ...
 }
 ----
