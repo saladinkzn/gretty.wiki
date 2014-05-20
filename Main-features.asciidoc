@@ -22,7 +22,7 @@ See more information at link:Switching-between-jetty-and-servlet-API-versions[Sw
 Gretty can generate WAR overlays automatically, each time you build your project.
 Overlays are also supported when running inplace (without WAR) and when debugging.
  +
-See more information at link:War-overlays[Web-app overlays].
+See more information at link:Web-app-overlays[Web-app overlays].
 
 == Jetty security realms
 Gretty supports jetty security realms out-of-the-box.

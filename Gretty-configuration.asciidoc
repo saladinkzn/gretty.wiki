@@ -173,8 +173,8 @@ See also: link:Fast-reload[Fast reload].
 | [[overlay]] overlay
 | function(String) or function(Project)
 | -
-| Adds another project (in the same project tree) as WAR overlay source. +
-See also: link:War-overlays[WAR Overlays].
+| Adds another project (in the same project tree) as overlay source. +
+See also: link:Web-app-overlays[Web-app overlays].
 
 | [[integrationTestTask]] integrationTestTask
 | String
