@@ -1,4 +1,4 @@
-jettyStop sends "stop" command to running jetty server.
+jettyStop sends "stop" command to a running jetty server.
 
 == Syntax
 
