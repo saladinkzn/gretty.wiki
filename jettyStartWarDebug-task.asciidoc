@@ -1,32 +1,23 @@
-[[syntax]]
-Syntax
-^^^^^^
+jettyStartWarDebug starts web-app on WAR-file, in debug mode.
 
-code,shell------------------------- code,shell
+== Syntax
+
+[source,bash]
+----
 gradle jettyStartWarDebug
--------------------------
+----
 
-[[effects]]
-Effects
-^^^^^^^
-
-1.  The web-application gets compiled and assembled into WAR-file (if
-it's not up-to-date).
-2.  Embedded jetty starts in separate java process against WAR-file.
-*important*: Upon start, the process is in suspended-mode and listens
-for debugger commands on port 5005.
-3.  Upon resume, jetty process starts listening for HTTP-requests on
+== Effects
+. The web-application gets compiled and assembled into WAR-file (if it's not up-to-date).
+. Embedded jetty starts in separate java process against WAR-file. +
+*important*: Upon start, the process is in suspended-mode and listens for debugger commands on port 5005.
+. Upon resume, jetty process starts listening for HTTP-requests on
 link:Gretty-configuration#port[port] (default 8080).
-4.  Gretty waits for jetty process to complete.
-5.  Gradle script continues normal execution of tasks.
+. Gretty waits for jetty process to complete.
+. Gradle script continues normal execution of tasks.
 
-[[workflow]]
-Workflow
-^^^^^^^^
+== Workflow
 
-image:http://akhikhl.github.io/gretty/media/jettyStartWarDebug_StateDiagram.svg[jettyStartWarDebug_StateDiagram.svg,title="jettyStartWarDebug Diagram"]
+image:http://akhikhl.github.io/gretty/media/jettyStartWarDebug_StateDiagram.svg[]
 
-See also: link:jettyStop-task[jettyStop task] and
-link:jettyRestart-task[jettyRestart task].
-
-See also: link:Debugger-support[Debugger support].
+See also: link:jettyStop-task[jettyStop task], link:jettyRestart-task[jettyRestart task], link:Debugger-support[Debugger support].
