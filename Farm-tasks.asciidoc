@@ -169,7 +169,7 @@ then Gretty facilitates the project with the following gradle tasks:
 | -
 | -
 
-| link:farmIntegrationTest-task[farmIntegrationTest]
+| link:farmIntegrationTest-task[farmIntegrationTestXYZ]
 | Invokes integrationTest task on web-app projects of farm "XYZ"
 | -
 | -
