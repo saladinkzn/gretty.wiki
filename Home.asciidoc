@@ -9,7 +9,6 @@ link:Gretty-tasks[Gretty tasks] +
 link:Gretty-configuration[Gretty configuration] +
 link:Gretty-task-classes[Gretty task classes] +
 link:Multiple-web-apps-tutorial[Multiple web-apps tutorial] +
-link:Multiple-web-apps-formal-concept[Multiple web-apps formal concept] +
 link:Farm-tasks[Farm tasks] +
 link:Farm-configuration[Farm configuration] +
 link:Farm-task-classes[Farm task classes] +
