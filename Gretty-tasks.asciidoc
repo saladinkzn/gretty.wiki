@@ -69,13 +69,13 @@ When you insert +apply plugin: \'gretty'+ to "build.gradle", Gretty plugin facil
 | -
 
 | link:jettyBeforeIntegrationTest-task[jettyBeforeIntegrationTest]
-| Starts jetty server before integration test.
+| Starts jetty before integration test.
 | jettyAfterIntegrationTest
 | no
 | no
 
 | link:jettyAfterIntegrationTest-task[jettyAfterIntegrationTest]
-| Stops jetty server after integration test.
+| Stops jetty after integration test.
 | -
 | -
 | -
