@@ -20,6 +20,14 @@ Jetty before `integrationTest` task and stops it after.
 NOTE: Gretty does not define integration test task nor does it
 augment it in any way. All it does is start and stop Jetty.
 
+TIP: when your integration task supports http://www.gradle.org/docs/current/javadoc/org/gradle/process/JavaForkOptions.html[JavaForkOptions] interface (for example, when integration task is instance of http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] class), Gretty passes the following system properties to it:
+
+* `gretty.port`
+* `gretty.contextPath`
+* `gretty.baseURI`
+
+which your test code can access via System.getProperty function. This allows to parametrize test code with Gretty-specific parameters.
+
 == Workflow
 
 image::http://akhikhl.github.io/gretty/media/integrationTest_StateDiagram.svg[]
