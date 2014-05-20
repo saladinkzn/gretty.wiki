@@ -1,34 +1,29 @@
-[[syntax]]
-Syntax
-^^^^^^
+jettyRunDebug starts web-app inplace, in debug and interactive mode.
 
-code,shell-------------------- code,shell
+== Syntax
+
+[source,bash]
+----
 gradle jettyRunDebug
---------------------
+----
 
-[[effects]]
-Effects
-^^^^^^^
-
-1.  The web-application gets compiled (if it's not up-to-date).
-2.  Embedded jetty starts in separate java process against compiled
+== Effects
+.  The web-application gets compiled (if it's not up-to-date).
+.  Embedded jetty starts in separate java process against compiled
 classes and their dependencies. *important*: Upon start, the process is
 in suspended-mode and listens for debugger commands on port 5005.
-3.  Upon resume, jetty process starts listening for HTTP-requests on
+.  Upon resume, jetty process starts listening for HTTP-requests on
 link:Gretty-configuration#port[port] (default 8080).
-4.  Gretty waits for the user keypress.
-5.  When user presses any key (in the same terminal), jetty process
+.  Gretty waits for the user keypress.
+.  When user presses any key (in the same terminal), jetty process
 shuts down.
-6.  Gretty waits for jetty process to complete.
-7.  Gradle script continues normal execution of tasks.
+.  Gretty waits for jetty process to complete.
+.  Gradle script continues normal execution of tasks.
 
-Note that this task does not depend on "war" task, nor does it use
-"war"-file.
+Note that this task does not depend on "war" task, nor does it use WAR-file.
 
-[[workflow]]
-Workflow
-^^^^^^^^
+== Workflow
 
-image:http://akhikhl.github.io/gretty/media/jettyRunDebug_StateDiagram.svg[jettyRunDebug_StateDiagram.svg,title="jettyRun Diagram"]
+image::http://akhikhl.github.io/gretty/media/jettyRunDebug_StateDiagram.svg[]
 
 See also: link:Debugger-support[Debugger support].
