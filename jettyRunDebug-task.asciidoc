@@ -10,7 +10,8 @@ gradle jettyRunDebug
 == Effects
 .  The web-application gets compiled (if it's not up-to-date).
 .  Embedded jetty starts in separate java process against compiled
-classes and their dependencies. *important*: Upon start, the process is
+classes and their dependencies. +
+*important*: Upon start, the process is
 in suspended-mode and listens for debugger commands on port 5005.
 .  Upon resume, jetty process starts listening for HTTP-requests on
 link:Gretty-configuration#port[port] (default 8080).
