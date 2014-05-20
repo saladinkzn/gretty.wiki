@@ -225,6 +225,8 @@ farm {
 
 Of course, you can intermix project and non-project web-apps and run them all on the same Jetty server.
 
+TIP: Relative paths to web-apps are resolved relative to current project's directory. 
+
 TIP: Sometimes you will want to customize web-app-specific properties for non-project WAR-based web-app. This is achieved via link:#Webapp-specific-properties-override[webapp-specific properties override] mechanism.
 
 == Non-project repository-based web-apps
@@ -240,6 +242,8 @@ farm {
 ----
 
 Of course, you can intermix project and non-project web-apps and run them all on the same Jetty server.
+
+TIP: If you get error message on missing dependency, check that "build.gradle" contains necessary repository definitions.
 
 TIP: Sometimes you will want to customize web-app-specific properties for non-project repository-based web-app. This is achieved via link:#Webapp-specific-properties-override[webapp-specific properties override] mechanism.
 
