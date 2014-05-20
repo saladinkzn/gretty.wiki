@@ -68,7 +68,7 @@ When you insert `apply plugin: 'gretty-farm'` to "build.gradle", Gretty facilita
 | -
 | -
 
-| link:farmIntegrationTest-task[farmIntegrationTest task]
+| link:farmIntegrationTest-task[farmIntegrationTest]
 | Invokes integrationTest task on web-app projects of default farm
 | -
 | -
@@ -169,7 +169,7 @@ then Gretty facilitates the project with the following gradle tasks:
 | -
 | -
 
-| link:farmIntegrationTest-task[farmIntegrationTest task]
+| link:farmIntegrationTest-task[farmIntegrationTest]
 | Invokes integrationTest task on web-app projects of farm "XYZ"
 | -
 | -
