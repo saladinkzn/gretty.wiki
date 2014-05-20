@@ -16,6 +16,7 @@ All gretty tasks, when invoked on given project, use properties of gretty extens
 If you don't specify any properties in gretty extension (or omit it altogether),
 gretty tasks run with reasonable defaults.
 
+[[serverSpecificProperties]]
 Gretty extension supports the following server-specific properties:
 
 [cols="1,1,1,6", options="header"]
@@ -116,6 +117,7 @@ See also: link:Hot-deployment[Hot deployment].
 See also: link:Hot-deployment[Hot deployment].
 |===
 
+[[webappSpecificProperties]]
 Gretty extension supports the following web-app-specific properties:
 
 [cols="1,1,1,6", options="header"]
