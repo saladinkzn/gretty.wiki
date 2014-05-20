@@ -94,7 +94,7 @@ here we express project locations in project-path syntax: first +:+ symbol corre
 
 == Multiple farms
 
-Let's suppose, you have more web-apps: ProjectB, ProjectC, ProjectD, ProjectE. You want to start your web-apps in distinct constellations:
+Let's suppose, you have more web-apps: ProjectB, ProjectC, ProjectD, ProjectE and you want to start your web-apps in distinct constellations:
 
 - ProjectB, ProjectC
 - ProjectB, ProjectC, ProjectD
@@ -124,11 +124,21 @@ farms {
 
 Now you get new sets of gradle tasks, each set specific for particular farm:
 
-* farmRun, farmRunDebug, ... serve unnamed farm for you
-* farmRunXXX, farmRunDebugXXX, ... serve farm with name "XXX" for you
-* farmRunYYY, farmRunDebugYYY, ... serve farm with name "YYY" for you
+* farmRun, farmRunDebug, ... serve unnamed farm
+* farmRunXXX, farmRunDebugXXX, ... serve farm with name "XXX"
+* farmRunYYY, farmRunDebugYYY, ... serve farm with name "YYY"
 
-You can even run multiple farms in parallel, provided that each farm gets distinct set of TCP-ports (see more information on farm TCP-ports link:Farm-configuration[here].
+[TIP]
+====
+You can pass object of class http://www.gradle.org/docs/current/javadoc/org/gradle/api/Project.html[Project] as parameter to webapp function:
+
+[code,groovy]
+----
+webapp project(':ProjectA')
+----
+====
+
+TIP: You can even run multiple farms in parallel, provided that each farm gets distinct set of TCP-ports (see more information on farm TCP-ports link:Farm-configuration[here].
 
 == Combining web-app and farm
 
@@ -147,3 +157,29 @@ Each of these plugins adds it's own stuff to the project:
 
 Everything added by gretty plugin relates to single web-app only. +
 Everything added by gretty-farm plugin relates to multiple web-apps, that you refer in farm configuration.
+
+[TIP]
+Farm can refer current project using the following syntax:
+
+[code,groovy]
+----
+farm {
+  webapp project
+}
+----
+
+== Farm-specific server properties
+
+Farm configuration defines it's own set of server-specific properties. When you run a farm, all server-specific properties defined in gretty configurations are ignored and server-specific properties defined in farm configuration are used. For example:
+
+[source,groovy]
+----
+gretty {
+  port = 8181
+}
+
+farm {
+  port = 9191
+  webapp project
+}
+----
