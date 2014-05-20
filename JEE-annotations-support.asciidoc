@@ -46,4 +46,4 @@ behavior by inserting the following into "jetty-env.xml":
 in the example above we specify, that Gretty should scan for annotations
 any jar whose name starts with "foo-" or "bar-", or a directory named "classes".
 
-See more: link:jetty-env.xml-support["jetty-env.xml" support].
+See also: link:jetty-env.xml-support["jetty-env.xml" support].
