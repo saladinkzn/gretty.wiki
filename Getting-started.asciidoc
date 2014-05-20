@@ -47,10 +47,10 @@ repositories {
 apply plugin: 'gretty'
 ----
 
-If you experience problems starting Gretty, first look into
+NOTE: All versions of gretty are available at jcenter and maven central under
+the group 'org.akhikhl.gretty'.
+
+IMPORTANT: If you experience problems starting Gretty, first look into
 link:Troubleshooting[troubleshooting] section. If it does not help,
 raise an issue at https://github.com/akhikhl/gretty/issues[Gretty issue tracker] 
 or mailto:akhikhl@gmail.com[send an email] to Gretty developer.
-
-All versions of gretty are available at jcenter and maven central under
-the group 'org.akhikhl.gretty'.
