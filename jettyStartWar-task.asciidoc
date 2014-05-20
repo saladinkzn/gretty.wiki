@@ -8,7 +8,7 @@ gradle jettyStartWar
 ----
 
 == Effects
-.  The web-application gets compiled and assembled into WAR-file (if it's not up-to-date).
+.  The web-app gets compiled and assembled into WAR-file (if it's not up-to-date).
 .  Embedded jetty starts in separate java process against WAR-file and
 listens for HTTP-requests on link:Gretty-configuration#port[port] (default 8080).
 .  Gretty waits for jetty process to complete.

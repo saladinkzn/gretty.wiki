@@ -14,7 +14,7 @@ gretty {
 
 == Effects
 
-+realm+ property defines security realm for the given web-application.
++realm+ property defines security realm for the given web-app.
 When specified, it must match /web-app/login-config/realm-name element
 in "web.xml".
 

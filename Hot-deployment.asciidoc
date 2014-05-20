@@ -19,7 +19,7 @@ Hot deployment scans the following folders:
 * `"${projectDir}/src/main/webapp"`
 
 as well as all dependency jars and overlay-WARs, comprising the
-web-application.
+web-app.
 
 You can fine-tune hot deployment by adjusting the following
 configuration properties:
@@ -55,4 +55,4 @@ all these things are already scanned by hot deployment.
 IMPORTANT: Current implementation of hot deployment does not detect changes in
 Gretty configuration. That means: whenever you change and save
 "build.gradle", containing Gretty configuration, you need to restart the
-web-application "by hand", only then the changes will have effect.
+web-app "by hand", only then the changes will have effect.

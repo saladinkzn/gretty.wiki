@@ -8,7 +8,7 @@ gradle jettyRunWarDebug
 ----
 
 == Effects
-.  The web-application gets compiled and assembled into WAR-file (if it's not up-to-date).
+.  The web-app gets compiled and assembled into WAR-file (if it's not up-to-date).
 .  Embedded jetty starts in separate java process against WAR-file. +
 *important*: Upon start, the process is in suspended-mode and listens for debugger commands on port 5005.
 .  Upon resume, jetty process starts listening for HTTP-requests on link:Gretty-configuration#port[port] (default 8080).

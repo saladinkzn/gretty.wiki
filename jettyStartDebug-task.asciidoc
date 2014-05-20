@@ -8,7 +8,7 @@ gradle jettyStartDebug
 ----
 
 == Effects
-. The web-application gets compiled (if it's not up-to-date).
+. The web-app gets compiled (if it's not up-to-date).
 . Embedded jetty starts in separate java process against compiled
 classes and their dependencies. +
 *important*: Upon start, the process is in suspended-mode and listens for debugger commands on port 5005.

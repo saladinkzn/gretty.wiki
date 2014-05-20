@@ -1,4 +1,4 @@
-"jetty.xml" is the configuration file for Jetty (for server itself, not for web-application).
+"jetty.xml" is the configuration file for Jetty (for server itself, not for web-app).
 
 The purpose and syntax of "jetty.xml" is documented in
 http://wiki.eclipse.org/Jetty/Reference/jetty.xml[Jetty reference].

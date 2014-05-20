@@ -23,7 +23,7 @@ gretty {
 
 Effect: webAppDir folder (which is typically src/main/webapp) is set as
 being fast-reloaded. That means: whenever some files are changed within
-webAppDir, these files are copied into running webapp without web-app
+webAppDir, these files are copied into running web-app without web-app
 restart.
 
 You can fine-tune fast reload by setting map properties for fastReload

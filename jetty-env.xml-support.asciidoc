@@ -1,4 +1,4 @@
-"jetty-env.xml" is an optional Jetty file that configures individual webapp. 
+"jetty-env.xml" is an optional Jetty file that configures individual web-app. 
 The format of jetty-web.xml is the same as jetty.xml - it is an XML mapping of the Jetty API.
 
 The purpose and syntax of "jetty-env.xml" is documented at
@@ -6,7 +6,7 @@ http://wiki.eclipse.org/Jetty/Reference/jetty-env.xml[Jetty reference].
 
 Gretty recognizes and supports "jetty-env.xml". As soon as Gretty finds
 existing "jetty-env.xml" file, it reads the file and uses it to
-configure jetty webapp. Even if "jetty-env.xml" is not found, Gretty
+configure jetty web-app. Even if "jetty-env.xml" is not found, Gretty
 still works.
 
 By convension Gretty looks for the file name "jetty-env.xml". You can

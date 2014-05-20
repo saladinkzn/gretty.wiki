@@ -8,7 +8,7 @@ gradle jettyRunDebug
 ----
 
 == Effects
-.  The web-application gets compiled (if it's not up-to-date).
+.  The web-app gets compiled (if it's not up-to-date).
 .  Embedded jetty starts in separate java process against compiled
 classes and their dependencies. +
 *important*: Upon start, the process is
