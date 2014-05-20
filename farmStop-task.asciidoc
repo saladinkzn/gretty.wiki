@@ -13,4 +13,4 @@ farmStop does not build source code, it only sends "stop" signal to
 localhost:link:Farm-configuration#servicePort[servicePort]. Usually
 farmStop is used to stop Gretty/Jetty process started by farmStart[War][Debug].
 
-WARNING: do not try to stop Jetty server with farmStop, if it was started with jettyStart[War][Debug] or with farmStop from another farm. Reason is simple: each farm may redefine it's TCP-ports in farm configuration, so stop tasks of other farms (or non-farm jettyStop) may try to send commands to the incorrect port.
+WARNING: do not try to stop Jetty server with farmStop, if it was started with jettyStart[War][Debug] or with farmStop from another farm. Reason is simple: each farm may redefine it's TCP-ports in farm configuration, so start tasks of other farms (or non-farm jettyStart) may configure Jetty server so, that it listens on other TCP-port, different from this farm.
