@@ -1,31 +1,28 @@
-[[syntax]]
-Syntax
-^^^^^^
+Gretty supports integration tests in the following way: it can start jetty before and stop after the specified task.
+The task itself can perform arbitrary tests (for example, use http://www.gebish.org/[Geb] and https://code.google.com/p/spock/[Spock] for testing client-side functionality direct in the browser).
 
-code,groovy-------------------------------------------------------------------------
-code,groovy
+== Syntax
+
+[source,groovy]
+----
 gretty {
   // ...
   integrationTestTask = 'integrationTest' // name of existing gradle task
   // ...
 }
--------------------------------------------------------------------------
+----
 
-[[effects]]
-Effects
-^^^^^^^
+== Effects
 
 When you run `gradle integrationTest` from command-line, Gretty starts
 Jetty before `integrationTest` task and stops it after.
 
-*Attention:* Gretty does not define integration test task nor does it
+NOTE: Gretty does not define integration test task nor does it
 augment it in any way. All it does is start and stop Jetty.
 
-[[workflow]]
-Workflow
-^^^^^^^^
+== Workflow
 
-image:http://akhikhl.github.io/gretty/media/integrationTest_StateDiagram.svg[integrationTest_StateDiagram.svg,title="integrationTest Diagram"]
+image::http://akhikhl.github.io/gretty/media/integrationTest_StateDiagram.svg[]
 
 See also:
 link:jettyBeforeIntegrationTest-task[jettyBeforeIntegrationTest task]
