@@ -1,0 +1,12 @@
+Gretty automatically invokes this task, when you define
+link:Farm-configuration#integrationTestTask[integrationTestTask] property in farm configuration.
+
+WARNING: Internal task, please, don't invoke it on command line!
+
+== Effects
+
+. Embedded jetty starts in separate java process against the web-apps of given farm and listens for HTTP-requests on link:Farm-configuration#port[port] (default 8080).
+. Gradle script waits until jetty is online.
+. Gradle script proceeds to integration test task.
+
+See also: link:Multiple-web-apps-tutorial#Integration-tests-on-farms[Integration tests on farms].
