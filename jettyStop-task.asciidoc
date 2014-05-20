@@ -1,16 +1,14 @@
-[[syntax]]
-Syntax
-^^^^^^
+Sends "stop" command to running jetty server.
 
-code,shell---------------- code,shell
+== Syntax
+
+[source,bash]
+----
 gradle jettyStop
-----------------
+----
 
-[[effects]]
-Effects
-^^^^^^^
+== Effects
 
-Does not build source code whatsoever, only sends "stop" signal to
+jettyStop does not build source code, it only sends "stop" signal to
 localhost:link:Gretty-configuration#servicePort[servicePort]. Usually
-"jettyStop" is used to stop Gretty/Jetty process started by
-"jettyStart[War][Debug]".
+jettyStop is used to stop Gretty/Jetty process started by jettyStart[War][Debug].
