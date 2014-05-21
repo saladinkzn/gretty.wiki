@@ -1,6 +1,6 @@
-When you apply Gretty plugin, it adds +gretty+ extension to the
-project. You can (but you don't have to) customize every aspect of Gretty plugin
-with the help of gretty extension:
+When you apply gretty plugin, it adds +gretty+ extension to the
+project. You can (but you don't have to) customize every aspect of gretty plugin
+with the help of gretty DSL:
 
 [source,groovy]
 ----
