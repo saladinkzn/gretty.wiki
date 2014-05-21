@@ -46,9 +46,30 @@ All farm tasks, when invoked on given project, use properties of their farm exte
 If you don't specify any properties in farms extension (or omit it altogether),
 farm tasks run with reasonable defaults.
 
+== Farm server-specific properties
+
+Farm configuration defines it's own set of link:#Server-specific-properties-catalog[server-specific properties]. When you run a farm task, it uses server-specific properties defined in farm configuration and ignores server-specific properties defined in gretty configurations. For example:
+
+[source,groovy]
+----
+gretty {
+  port = 8181
+}
+
+farm {
+  port = 9191
+  webapp project
+}
+----
+
+* when you invoke `gradle farmRun`, it serves port 9191, not 8181.
+* when you invoke `gradle jettyRun`, it serves port 8181, because jettyXXX tasks don't use farms.
+
+NOTE: farm does not define any farm-wide web-app-specific properties, like contextPath, initParameter etc. Instead, it applies all web-app specific properties, defined in gretty configurations, to their respective web-apps.
+
 == Farm web-app list
 
-Each farm consists of two parts: link:#Farm-server-specific-properties[server-specific properties] and web-app list.
+Apart from server-specific properties, farm contains web-app list.
 
 Web-app list, when not specified by you, is automatically populated with all subprojects of given project, which are facilitated with gretty plugin.
 
@@ -64,7 +85,7 @@ farm {
 
 in the example above, farm refers two web-app projects: ProjectA and ProjectB.
 
-The project locations are expressed in project-path syntax: first ":" symbol corresponds to the root project, subsequent ":" symbols correspond to file separators, so project path ":A:B:C" corresponds to file path "rootProject/A/B/C".
+TIP: The project locations are expressed in project-path syntax: first ":" symbol corresponds to the root project, subsequent ":" symbols correspond to file separators, so project path ":A:B:C" corresponds to file path "rootProject/A/B/C".
 
 [TIP]
 ====
@@ -164,7 +185,10 @@ As the result, farm "A" gets `port=8082` and refers three web-apps:
 * `webapp ':ProjectB', contextPath: '/bbb', inplace: false`
 * `webapp ':ProjectC'`
 
-== Farm server-specific properties
+== Server-specific properties catalog
+
+Below is a full catalog of farm server-specific properties.
+See also: link:#Farm-server-specific-properties[Farm server-specific properties].
 
 [cols="1,1,1,6", options="header"]
 |===
