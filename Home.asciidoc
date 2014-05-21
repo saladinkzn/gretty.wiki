@@ -48,6 +48,8 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 
 * link:Farm-extension[Farm extension]
 * link:Farms-extension[Farms extension]
+* link:Farm-server-specific-properties[farm server-specific properties]
+* link:Farm-web-app-list[farm web-app list]
 * link:Farm-configuration[Farm configuration]
 * link:Farm-tasks[Farm tasks]
 * link:Farm-task-classes[Farm task classes]
