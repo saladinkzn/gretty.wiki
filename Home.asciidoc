@@ -46,8 +46,10 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 
 ==== Multiple web-apps reference
 
-* link:Farm-tasks[Farm tasks]
+* link:Farm-extension[Farm extension]
+* link:Farms-extension[Farms extension]
 * link:Farm-configuration[Farm configuration]
+* link:Farm-tasks[Farm tasks]
 * link:Farm-task-classes[Farm task classes]
 
 === Additional materials
