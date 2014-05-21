@@ -11,10 +11,10 @@ farm {
 
 Default farm defines set of link:Farm-tasks[farm tasks]: farmRun, farmRunDebug, etc.
 
-If you don't specify any properties in farm extension (or omit it altogether),
+If you don't specify any farm properties (or omit farm extension object altogether),
 farm tasks run with reasonable defaults.
 
-Farm configuration consists of two parts:
+Farm consists of two parts:
 
 * link:Farm-server-specific-properties[Farm server-specific properties]
 * link:Farm-web-app-list[Farm web-app list]
