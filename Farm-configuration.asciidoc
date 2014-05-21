@@ -38,7 +38,7 @@ Default farm defines set of link:Farm-tasks[farm tasks]: farmRun, farmRunDebug, 
 
 `farms` extension allows to add new farms to a project-specific farm map [name:farm]. Default farm is already included into farm map with empty name.
 
-Each named farm defines it's own set of farm tasks: farmRunXYZ, farmRunDebugXYZ, etc., where "XYZ" is a named of the farm.
+Each named farm defines it's own set of farm tasks: farmRunXYZ, farmRunDebugXYZ, etc., where "XYZ" is a farm name.
 
 All farm tasks, when invoked on given project, use properties of their farm extension.
 
@@ -47,7 +47,19 @@ farm tasks run with reasonable defaults.
 
 == Farm structure
 
-Each farm consists of two parts: server-specific properties and list of webapp references.
+Each farm consists of two parts: link:#Farm-server-specific-properties[server-specific properties] and web-app list.
+
+Web-app list, when not specified by you, is automatically populated with all subprojects of given project, which are facilitated with gretty plugin.
+
+You can populate web-app list by calling `webapp` function on farm:
+
+[source,groovy]
+----
+farm {
+  webapp ':ProjectA'
+  webapp ':ProjectB', contextPath: '/MyWebApp'  
+}
+----
 
 == Duplicate farm names
 
@@ -76,8 +88,6 @@ there's still only one farm with the given name and it's properties are merged:
 * webapp list is merged 
 
 == Farm server-specific properties
-
-Gretty extension supports the following server-specific properties:
 
 [cols="1,1,1,6", options="header"]
 |===
