@@ -17,15 +17,18 @@ farm {
 
 farms {
   farm 'A', {
+    port = 8082
     webapp ':ProjectX'
     webapp ':ProjectY'
     // ... many more properties
   }
   farm 'B', {
+    port = 8083
     webapp ':ProjectQ'
     webapp ':ProjectW'
     // ... many more properties
   }
+  // ...
 }
 ----
 
