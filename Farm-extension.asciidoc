@@ -17,7 +17,7 @@ farm tasks run with reasonable defaults.
 
 Farm extension consists of two parts:
 
-* link:Farm-server-specific-properties[farm server-specific properties]
-* link:Farm-web-app-list[farm web-app list]
+* link:Farm-server-specific-properties[Farm server-specific properties]
+* link:Farm-web-app-list[Farm web-app list]
 
 See also: link:Home#Multiple-web-apps[Multiple web-apps].
