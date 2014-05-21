@@ -34,5 +34,5 @@ Now you get new sets of gradle tasks, each set specific for particular farm:
 
 TIP: You can even invoke tasks for different farms in parallel, provided that each farm gets distinct set of TCP-ports (see more information on farm TCP-ports link:Farm-configuration#Server-specific-properties-catalog[here].
 
-Previous page: link:Configuring-default-farm[Configuring default farm]
+Previous page: link:Configuring-default-farm[Configuring default farm] +
 Next page: link:Combining-web-app-and-farm[Combining web-app and farm]
