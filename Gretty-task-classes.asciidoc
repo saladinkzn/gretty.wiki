@@ -31,6 +31,12 @@ JettyStartTask starts single web-app project on Jetty.
 | true
 | If true, the task waits for user keypress and stops jetty server after it. +
 If false, the task does not wait for user keypress, it should be stopped by jettyStop task.
+
+| debug
+| boolean
+| false
+| If true, then Jetty server is started debug mode: it is suspended and waits for debugger commands on port 5005. +
+If false, the Jetty server is started in non-debug mode.
 |===
 
 === Javadoc
