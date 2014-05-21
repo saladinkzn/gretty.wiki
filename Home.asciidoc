@@ -4,11 +4,11 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 
 * link:Getting-started[Getting started]
 * link:Features-overview[Features overview]
-* link:Switching-between-Jetty-and-servlet-API-versions[Switching between jetty and servlet-API versions] 
 * link:Troubleshooting[]
 
 === Basic features
 
+* link:Switching-between-Jetty-and-servlet-API-versions[Switching between jetty and servlet-API versions] 
 * link:Hot-deployment[Hot deployment]
 * link:Fast-reload[Fast reload]
 * link:Web-app-overlays[Web-app Overlays]
