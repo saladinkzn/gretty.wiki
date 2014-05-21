@@ -3,7 +3,7 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 == Welcome to Gretty wiki!
 
 * link:Getting-started[Getting started]
-* link:Features-overview[Features overview]
+* link:Feature-overview[Feature overview]
 * link:Troubleshooting[]
 
 === Basic features
