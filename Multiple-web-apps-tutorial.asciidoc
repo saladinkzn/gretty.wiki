@@ -71,7 +71,7 @@ Press any key to stop the jetty server.
 
 Of course, you'll get 404 in the browser, because web-apps don't contain any pages. But, as soon as you add pages or/and servlets to the web-apps, things will get real.
 
-Now explanation on the details of what we just did. We defined three gradle projects: two were facilitated with gretty plugin and one - with gretty-farm plugin. The ones with gretty plugin are usual web-apps, potentially with src/main/webapp, configuration files, servlets etc.etc. The one with gretty-farm plugin is special. It defines *farm* - logical group of web-apps that should be run together. By default all subprojects of farm project, which are facilitated with gretty plugin, are automatically added to the farm. Gretty-farm plugin also defines new, distinct set of tasks for running farms: farmRun, farmRunDebug, farmRunWar, farmRunWarDebug, etc. (see complete list of farm tasks link:Farm-tasks[here]).
+Now explanation on the details of what we just did. We defined three gradle projects: two were facilitated with gretty plugin and one - with gretty-farm plugin. The ones with gretty plugin are usual web-apps, potentially with src/main/webapp, configuration files, servlets etc.etc. The one with gretty-farm plugin is special. It defines *farm* - logical group of web-apps that should run together. By default all subprojects of farm project, which are facilitated with gretty plugin, are automatically added to the farm. Gretty-farm plugin also defines new, distinct set of tasks for running farms: farmRun, farmRunDebug, farmRunWar, farmRunWarDebug, etc. (see complete list of farm tasks link:Farm-tasks[here]).
 
 == Simplest farm configuration
 
