@@ -1,0 +1,8 @@
+The existing link:Gretty-tasks[gretty tasks] should be sufficient for many web-app development scenarios.
+
+If you need to configure Gretty tasks, you should first look at link:Gretty-configuration[gretty configuration] - maybe, there is already everything that you need.
+
+Of course, there are cases, when you need to instantiate new gretty tasks or to extend their classes with new functions/properties. Then you need knowledge about gretty task classes.
+
+== JettyStartTask
+
