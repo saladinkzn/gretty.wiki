@@ -1,39 +1,3 @@
-Provided that you already learned link:Multiple-web-apps-tutorial[multiple web apps tutorial], now you can systematically learn all about farm configuration.
-
-== Farm web-app-specific properties
-
-Farm does not define any farm-wide web-app-specific properties, like contextPath, initParameter etc. Instead, it applies web-app specific properties, defined in gretty configurations, to their respective web-apps:
-
-ProjectA:
-
-[source,groovy]
-----
-gretty {
-  contextPath: '/abc'
-}
-----
-
-ProjectB:
-
-[source,groovy]
-----
-gretty {
-  contextPath: '/def'
-}
-----
-
-farm project:
-
-[source,groovy]
-----
-farm {
-  webapp ':ProjectA'
-  webapp ':ProjectB'
-}
-----
-
-When you invoke `gradle farmRun`, Gretty starts ProjectA with context "/abc" and ProjectB with context "/def".
-
 == Webapp-specific properties override
 
 Farms support a mechanism for overriding any link:Gretty-configuration#webappSpecificProperties[web-app-specific properties]:
