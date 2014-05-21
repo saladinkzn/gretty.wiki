@@ -1,0 +1,41 @@
+Apart from link:Farm-server-specific-properties[server-specific properties], farm configuration contains web-app list.
+
+Web-app list, when not specified by you, is automatically populated with all subprojects of given project, which are facilitated with gretty plugin.
+
+You can populate web-app list by calling `webapp` function on a farm:
+
+[source,groovy]
+----
+farm {
+  webapp ':ProjectA'
+  webapp ':ProjectB'
+}
+----
+
+in the example above, farm refers two web-app projects: ProjectA and ProjectB.
+
+TIP: The project locations are expressed in project-path syntax: first ":" symbol corresponds to the root project, subsequent ":" symbols correspond to file separators, so project path ":A:B:C" corresponds to file path "rootProject/A/B/C".
+
+[TIP]
+====
+You can pass object of http://www.gradle.org/docs/current/javadoc/org/gradle/api/Project.html[Project] class as a parameter to webapp function:
+
+[code,groovy]
+----
+webapp project(':ProjectA')
+----
+====
+
+[TIP]
+====
+You can pass current project as a parameter to webapp function:
+
+[code,groovy]
+----
+farm {
+  webapp project
+}
+----
+====
+
+See also: link:Home#Multiple-web-apps[Multiple web-apps].
