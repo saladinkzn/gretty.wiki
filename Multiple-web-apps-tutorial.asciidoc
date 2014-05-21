@@ -222,42 +222,6 @@ When you invoke `gradle farmRun` for this configuration, ProjectA and ProjectB s
 
 When you invoke `gradle farmRunWar` for this configuration, ProjectA and ProjectC start as WAR-files, while ProjectB starts inplace.
 
-== Non-project file-based web-apps
-
-Farms support adding web-apps directly from WAR-file, without gradle project:
-
-[source,groovy]
-----
-farm {
-  webapp '/path/to/some/folder/MyWebApp1.war'
-  webapp '/path/to/some/folder/MyWebApp2.war'
-}
-----
-
-Of course, you can intermix project and non-project web-apps and run them all on the same Jetty server.
-
-TIP: Relative paths to web-apps are resolved relative to current project's directory. 
-
-TIP: Sometimes you will want to customize web-app-specific properties for non-project WAR-based web-app. This is achieved via link:#Webapp-specific-properties-override[webapp-specific properties override] mechanism.
-
-== Non-project repository-based web-apps
-
-Farms support adding web-apps from maven or ivy dependencies, without gradle project:
-
-[source,groovy]
-----
-farm {
-  webapp 'com.somecompany.product:MyWebApp1:0.0.1'  
-  webapp 'com.somecompany.product:MyWebApp2:0.0.2'
-}
-----
-
-Of course, you can intermix project and non-project web-apps and run them all on the same Jetty server.
-
-TIP: If you get error message on missing dependency, check that "build.gradle" contains necessary repository definitions.
-
-TIP: Sometimes you will want to customize web-app-specific properties for non-project repository-based web-app. This is achieved via link:#Webapp-specific-properties-override[webapp-specific properties override] mechanism.
-
 == Debugging a farm
 
 Gretty supports debugging a farm with running web-apps under any Java IDE (like Netbeans or Eclipse). Gretty-farm plugin provides tasks with suffix `Debug` for it. 
