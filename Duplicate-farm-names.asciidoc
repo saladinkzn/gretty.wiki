@@ -1,6 +1,4 @@
-== Duplicate farm names
-
-If you specify more than one farm with the same name, there's still only one farm with the given name and it's properties are merged:
+If you configure farm with the same name more than once, there's still only one farm with the given name and it's properties are merged:
 
 * each property except web-app list is overridden by later definition
 * web-app lists are merged as hashmaps:
@@ -31,3 +29,10 @@ As the result, farm "A" gets `port=8082` and refers three web-apps:
 * `webapp ':ProjectB', contextPath: '/bbb', inplace: false`
 * `webapp ':ProjectC'`
 
+TIP: Farms are strictly project-specific. If you define farms with the same name in two different projects, they are totally unrelated and are never merged.
+
+See also:
+
+* link:Farm-server-specific-properties[Farm server-specific properties]
+* link:Farm-web-app-list[Farm web-app list]
+* link:Farms-and-web-app-specific-properties[Farms and web-app specific properties]
