@@ -46,7 +46,7 @@ If false, the Jetty server is started in non-debug mode.
 
 All server-specific and web-app-specific properties of JettyStartTask are set to null by default.
 
-If, during task execution, Gretty sees that some server-specific or web-app-specific property of JettyStartTask is null, it uses the value of the property with the same name from gretty configuration. For example:
+If, during task execution, Gretty sees that some property of JettyStartTask is null, it uses the value of the property with the same name from gretty configuration. For example:
 
 [source,groovy]
 ----
@@ -207,9 +207,61 @@ If false, the Jetty server is started in non-debug mode.
 
 === Property inheritance
 
-All server-specific and web-app-specific properties of JettyStartTask are set to null by default.
+All server-specific and web-app-specific properties of JettyBeforeIntegrationTestTask are set to null by default.
 
-If, during task execution, Gretty sees that some server-specific or web-app-specific property of JettyStartTask is null, it uses the value of the property with the same name from gretty configuration. 
+If, during task execution, Gretty sees that some property of JettyBeforeIntegrationTestTask is null, it uses the value of the property with the same name from gretty configuration. 
+
+=== Task dependencies
+
+TBD
+
+== JettyAfterIntegrationTestTask
+
+=== Purpose 
+
+JettyAfterIntegrationTestTask extends JettyStopTask. 
+JettyAfterIntegrationTestTask stops Jetty server automatically after the designated integration test task.
+
+[IMPORTANT] 
+====
+When you are instantiating JettyAfterIntegrationTestTask yourself, you must call the function setupIntegrationTestTaskDependencies() within the definition or right after the definition of the task:
+
+[source,groovy]
+----
+import org.akhikhl.gretty.JettyAfterIntegrationTestTask
+
+task('MyJettyAfterIntegrationTest', type: JettyAfterIntegrationTestTask) {
+  // set properties here ...
+  setupIntegrationTestTaskDependencies()
+}
+----
+====
+
+=== Properties
+
+[cols="1,1,1,6", options="header"]
+|===
+| Property
+| Type
+| Default
+| Purpose
+
+| servicePort
+| integer
+| null
+| same as in link:Gretty-configuration#Server-specific-properties[server-specific properties of gretty configuration]
+
+| integrationTestTask
+| String
+| null
+| Designates which gradle task is an integration task.
+|===
+
+=== Property inheritance
+
+All properties of JettyAfterIntegrationTestTask are set to null by default.
+
+If, during task execution, Gretty sees that some property of JettyStartTask is null, it uses the value of the property with the same name from gretty configuration. 
 
 === Task dependencies
 
