@@ -47,18 +47,20 @@ If, during task execution, Gretty sees that some server-specific or web-app-spec
 
 [source,groovy]
 ----
+apply plugin: 'gretty'
+
 gretty {
   contextPath = '/abc'
 }
 
 import org.akhikhl.gretty.JettyStartTask
 
-task('MyJettyStart', type: JettyStartTask) {
+task('MyJettyRun', type: JettyStartTask) {
   port = 9955
 }
 ----
 
-the expected output of `gradle jettyRun` is:
+the expected output of `gradle MyJettyRun` is:
 
 ----
 :jettyRun
@@ -72,6 +74,8 @@ Jetty server 9.1.0.v20131115 started.
 servicePort: 9900, statusPort: 9901
 Press any key to stop the jetty server.
 ----
+
+Interpretation: we did not specify contextPath in MyJettyRun, so Gretty took contextPath from gretty configutation - "/abc". port we specified as 9955, so Gretty used it instead of port in gretty configuration (which is 8080 by default).
 
 === Javadoc
 
