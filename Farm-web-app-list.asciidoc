@@ -14,21 +14,33 @@ farm {
 
 in the example above, farm refers two web-app projects: ProjectA and ProjectB.
 
-TIP: The project locations are expressed in project-path syntax: first ":" symbol corresponds to the root project, subsequent ":" symbols correspond to file separators, so project path ":A:B:C" corresponds to file path "rootProject/A/B/C".
+webapp function understands web-app references of three types: project, file and maven dependency.
+
+== Project web-app references
+
+You can add a particular project to web-app list by one of two methods:
+
+* Pass a string in project-path syntax: 
+
+[source,groovy]
+----
+farm {
+  webapp ':A:B:C' // adds a subproject from folder rootProject/A/B/C
+}
+----
+
+* Pass object of http://www.gradle.org/docs/current/javadoc/org/gradle/api/Project.html[Project] class:
+
+[source,groovy]
+----
+farm {
+  webapp project(':A:B:C') // adds a subproject from folder rootProject/A/B/C
+}
+----
 
 [TIP]
 ====
-You can pass object of http://www.gradle.org/docs/current/javadoc/org/gradle/api/Project.html[Project] class as a parameter to webapp function:
-
-[code,groovy]
-----
-webapp project(':ProjectA')
-----
-====
-
-[TIP]
-====
-You can pass current project as a parameter to webapp function:
+You can also add current project to web-app list:
 
 [code,groovy]
 ----
@@ -37,6 +49,10 @@ farm {
 }
 ----
 ====
+
+IMPORTANT: projects being added to a farm must be present in gradle project tree, otherwise you'll get "unknown project" error. You add projects to the project tree via "settings.gradle". See more information in link:http://www.gradle.org/docs/current/userguide/multi_project_builds.html[Chapter 56. Multi-project Builds] of gradle documentation.
+
+'''
 
 See also: 
 
