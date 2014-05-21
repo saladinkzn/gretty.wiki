@@ -90,8 +90,6 @@ farm {
 }
 ----
 
-here we express project locations in project-path syntax: first ":" symbol corresponds to the root project, subsequent ":" symbols correspond to file separators, so project path ":A:B:C" corresponds to file path "rootProject/A/B/C".
-
 == Multiple farms
 
 Let's suppose, you have more web-apps: ProjectB, ProjectC, ProjectD, ProjectE and you want to start your web-apps in distinct constellations:
@@ -127,16 +125,6 @@ Now you get new sets of gradle tasks, each set specific for particular farm:
 * farmRun, farmRunDebug, ... serve unnamed farm
 * farmRunXXX, farmRunDebugXXX, ... serve farm with name "XXX"
 * farmRunYYY, farmRunDebugYYY, ... serve farm with name "YYY"
-
-[TIP]
-====
-You can pass object of class http://www.gradle.org/docs/current/javadoc/org/gradle/api/Project.html[Project] as parameter to webapp function:
-
-[code,groovy]
-----
-webapp project(':ProjectA')
-----
-====
 
 TIP: You can even invoke tasks for different farms in parallel, provided that each farm gets distinct set of TCP-ports (see more information on farm TCP-ports link:Farm-configuration[here].
 
