@@ -51,7 +51,7 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 * link:Farm-server-specific-properties[Farm server-specific properties]
 * link:Farm-web-app-list[Farm web-app list]
 * link:Farms-and-web-app-specific-properties[Farms and web-app specific properties]
-* link:Farm-configuration[Farm configuration]
+* link:Duplicate-farm-names[Duplicate farm names]
 * link:Farm-tasks[Farm tasks]
 * link:Farm-task-classes[Farm task classes]
 
