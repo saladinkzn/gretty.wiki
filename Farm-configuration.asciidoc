@@ -46,27 +46,6 @@ All farm tasks, when invoked on given project, use properties of their farm exte
 If you don't specify any properties in farms extension (or omit it altogether),
 farm tasks run with reasonable defaults.
 
-== Farm server-specific properties
-
-Farm configuration defines it's own set of link:#Server-specific-properties-catalog[server-specific properties]. When you run a farm task, it uses server-specific properties defined in farm configuration and ignores server-specific properties defined in gretty configurations. For example:
-
-[source,groovy]
-----
-gretty {
-  port = 8181
-}
-
-farm {
-  port = 9191
-  webapp project
-}
-----
-
-* when you invoke `gradle farmRun`, it serves port 9191, not 8181.
-* when you invoke `gradle jettyRun`, it serves port 8181, because jettyXXX tasks don't use farms.
-
-NOTE: farm does not define any farm-wide web-app-specific properties, like contextPath, initParameter etc. Instead, it applies all web-app specific properties, defined in gretty configurations, to their respective web-apps.
-
 == Farm web-app list
 
 Apart from server-specific properties, farm contains web-app list.
@@ -97,7 +76,60 @@ webapp project(':ProjectA')
 ----
 ====
 
-=== Non-project file-based web-apps
+== Farm web-app-specific properties
+
+Farm does not define any farm-wide web-app-specific properties, like contextPath, initParameter etc. Instead, it applies web-app specific properties, defined in gretty configurations, to their respective web-apps:
+
+ProjectA:
+
+[source,groovy]
+----
+gretty {
+  contextPath: '/abc'
+}
+----
+
+ProjectB:
+
+[source,groovy]
+----
+gretty {
+  contextPath: '/def'
+}
+----
+
+farm project:
+
+[source,groovy]
+----
+farm {
+  webapp ':ProjectA'
+  webapp ':ProjectB'
+}
+----
+
+When you invoke `gradle farmRun`, Gretty starts ProjectA with context "/abc" and ProjectB with context "/def".
+
+== Webapp-specific properties override
+
+Farms support a mechanism for overriding any link:Gretty-configuration#webappSpecificProperties[web-app-specific properties]:
+
+[source,groovy]
+----
+gretty {
+  contextPath = '/abc'
+}
+
+farm {
+  webapp project, contextPath: '/def'
+}
+----
+
+* When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
+
+* When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
+
+== Non-project file-based web-apps
 
 Farms support adding web-apps directly from WAR-file, without gradle project:
 
@@ -115,7 +147,7 @@ TIP: Relative paths to web-apps are resolved relative to current project's direc
 
 TIP: Sometimes you will want to customize web-app-specific properties for non-project WAR-based web-app. This is achieved via link:#Webapp-specific-properties-override[webapp-specific properties override] mechanism.
 
-=== Non-project repository-based web-apps
+== Non-project repository-based web-apps
 
 Farms support adding web-apps from maven or ivy dependencies, without gradle project:
 
@@ -133,24 +165,24 @@ TIP: If you get error message on missing dependency, check that "build.gradle" c
 
 TIP: Sometimes you will want to customize web-app-specific properties for non-project repository-based web-app. This is achieved via link:#Webapp-specific-properties-override[webapp-specific properties override] mechanism.
 
-=== Webapp-specific properties override
+== Farm server-specific properties
 
-Farms support a mechanism for overriding any link:Gretty-configuration#webappSpecificProperties[web-app-specific properties]:
+Farm configuration defines it's own set of link:#Server-specific-properties-catalog[server-specific properties]. When you run a farm task, it uses server-specific properties defined in farm configuration and ignores server-specific properties defined in gretty configurations. For example:
 
 [source,groovy]
 ----
 gretty {
-  contextPath = '/abc'
+  port = 8181
 }
 
 farm {
-  webapp project, contextPath: '/def'
+  port = 9191
+  webapp project
 }
 ----
 
-When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
-
-When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
+* when you invoke `gradle farmRun`, it serves port 9191, not 8181.
+* when you invoke `gradle jettyRun`, it serves port 8181, because jettyXXX tasks don't use farms.
 
 == Duplicate farm names
 
