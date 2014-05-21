@@ -1,4 +1,4 @@
-Gretty supports the ability to add dependencies to the Jetty classpath
+Gretty supports the ability to add dependencies to the servlet container classpath
 (as opposed to the classpath of web-app).
 
 This can be used to add libraries, such as JDBC drivers, which may be
