@@ -9,24 +9,15 @@ with the help of farm DSL:
 [source,groovy]
 ----
 farm {
-  port = 8081
-  webapp ':ProjectA'
-  webapp ':ProjectB', contextPath: '/MyWebApp'
-  // ... many more properties
+  // ... properties
 }
 
 farms {
   farm 'A', {
-    port = 8082
-    webapp ':ProjectX'
-    webapp ':ProjectY'
-    // ... many more properties
+    // ... properties
   }
   farm 'B', {
-    port = 8083
-    webapp ':ProjectQ'
-    webapp ':ProjectW'
-    // ... many more properties
+    // ... properties
   }
   // ...
 }
@@ -45,21 +36,27 @@ All farm tasks, when invoked on given project, use properties of their farm exte
 If you don't specify any properties in farm extension (or omit it altogether),
 farm tasks run with reasonable defaults.
 
-== Farm structure
+== Farm web-app list
 
 Each farm consists of two parts: link:#Farm-server-specific-properties[server-specific properties] and web-app list.
 
 Web-app list, when not specified by you, is automatically populated with all subprojects of given project, which are facilitated with gretty plugin.
 
-You can populate web-app list by calling `webapp` function on farm:
+You can populate web-app list by calling `webapp` function on a farm:
 
 [source,groovy]
 ----
 farm {
   webapp ':ProjectA'
-  webapp ':ProjectB', contextPath: '/MyWebApp'  
+  webapp ':ProjectB'
 }
 ----
+
+in the example above, farm contains two web-app projects: ProjectA and ProjectB.
+
+As described link:Multiple-web-apps-tutorial#Non-project-file-based-web-apps[here], farm can contain non-project web-apps loaded from WAR-files residing in the file system.
+
+As described link:Multiple-web-apps-tutorial#Non-project-repository-based-web-apps[here], farm can contain non-project web-apps loaded from WAR-files residing at maven or ivy repository.
 
 == Duplicate farm names
 
