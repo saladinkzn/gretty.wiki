@@ -38,6 +38,7 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 
 * link:Multiple-web-aps-introduction[Introduction]
 * link:Multiple-web-apps-configureless-setup[Configureless setup]
+* link:Configuring-default-farm[Configuring default farm]
 * link:Multiple-web-apps-tutorial[Multiple web-apps tutorial]
 
 ==== Multiple web-apps reference
