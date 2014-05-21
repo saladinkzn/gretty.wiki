@@ -1,0 +1,119 @@
+Farm configuration defines it's own set of link:#Server-specific-properties-catalog[server-specific properties]. When you run a farm task, it uses server-specific properties defined in farm configuration and ignores server-specific properties defined in gretty configurations. For example:
+
+[source,groovy]
+----
+gretty {
+  port = 8181
+}
+
+farm {
+  port = 9191
+  webapp project
+}
+----
+
+* when you invoke `gradle farmRun`, it serves port 9191, not 8181.
+* when you invoke `gradle jettyRun`, it serves port 8181, because jettyXXX tasks don't use farms.
+
+== Server-specific properties catalog
+
+Below is a full catalog of farm server-specific properties.
+See also: link:#Farm-server-specific-properties[Farm server-specific properties].
+
+[cols="1,1,1,6", options="header"]
+|===
+| Property
+| Type
+| Default
+| Purpose
+
+| [[jvmArgs]] jvmArgs
+| List<String>
+| []
+| Additional JVM arguments to Jetty process.
+
+| [[port]] port
+| int
+| 8080
+| TCP-port used by Jetty for incoming HTTP-requests.
+
+| [[servicePort]] servicePort
+| int
+| 9900
+| TCP-port used by Gretty to send commands to Jetty process.
+
+| [[statusPort]] statusPort
+| int
+| 9901
+| TCP-port used by Jetty process to send status back to Gretty.
+
+| [[jettyXmlFile]] jettyXmlFile
+| String or java.io.File
+| "jetty.xml"
+| Name and/or location of "jetty.xml" file. +
+See also: link:jetty.xml-support[jetty.xml support].
+
+| [[scanInterval]] scanInterval
+| int
+| 0
+| Hot-deployment scan interval, in seconds. +
+See also: link:Hot-deployment[Hot deployment].
+
+| [[logbackConfigFile]] logbackConfigFile
+| String
+| "logback.groovy" or "logback.xml"
+| Absolute or relative path to logback configuration file (.groovy or .xml). +
+See also: link:Logging[].
+
+| [[loggingLevel]] loggingLevel
+| String
+| "INFO"
+| slf4j logging-level for jetty process. +
+See also: link:Logging[].
+
+| [[consoleLogEnabled]] consoleLogEnabled
+| boolean
+| true
+| Defines whether log messages are written to the terminal. +
+See also: link:Logging[].
+
+| [[fileLogEnabled]] fileLogEnabled
+| boolean
+| true
+| Defines, whether log messages are written to the log-file. +
+See also: link:Logging[].
+
+| [[logFileName]] logFileName
+| String
+| "${project.name}.log"
+| Log file name (without path). +
+See also: link:Logging[].
+
+| [[logDir]] logDir
+| String
+| "${user.home}/logs"
+| Directory, where the log file is created. +
+See also: link:Logging[].
+
+| [[onStart]] onStart
+| function(Closure)
+| -
+| Adds closure to be called just before jetty server is started.
+
+| [[onStop]] onStop
+| function(Closure)
+| -
+| Adds closure to be called just after jetty server is stopped.
+
+| [[onScan]] onScan
+| function(Closure)
+| -
+| Adds closure to be called on hot-deployment scan. +
+See also: link:Hot-deployment[Hot deployment].
+
+| [[onScanFilesChanged]] onScanFilesChanged
+| function(Closure)
+| -
+| Adds closure to be called whenever hot-deployment detects that files or folders were changed. +
+See also: link:Hot-deployment[Hot deployment].
+|===
