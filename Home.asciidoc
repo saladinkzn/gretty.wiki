@@ -2,65 +2,65 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 
 == Welcome to Gretty wiki!
 
-* link:Getting-started[Getting started]
-* link:Feature-overview[Feature overview]
-* link:Troubleshooting[]
+link:Getting-started[Getting started] +
+link:Feature-overview[Feature overview] +
+link:Troubleshooting[]
 
 === Basic features
 
-* link:Switching-between-Jetty-and-servlet-API-versions[Switching between jetty and servlet-API versions] 
-* link:Hot-deployment[Hot deployment]
-* link:Fast-reload[Fast reload]
-* link:Web-app-overlays[Web-app Overlays]
-* link:Debugger-support[Debugger support]
-* link:Logging[]
-* link:Integration-tests-support[Integration tests]
+link:Switching-between-Jetty-and-servlet-API-versions[Switching between jetty and servlet-API versions] +
+link:Hot-deployment[Hot deployment] +
+link:Fast-reload[Fast reload] +
+link:Web-app-overlays[Web-app Overlays] +
+link:Debugger-support[Debugger support] +
+link:Logging[] +
+link:Integration-tests-support[Integration tests] 
 
 ==== JEE-specific
 
-* link:Servlet-container-classpath[Servlet container classpath]
-* link:JEE-annotations-support[JEE annotations support]
-* link:Web-fragments-support[Web fragments support]
+link:Servlet-container-classpath[Servlet container classpath] +
+link:JEE-annotations-support[JEE annotations support] +
+link:Web-fragments-support[Web fragments support]
 
 ==== Jetty-specific
 
-* link:Security-realms[Security Realms]
-* link:jetty.xml-support[jetty.xml support]
-* link:jetty-env.xml-support[jetty-env.xml support]
+link:Security-realms[Security Realms] +
+link:jetty.xml-support[jetty.xml support] +
+link:jetty-env.xml-support[jetty-env.xml support]
 
 ==== Basic configuration
 
-* link:Gretty-configuration[Gretty configuration]
+link:Gretty-configuration[Gretty configuration]
 
 ==== Basic tasks
 
-* link:Gretty-tasks[Gretty tasks]
-* link:Gretty-task-classes[Gretty task classes]
+link:Gretty-tasks[Gretty tasks] +
+link:Gretty-task-classes[Gretty task classes]
 
 === Multiple web-apps
 
-* link:Multiple-web-aps-introduction[Introduction]
-* link:Multiple-web-apps-configureless-setup[Configureless setup]
-* link:Configuring-default-farm[Configuring default farm]
-* link:Multiple-farms[Multiple farms]
-* link:Combining-web-app-and-farm[Combining web-app and farm]
-* link:Debugging-a-farm[Debugging a farm]
-* link:Farm-integration-tests[Farm integration tests]
+link:Multiple-web-aps-introduction[Introduction] +
+link:Multiple-web-apps-configureless-setup[Configureless setup] +
+link:Configuring-default-farm[Configuring default farm] +
+link:Multiple-farms[Multiple farms] +
+link:Combining-web-app-and-farm[Combining web-app and farm] +
+link:Debugging-a-farm[Debugging a farm] +
+link:Farm-integration-tests[Farm integration tests]
 
 ==== Multiple web-apps configuration
 
-* link:Farm-extension[Farm extension]
-* link:Farms-extension[Farms extension]
-* link:Farm-server-specific-properties[Farm server-specific properties]
-* link:Farm-web-app-list[Farm web-app list]
-* link:Farms-and-web-app-specific-properties[Farms and web-app specific properties]
-* link:Duplicate-farm-names[Duplicate farm names]
+link:Farm-extension[Farm extension] +
+link:Farms-extension[Farms extension] +
+link:Farm-server-specific-properties[Farm server-specific properties] +
+link:Farm-web-app-list[Farm web-app list] +
+link:Farms-and-web-app-specific-properties[Farms and web-app specific properties] +
+link:Duplicate-farm-names[Duplicate farm names]
 
 ==== Multiple web-apps tasks
 
-* link:Farm-tasks[Farm tasks]
-* link:Farm-task-classes[Farm task classes]
+link:Farm-tasks[Farm tasks] +
+link:Farm-task-classes[Farm task classes]
 
 === Additional materials
 
-* link:Publishing-gretty-to-sonatype-and-bintray[Publishing gretty to sonatype and bintray]
+link:Publishing-gretty-to-sonatype-and-bintray[Publishing gretty to sonatype and bintray]
