@@ -8,7 +8,7 @@ See more information at link:Gretty-tasks[Gretty tasks] and link:Farm-tasks[Farm
 
 == Multiple web-apps support
 Gretty can start arbitrary number of web-apps of various types: link:Farm-web-app-list#Project-web-app-references[gradle projects], link:Farm-web-app-list#File-based-web-app-references[WAR-files in the file system] and even link:Farm-web-app-list#Repository-based-web-app-references[WAR-files from maven dependencies]. +
-Multiple web-apps feature works out-of-the-box in link:Multiple-web-apps-configureless-setup[configureless mode], although it is fully link:Farm-extension[configurable/customizable]. +
+Multiple web-apps feature works out-of-the-box in link:Multiple-web-apps-configureless-setup[configureless mode], although it is fully link:Home#Multiple-web-apps-configuration[configurable/customizable]. +
 Multiple web-apps feature also works nicely with integration tests and with the debugger.
 
 == Switch between jetty and servlet-API versions
