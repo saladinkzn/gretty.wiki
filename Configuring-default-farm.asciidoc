@@ -15,5 +15,5 @@ farm {
 
 Here we define that default farm includes two projects - ProjectA and ProjectB. As soon as we start farm tasks, both projects will run on the same jetty server with distinct context paths.
 
-Previous page: link:Multiple-web-apps-configureless-setup[multiple web-apps configureless setup]. +
+Previous page: link:Multiple-web-apps-configureless-setup[Multiple web-apps configureless setup]. +
 Next page: link:Multiple-farms[Multiple farms].
