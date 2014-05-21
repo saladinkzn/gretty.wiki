@@ -1,4 +1,4 @@
-Farm configuration defines it's own set of link:#Server-specific-properties-catalog[server-specific properties]. When you run a farm task, it uses server-specific properties defined in farm configuration and ignores server-specific properties defined in gretty configurations. For example:
+Farm configuration defines it's own set of server-specific properties. When you run a farm task, it uses server-specific properties defined in farm configuration and ignores server-specific properties defined in gretty configurations. For example:
 
 [source,groovy]
 ----
@@ -15,7 +15,7 @@ farm {
 * when you invoke `gradle farmRun`, it serves port 9191, not 8181.
 * when you invoke `gradle jettyRun`, it serves port 8181, because jettyXXX tasks don't use farms.
 
-== Server-specific properties catalog
+== Server-specific properties
 
 [cols="1,1,1,6", options="header"]
 |===
