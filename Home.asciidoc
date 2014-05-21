@@ -18,7 +18,7 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 
 ==== JEE
 
-* link:Jetty-classpath[Servlet container classpath]
+* link:Servlet-container-classpath[Servlet container classpath]
 * link:JEE-annotations-support[JEE annotations support]
 * link:Web-fragments-support[Web fragments support]
 
