@@ -1,4 +1,4 @@
-Provided that you already learned about link:Multiple-web-apps-configureless-setup[multiple web-apps configureless setup], now it's time for configuring default farm.
+Previous page: link:Multiple-web-apps-configureless-setup[multiple web-apps configureless setup].
 
 In real life you are likely to face two problems:
 
