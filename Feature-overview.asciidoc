@@ -23,51 +23,40 @@ Overlays are also supported when running inplace (without WAR) and when debuggin
  +
 See more information at link:Web-app-overlays[Web-app overlays].
 
-== Jetty security realms
-Gretty supports jetty security realms out-of-the-box.
- +
-See more information at link:Security-realms[Security Realms].
-
 == Hot deployment
+
 Gretty automatically reloads your web-app, as soon as some assets have changed. +
 Gretty automatically recompiles and then reloads your web-app, as soon as source code files have changed.
  +
 See more information at link:Hot-deployment[Hot deployment].
 
 == Fast reload
+
 You can specify that certain folders or files, when changed, should not cause web-app restart, but should be simply copied into running web-app.
  +
 See more information at link:Fast-reload[Fast reload].
 
 == Debugger support
+
 Gretty integrates nicely with Java IDE debuggers. You can debug even multiple web-apps loaded into same jetty server.
  +
 See more information at link:Debugger-support[Debugger support].
 
 == Logging support
+
 Gretty provides link:http://logback.qos.ch/[logback] logging out-of-the-box, although it does not force it on your web-app.
  +
 See more information at link:Logging[].
 
-== jetty.xml support
-Gretty automatically uses jetty.xml, if it's present.
- +
-See more information at link:jetty.xml-support[jetty.xml support].
+== JEE features
 
-== jetty-env.xml support
-Gretty automatically uses jetty-env.xml, if it's present.
- +
-See more information at link:jetty-env.xml-support[jetty-env.xml support].
+Gretty supports link:JEE-annotations-support[JEE annotations] out-of-the-box, no effort needed. +
+Gretty supports link:Web-fragments-support[Web fragments]: META-INF/web-fragment.xml and META-INF/resources in dependency libraries - both in inplace and WAR tasks.
 
-== JEE annotations support
-Gretty supports JEE annotations out-of-the-box, no effort needed.
- +
-See more information at link:JEE-annotations-support[JEE annotations support].
+== Jetty-specific features
 
-== Web fragments support
-Gretty supports META-INF/web-fragment.xml and META-INF/resources in dependency libraries - both in inplace and WAR tasks.
- +
-See more information at link:Web-fragments-support[Web fragments support].
+Gretty automatically uses link:jetty.xml-support["jetty.xml"] and link:jetty-env.xml-support["jetty-env.xml"], if they are present. +
+Also gretty supports jetty link:Security-realms[security realms] out-of-the-box.
 
 == Integration tests support
 Gretty can start jetty before integration tests and stop it after.
