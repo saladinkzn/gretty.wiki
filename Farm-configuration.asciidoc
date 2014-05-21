@@ -1,32 +1,5 @@
 Provided that you already learned link:Multiple-web-apps-tutorial[multiple web apps tutorial], now you can systematically learn all about farm configuration.
 
-== Farms extension
-
-When you apply gretty-farm plugin, it adds +farms+ extension to the project. 
-You can (but you don't have to) customize farms properties in gradle script:
-
-[source,groovy]
-----
-farms {
-  farm 'XYZ', {
-    // ... properties
-  }
-  farm 'ABC', {
-    // ... properties
-  }
-  // ...
-}
-----
-
-`farms` extension allows to add new, named farms to a project-specific farm map [name:farm]. Default farm is already included into farm map with empty name.
-
-Each named farm defines it's own set of farm tasks: farmRunXYZ, farmRunDebugXYZ, etc., where "XYZ" is a farm name.
-
-All farm tasks, when invoked on given project, use properties of their farm extension.
-
-If you don't specify any properties in farms extension (or omit it altogether),
-farm tasks run with reasonable defaults.
-
 == Farm web-app-specific properties
 
 Farm does not define any farm-wide web-app-specific properties, like contextPath, initParameter etc. Instead, it applies web-app specific properties, defined in gretty configurations, to their respective web-apps:
