@@ -22,9 +22,3 @@ farm {
 When you invoke `gradle farmRun` for this configuration, ProjectA and ProjectB start inplace, while ProjectC starts as WAR-file.
 
 When you invoke `gradle farmRunWar` for this configuration, ProjectA and ProjectC start as WAR-files, while ProjectB starts inplace.
-
-== Debugging a farm
-
-Gretty supports debugging a farm with running web-apps under any Java IDE (like Netbeans or Eclipse). Gretty-farm plugin provides tasks with suffix `Debug` for it. 
-
-IMPORTANT: The project, containing a farm, must be a JVM project (Java, Groovy, etc.), otherwise IDE does not send debugging commands to the debugged JVM process over port 5005. This requirement is easily fulfilled, when you apply gretty-farm plugin to one of the web-apps, as link:#Combining-web-app-and-farm[described before].
