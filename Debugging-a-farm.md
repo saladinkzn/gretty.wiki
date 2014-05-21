@@ -5,3 +5,5 @@ When you invoke one of the debugging tasks, a farm starts jetty server with all 
 NOTE: Author of Gretty plugin tested farm debugging under Netbeans IDE. In principle, it should work under other Java IDEs as well, but it's not tested yet.
 
 IMPORTANT: The project, containing a farm, must be a JVM project (Java, Groovy, etc.), otherwise IDE does not send debugging commands to the debugged JVM process over port 5005. This requirement is easily fulfilled, when you apply gretty-farm plugin to one of the web-apps, as link:#Combining-web-app-and-farm[described before].
+
+See also: link:Home#Multiple-web-apps[Multiple web-apps].
