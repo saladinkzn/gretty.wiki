@@ -51,6 +51,29 @@ farm {
 
 * When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
 
+== Mixing inplace and WAR mode
+
+Web-app specific properties override has one interesting application - you can mix inplace and WAR mode of your web-apps at will.
+
+By default, farmRun, farmRunDebug, farmStart, farmStartDebug tasks start all web-apps "inplace", without creating WAR-files. 
+
+By default, farmRunWar, farmRunWarDebug, farmStartWar, farmStartWarDebug tasks start all web-apps via WAR-files.
+
+You can change this behavior with property override mechanism:
+
+[source,groovy]
+----
+farm {
+  webapp ':ProjectA'
+  webapp ':ProjectB', inplace: true  // farm tasks always run it inplace
+  webapp ':ProjectC', inplace: false // farm tasks always run it as WAR-file
+}
+----
+
+When you invoke `gradle farmRun` for this configuration, ProjectA and ProjectB start inplace, while ProjectC starts as WAR-file.
+
+When you invoke `gradle farmRunWar` for this configuration, ProjectA and ProjectC start as WAR-files, while ProjectB starts inplace.
+
 '''
 
 See also:
