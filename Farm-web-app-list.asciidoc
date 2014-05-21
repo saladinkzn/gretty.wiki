@@ -38,4 +38,7 @@ farm {
 ----
 ====
 
-See also: link:Home#Multiple-web-apps[Multiple web-apps], * link:Farms-and-web-app-specific-properties[Farms and web-app specific properties].
+See also: 
+
+* link:Home#Multiple-web-apps[Multiple web-apps]
+* link:Farms-and-web-app-specific-properties[Farms and web-app specific properties]
