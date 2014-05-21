@@ -8,5 +8,5 @@ There are two ways to define and use farms:
 
 * Named farms, which you create yourself in gradle script. You can add as many named farms as you want, and you can add web-apps to farms in arbitrary constellations. Each named farm provides a specific set of farm tasks. For example, if you define farm with name "XYZ", there will be new tasks farmRunXYZ, farmRunDebugXYZ, etc. available.
 
-If this is what you need, proceed to link:Multiple-web-apps-configureless-setup[Multiple web apps configureless setup].
+Next page: link:Multiple-web-apps-configureless-setup[Multiple web apps configureless setup].
 
