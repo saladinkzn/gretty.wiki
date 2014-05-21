@@ -2,8 +2,8 @@
 
 ### Welcome to Gretty wiki!
 
-[Getting started](Getting-started)
-[Main features](Main-features)
+* [Getting started](Getting-started)
+* [Main features](Main-features)
 link:Switching-between-Jetty-and-servlet-API-versions[Switching between jetty and servlet-API versions]
 link:Gretty-tasks[Gretty tasks]
 link:Gretty-configuration[Gretty configuration]
