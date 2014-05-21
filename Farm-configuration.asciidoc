@@ -37,7 +37,7 @@ farms {
 }
 ----
 
-`farms` extension allows to add new farms to a project-specific farm map [name:farm]. Default farm is already included into farm map with empty name.
+`farms` extension allows to add new, named farms to a project-specific farm map [name:farm]. Default farm is already included into farm map with empty name.
 
 Each named farm defines it's own set of farm tasks: farmRunXYZ, farmRunDebugXYZ, etc., where "XYZ" is a farm name.
 
@@ -68,7 +68,7 @@ The project locations are expressed in project-path syntax: first ":" symbol cor
 
 [TIP]
 ====
-You can pass object of class http://www.gradle.org/docs/current/javadoc/org/gradle/api/Project.html[Project] as parameter to webapp function:
+You can also pass object of http://www.gradle.org/docs/current/javadoc/org/gradle/api/Project.html[Project] class as a parameter to webapp function:
 
 [code,groovy]
 ----
@@ -111,6 +111,25 @@ Of course, you can intermix project and non-project web-apps and run them all on
 TIP: If you get error message on missing dependency, check that "build.gradle" contains necessary repository definitions.
 
 TIP: Sometimes you will want to customize web-app-specific properties for non-project repository-based web-app. This is achieved via link:#Webapp-specific-properties-override[webapp-specific properties override] mechanism.
+
+=== Webapp-specific properties override
+
+Farms support a mechanism for overriding any link:Gretty-configuration#webappSpecificProperties[web-app-specific properties]:
+
+[source,groovy]
+----
+gretty {
+  contextPath = '/abc'
+}
+
+farm {
+  webapp project, contextPath: '/def'
+}
+----
+
+When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
+
+When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
 
 == Duplicate farm names
 
