@@ -17,9 +17,6 @@ farm {
 
 == Server-specific properties catalog
 
-Below is a full catalog of farm server-specific properties.
-See also: link:#Farm-server-specific-properties[Farm server-specific properties].
-
 [cols="1,1,1,6", options="header"]
 |===
 | Property
