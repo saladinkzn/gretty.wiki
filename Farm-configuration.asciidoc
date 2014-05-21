@@ -52,7 +52,19 @@ farm {
 }
 ----
 
-in the example above, farm contains two web-app projects: ProjectA and ProjectB.
+in the example above, farm refers two web-app projects: ProjectA and ProjectB.
+
+The project locations are expressed in project-path syntax: first ":" symbol corresponds to the root project, subsequent ":" symbols correspond to file separators, so project path ":A:B:C" corresponds to file path "rootProject/A/B/C".
+
+[TIP]
+====
+You can pass object of class http://www.gradle.org/docs/current/javadoc/org/gradle/api/Project.html[Project] as parameter to webapp function:
+
+[code,groovy]
+----
+webapp project(':ProjectA')
+----
+====
 
 As described link:Multiple-web-apps-tutorial#Non-project-file-based-web-apps[here], farm can refer non-project web-apps loaded from WAR-files residing in the file system.
 
@@ -191,74 +203,4 @@ See also: link:Hot-deployment[Hot deployment].
 | -
 | Adds closure to be called whenever hot-deployment detects that files or folders were changed. +
 See also: link:Hot-deployment[Hot deployment].
-|===
-
-[[webappSpecificProperties]]
-Gretty extension supports the following web-app-specific properties:
-
-[cols="1,1,1,6", options="header"]
-|===
-| Property
-| Type
-| Default
-| Purpose
-
-| [[contextPath]] contextPath
-| String
-| "/${project.name}"
-| Context path for the web-app. +
-contextPath affects only gretty tasks.
-If you assemble WAR file and deploy it to some servlet container, you must define context
-path by means of that container.
-
-| [[initParameter]] initParameter
-| function(String key, String value)
-| -
-| Adds web-app initialization parameter. +
-It has the same meaning/effect as +/web-app/servlet/init-param+ element in "web.xml". 
-initParameter affects only gretty tasks.
-If you assemble WAR file and deploy it to some servlet container, you must define init-parameters
-in "web.xml".
-
-| [[realm]] realm
-| String
-| null
-| Security realm for the given web-app. +
-See also: link:Security-realms[Security Realms].
-
-| [[realmConfigFile]] realmConfigFile
-| String or java.io.File
-| "jetty-realm.properties"
-| Properties file, containing security realm properties. +
-See also: link:Security-realms[Security Realms].
-
-| [[jettyEnvXmlFile]] jettyEnvXmlFile
-| String or java.io.File
-| "jetty-env.xml"
-| Name and/or location of "jetty-env.xml" file. +
-See also: link:jetty-env.xml-support[jetty-env.xml support].
-
-| [[scanDir]] scanDir
-| function(String) or function(java.io.File)
-| -
-| Adds a directory to the list of directories scanned by hot-deployment. +
-See also: link:Hot-deployment[Hot deployment].
-
-| [[fastReload]] fastReload 
-| boolean or function(String) or function(java.io.File) or function(Map)
-| false
-| Adds folders to be fast-reloaded on change, i.e. copied to running web-app without restarting web-app. +
-See also: link:Fast-reload[Fast reload].
-
-| [[overlay]] overlay
-| function(String) or function(Project)
-| -
-| Adds another project (in the same project tree) as overlay source. +
-See also: link:Web-app-overlays[Web-app overlays].
-
-| [[integrationTestTask]] integrationTestTask
-| String
-| "integrationTest"
-| Name of gradle task in the same project, which gretty "encloses" with jetty start/stop. +
-See also: link:Integration-tests-support[Integration tests support].
 |===
