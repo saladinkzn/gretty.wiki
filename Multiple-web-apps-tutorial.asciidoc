@@ -2,26 +2,6 @@ Gretty can start arbitrary number of web-apps: either projects or compiled WARs.
 
 This chapter represents informal step-by-step tutorial for multiple web-apps feature. When you are done with this, you can systematically learn link:Farm-tasks[Farm tasks], link:Farm-configuration[Farm configuration] and link:Farm-task-classes[Farm task classes].
 
-== Simplest configureless setup
-== Simplest farm configuration
-
-In real life you are likely to face two problems:
-
-- web-apps are not subprojects of farm project 
-- you do not want all web-apps to be started, only subset of them
-
-For such cases you'll need to define farm configuration. Edit the file "ProjectA/build.gradle", insert code:
-
-[source,groovy]
-----
-farm {
-  webapp ':ProjectA'
-  webapp ':ProjectB'
-}
-----
-
-If you want to learn more about adding web-apps to farms, look into link:Farm-configuration#Farm-web-app-list[farm web-app list] chapter.
-
 == Multiple farms
 
 Let's suppose, you have more web-apps: ProjectB, ProjectC, ProjectD, ProjectE and you want to start your web-apps in distinct constellations:
