@@ -54,13 +54,22 @@ farm {
 
 in the example above, farm contains two web-app projects: ProjectA and ProjectB.
 
-As described link:Multiple-web-apps-tutorial#Non-project-file-based-web-apps[here], farm can contain non-project web-apps loaded from WAR-files residing in the file system.
+As described link:Multiple-web-apps-tutorial#Non-project-file-based-web-apps[here], farm can refer non-project web-apps loaded from WAR-files residing in the file system.
 
-As described link:Multiple-web-apps-tutorial#Non-project-repository-based-web-apps[here], farm can contain non-project web-apps loaded from WAR-files residing at maven or ivy repository.
+As described link:Multiple-web-apps-tutorial#Non-project-repository-based-web-apps[here], farm can refer non-project web-apps loaded from WAR-files residing at maven or ivy repository.
+
+As described link:Multiple-web-apps-tutorial#Webapp-specific-properties-override[here], farm can override web-app properties for some web-apps.
 
 == Duplicate farm names
 
-If you specify more than one farm with the same name:
+If you specify more than one farm with the same name, there's still only one farm with the given name and it's properties are merged:
+
+* each property except web-app list is overridden by later definition
+* web-app lists are merged as hashmaps:
+** merged web-app list does not contain duplicates
+** override properties of web-apps with the same name are also merged as hashmaps
+
+Example:
 
 [source,groovy]
 ----
@@ -68,7 +77,7 @@ farms {
   farm 'A', { 
     port = 8081
     webapp ':ProjectA'
-    webapp ':ProjectB', contextPath: '/aaa'
+    webapp ':ProjectB', contextPath: '/aaa', inplace: false
   }
   farm 'A', { 
     port = 8082
@@ -78,11 +87,11 @@ farms {
 }
 ----
 
-there's still only one farm with the given name and it's properties are merged:
+As the result, farm "A" gets `port=8082` and refers three web-apps:
 
-* each property except `webapp` is overridden by later definition (in the example above farm "A" gets port=8082)
-
-* webapp list is merged 
+* `webapp ':ProjectA'`
+* `webapp ':ProjectB', contextPath: '/bbb', inplace: false`
+* `webapp ':ProjectC'`
 
 == Farm server-specific properties
 
