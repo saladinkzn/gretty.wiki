@@ -30,3 +30,6 @@ farm {
 
 When you invoke `gradle farmRun`, Gretty starts ProjectA with context "/abc" and ProjectB with context "/def".
 
+See also:
+
+* link:Farm-web-app-list[Farm web-app list]
