@@ -41,4 +41,5 @@ farm {
 See also: 
 
 * link:Home#Multiple-web-apps[Multiple web-apps]
+* link:Farm-server-specific-properties[Farm server-specific properties]
 * link:Farms-and-web-app-specific-properties[Farms and web-app specific properties]
