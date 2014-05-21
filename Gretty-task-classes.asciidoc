@@ -53,7 +53,24 @@ gretty {
 
 import org.akhikhl.gretty.JettyStartTask
 
+task('MyJettyStart', type: JettyStartTask) {
+  port = 9955
+}
+----
 
+the expected output of `gradle jettyRun` is:
+
+----
+:jettyRun
+scanInterval not specified (or zero), scanning disabled
+Auto-configuring server connectors
+2014-05-21 22:23:00.048 INFO  - jetty-9.1.0.v20131115
+2014-05-21 22:23:01.106 INFO  - Started o.e.j.w.WebAppContext@620cc0d4{/abc,file:/home/user/Projects/testgretty/build/inplaceWebapp,AVAILABLE}
+2014-05-21 22:23:01.130 INFO  - Started ServerConnector@3244630{HTTP/1.1}{0.0.0.0:9955}
+Jetty server 9.1.0.v20131115 started.
+: runs at the address http://localhost:9955/abc
+servicePort: 9900, statusPort: 9901
+Press any key to stop the jetty server.
 ----
 
 === Javadoc
