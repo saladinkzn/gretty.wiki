@@ -1,31 +1,41 @@
 Provided that you already learned link:Multiple-web-apps-tutorial[multiple web apps tutorial], now you can systematically learn all about farm configuration.
 
-== Farm and farms extensions
+== Farm extension
 
-When you apply gretty-farm plugin, it adds +farm+ and +farms+ extensions to the
-project. You can (but you don't have to) customize every aspect of gretty-farm plugin
-with the help of farm DSL:
+When you apply gretty-farm plugin, it adds +farm+ extension to the project. 
+You can (but you don't have to) customize farm properties in gradle script:
 
 [source,groovy]
 ----
 farm {
   // ... properties
 }
+----
 
+`farm` extension corresponds to _default farm_.
+
+Default farm defines set of link:Farm-tasks[farm tasks]: farmRun, farmRunDebug, etc.
+
+If you don't specify any properties in farm extension (or omit it altogether),
+farm tasks run with reasonable defaults.
+
+== Farms extension
+
+When you apply gretty-farm plugin, it adds +farms+ extension to the project. 
+You can (but you don't have to) customize farms properties in gradle script:
+
+[source,groovy]
+----
 farms {
-  farm 'A', {
+  farm 'XYZ', {
     // ... properties
   }
-  farm 'B', {
+  farm 'ABC', {
     // ... properties
   }
   // ...
 }
 ----
-
-`farm` extension allows to configure default farm.
-
-Default farm defines set of link:Farm-tasks[farm tasks]: farmRun, farmRunDebug, etc.
 
 `farms` extension allows to add new farms to a project-specific farm map [name:farm]. Default farm is already included into farm map with empty name.
 
@@ -33,7 +43,7 @@ Each named farm defines it's own set of farm tasks: farmRunXYZ, farmRunDebugXYZ,
 
 All farm tasks, when invoked on given project, use properties of their farm extension.
 
-If you don't specify any properties in farm extension (or omit it altogether),
+If you don't specify any properties in farms extension (or omit it altogether),
 farm tasks run with reasonable defaults.
 
 == Farm web-app list
