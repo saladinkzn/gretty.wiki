@@ -36,6 +36,7 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 
 === Multiple web-apps
 
+* link:Multiple-web-aps-introduction[Introduction]
 * link:Multiple-web-apps-simplest-setup[Simplest setup]
 * link:Multiple-web-apps-tutorial[Multiple web-apps tutorial]
 
