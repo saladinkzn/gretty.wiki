@@ -1,6 +1,8 @@
-When you apply gretty-farm plugin, it adds _default farm_ to the current project.
+When you apply gretty-farm plugin, it adds *farm* extension object to the current project.
 
-You can (but you don't have to) configure default farm via extension object:
+Farm extension object corresponds to default farm.
+
+You can (but you don't have to) configure default farm properties:
 
 [source,groovy]
 ----
