@@ -6,3 +6,34 @@ Of course, there are cases, when you need to instantiate new gretty tasks or to 
 
 == JettyStartTask
 
+=== Purpose 
+
+JettyStartTask starts single web-app project on Jetty.
+
+=== Properties
+
+
+[cols="1,1,1,6", options="header"]
+|===
+| Property
+| Type
+| Default
+| Purpose
+
+| server-specific properties
+3+| same as in gretty configuration
+
+| web-app-specific properties
+3+| same as in gretty configuration
+
+| interactive
+| boolean
+| true
+| If true, the task waits for user keypress and stops jetty server after it. +
+If false, the task does not wait for user keypress, it should be stopped by jettyStop task.
+|===
+
+=== Javadoc
+
+http://akhikhl.github.io/gretty/groovydoc/gretty-plugin-commons/org/akhikhl/gretty/JettyStartTask.html
+
