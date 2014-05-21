@@ -2,7 +2,7 @@ When you apply gretty-farm plugin, it adds *farm* extension object to the curren
 
 Farm extension object corresponds to default farm.
 
-You can (but you don't have to) configure default farm properties:
+You can (but you don't have to) configure default farm properties in gradle script:
 
 [source,groovy]
 ----
