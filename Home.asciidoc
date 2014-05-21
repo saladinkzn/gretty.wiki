@@ -14,9 +14,9 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 * link:Web-app-overlays[Web-app Overlays]
 * link:Debugger-support[Debugger support]
 * link:Logging[]
-* link:Integration-tests-support[Integration tests support]
+* link:Integration-tests-support[Integration tests]
 
-==== JEE
+==== JEE-specific
 
 * link:Servlet-container-classpath[Servlet container classpath]
 * link:JEE-annotations-support[JEE annotations support]
@@ -28,10 +28,13 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 * link:jetty.xml-support[jetty.xml support]
 * link:jetty-env.xml-support[jetty-env.xml support]
 
-==== Basic reference
+==== Basic configuration
+
+* link:Gretty-configuration[Gretty configuration]
+
+==== Basic tasks
 
 * link:Gretty-tasks[Gretty tasks]
-* link:Gretty-configuration[Gretty configuration]
 * link:Gretty-task-classes[Gretty task classes]
 
 === Multiple web-apps
@@ -42,9 +45,9 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 * link:Multiple-farms[Multiple farms]
 * link:Combining-web-app-and-farm[Combining web-app and farm]
 * link:Debugging-a-farm[Debugging a farm]
-* link:Multiple-web-apps-tutorial[Multiple web-apps tutorial]
+* link:Farm-integration-tests[Farm integration tests]
 
-==== Multiple web-apps reference
+==== Multiple web-apps configuration
 
 * link:Farm-extension[Farm extension]
 * link:Farms-extension[Farms extension]
@@ -52,6 +55,9 @@ image::http://akhikhl.github.io/gretty/media/gretty_logo.png[gretty logo]
 * link:Farm-web-app-list[Farm web-app list]
 * link:Farms-and-web-app-specific-properties[Farms and web-app specific properties]
 * link:Duplicate-farm-names[Duplicate farm names]
+
+==== Multiple web-apps tasks
+
 * link:Farm-tasks[Farm tasks]
 * link:Farm-task-classes[Farm task classes]
 
