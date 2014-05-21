@@ -68,6 +68,18 @@ TIP: The project locations are expressed in project-path syntax: first ":" symbo
 
 [TIP]
 ====
+Farm can refer current project using the syntax:
+
+[code,groovy]
+----
+farm {
+  webapp project
+}
+----
+====
+
+[TIP]
+====
 You can also pass object of http://www.gradle.org/docs/current/javadoc/org/gradle/api/Project.html[Project] class as a parameter to webapp function:
 
 [code,groovy]
