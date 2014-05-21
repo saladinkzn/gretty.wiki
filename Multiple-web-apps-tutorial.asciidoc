@@ -232,7 +232,7 @@ When you invoke `gradle farmRun` for this configuration, ProjectA and ProjectB s
 
 When you invoke `gradle farmRunWar` for this configuration, ProjectA and ProjectC start as WAR-files, while ProjectB starts inplace.
 
-== Non-project WAR-based web-apps
+== Non-project file-based web-apps
 
 Farms support adding web-apps directly from WAR-file, without gradle project:
 
