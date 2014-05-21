@@ -114,3 +114,5 @@ See also: link:Hot-deployment[Hot deployment].
 | Adds closure to be called whenever hot-deployment detects that files or folders were changed. +
 See also: link:Hot-deployment[Hot deployment].
 |===
+
+See also: link:Home#Multiple-web-apps[Multiple web-apps].
