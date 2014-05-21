@@ -1,22 +1,3 @@
-== Webapp-specific properties override
-
-Farms support a mechanism for overriding any link:Gretty-configuration#webappSpecificProperties[web-app-specific properties]:
-
-[source,groovy]
-----
-gretty {
-  contextPath = '/abc'
-}
-
-farm {
-  webapp project, contextPath: '/def'
-}
-----
-
-* When you invoke `gradle farmRun`, it serves this web-app at context path "/def".
-
-* When you invoke `gradle jettyRun`, it serves this web-app at context path "/abc".
-
 == Non-project file-based web-apps
 
 Farms support adding web-apps directly from WAR-file, without gradle project:
