@@ -81,16 +81,11 @@ Press any key to stop the jetty server.
 
 Interpretation: we did not specify contextPath in MyJettyRun, so Gretty took contextPath from gretty configutation - "/abc". port we specified as 9955, so Gretty used it instead of port in gretty configuration (which is 8080 by default).
 
-=== Javadoc
-
-http://akhikhl.github.io/gretty/groovydoc/gretty-plugin-commons/org/akhikhl/gretty/JettyStartTask.html
-
 == JettyStopTask
-
 
 === Purpose 
 
-JettyStopTask stops single web-app project on Jetty, which was supposedly started by JettyStartTask with interactive=false.
+JettyStopTask sends "stop" command over servicePort to a single web-app, which was supposedly started by JettyStartTask with interactive=false.
 
 === Properties
 
@@ -106,3 +101,37 @@ JettyStopTask stops single web-app project on Jetty, which was supposedly starte
 | null
 | same as in link:Gretty-configuration#Server-specific-properties[server-specific properties of gretty configuration]
 |===
+
+=== Property inheritance
+
+JettyStopTask.servicePort is set to null by default.
+
+If, during task execution, Gretty sees that JettyStartTask.servicePort is null, it uses the value of the property with the same name from gretty configuration.
+
+== JettyRestartTask
+
+=== Purpose 
+
+JettyRestartTask sends "restart" command over servicePort to a single web-app, which was supposedly started by JettyStartTask with interactive=false.
+
+=== Properties
+
+[cols="1,1,1,6", options="header"]
+|===
+| Property
+| Type
+| Default
+| Purpose
+
+| servicePort
+| integer
+| null
+| same as in link:Gretty-configuration#Server-specific-properties[server-specific properties of gretty configuration]
+|===
+
+=== Property inheritance
+
+JettyRestartTask.servicePort is set to null by default.
+
+If, during task execution, Gretty sees that JettyRestartTask.servicePort is null, it uses the value of the property with the same name from gretty configuration.
+
