@@ -172,7 +172,7 @@ farm {
 
 == Farms and server-specific properties
 
-Farm configuration defines it's own set of server-specific properties. When you run a farm task, it uses server-specific properties defined in farm configuration and ignores server-specific properties defined in gretty configurations. For example:
+Farm configuration defines it's own set of link:Farm-configuration#Farm-server-specific-properties[server-specific properties]. When you run a farm task, it uses server-specific properties defined in farm configuration and ignores server-specific properties defined in gretty configurations. For example:
 
 [source,groovy]
 ----
