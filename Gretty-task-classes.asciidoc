@@ -21,10 +21,14 @@ JettyStartTask starts single web-app project on Jetty.
 | Purpose
 
 | server-specific properties
-3+| same as in gretty configuration
+| 
+| all properties are null by default
+| same as link:Gretty-configuration#Server-specific-properties[server-specific properties of gretty configuration]
 
 | web-app-specific properties
-3+| same as in gretty configuration
+|
+| all properties are null by default
+| same as link:Gretty-configuration#Web-app-specific-properties[web-app specific properties of gretty configuration]
 
 | interactive
 | boolean
@@ -81,3 +85,24 @@ Interpretation: we did not specify contextPath in MyJettyRun, so Gretty took con
 
 http://akhikhl.github.io/gretty/groovydoc/gretty-plugin-commons/org/akhikhl/gretty/JettyStartTask.html
 
+== JettyStopTask
+
+
+=== Purpose 
+
+JettyStopTask stops single web-app project on Jetty, which was supposedly started by JettyStartTask with interactive=false.
+
+=== Properties
+
+[cols="1,1,1,6", options="header"]
+|===
+| Property
+| Type
+| Default
+| Purpose
+
+| servicePort
+| integer
+| null
+| same as in link:Gretty-configuration#Server-specific-properties[server-specific properties of gretty configuration]
+|===
