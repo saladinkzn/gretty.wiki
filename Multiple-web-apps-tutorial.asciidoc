@@ -90,7 +90,7 @@ farm {
 }
 ----
 
-If you want to learn everything about adding web-apps to farms, look into link:Farm-configuration#Farm-web-app-list[farm web-app list] chapter.
+If you want to learn more about adding web-apps to farms, look into link:Farm-configuration#Farm-web-app-list[farm web-apps] chapter.
 
 == Multiple farms
 
