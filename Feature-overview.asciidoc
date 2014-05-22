@@ -1,3 +1,5 @@
+link:https://github.com/akhikhl/gretty[Project home] | link:Home[Wiki home] | link:Feature-overview[Feature overview]
+
 image::http://akhikhl.github.io/gretty/media/gretty_logo.png[logo]
 
 == Gradle tasks
