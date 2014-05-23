@@ -39,7 +39,7 @@ link:Gretty-task-classes[Gretty task classes]
 
 === Multiple web-apps
 
-link:Multiple-web-aps-introduction[Introduction] +
+link:Multiple-web-apps-introduction[Introduction] +
 link:Multiple-web-apps-configureless-setup[Configureless setup] +
 link:Configuring-default-farm[Configuring default farm] +
 link:Multiple-farms[Multiple farms] +
