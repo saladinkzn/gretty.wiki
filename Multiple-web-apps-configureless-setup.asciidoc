@@ -65,7 +65,7 @@ Press any key to stop the jetty server.
 
 Of course, you'll get 404 in the browser, because web-apps don't contain any pages. But, as soon as you add pages or/and servlets to the web-apps, things will get real.
 
-Now explanation on the details of what we just did. We defined three gradle projects: two were facilitated with gretty plugin and one - with gretty-farm plugin. +
+Now explanation on the details of what we just did. We defined three gradle projects: two facilitated with gretty plugin and one - with gretty-farm plugin. +
 The projects with gretty plugin are usual web-apps, potentially with src/main/webapp, configuration files, servlets etc.etc. +
 The project with gretty-farm plugin is special. It defines *farm* - logical group of web-apps that should run together. 
 
