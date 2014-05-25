@@ -20,11 +20,10 @@ test {
 task integrationTest(type: Test, dependsOn: 'test') {
   outputs.upToDateWhen { false }
   include '**/*IT.*'
-}
-
-tasks.integrationTest.jacoco {
-  append = false
-  destinationFile = new File(project.buildDir, 'jacoco/integrationTest_client.exec')
+  jacoco {
+    append = false
+    destinationFile = new File(project.buildDir, 'jacoco/integrationTest_client.exec')
+  }
 }
 
 task('integrationTestClientReport', type: JacocoReport) {
@@ -39,7 +38,7 @@ task('integrationTestClientReport', type: JacocoReport) {
     html.destination = reportDir
   }
   doLast {
-    System.out.println "Jacoco report for client created: file://${reportDir.toURI().path}"
+    println "Jacoco report for client created: file://${reportDir.toURI().path}"
   }  
 }
 ----
