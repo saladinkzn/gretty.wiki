@@ -121,5 +121,51 @@ task('integrationTestServerReport', type: JacocoReport) {
 
 Note that jettyBeforeIntegrationTest and jettyAfterIntegrationTest are configured in gretty.afterEvaluate closure: this is because jettyBeforeIntegrationTest and jettyAfterIntegrationTest tasks are not yet defined, when the gradle script is processed.
 
-Note that jettyBeforeIntegrationTest cannot be passed as a parameter to JacocoReport.executionData for the same reason: it is not yet defined. jettyBeforeIntegrationTest cannot wrapped with closure, because internally executionData will pass such closure directly to project.files function and the latter has no idea what to do with task. Wrapping jettyBeforeIntegrationTest.jacoco.destinationFile with closure will work.
+Note that jettyBeforeIntegrationTest cannot be passed as a parameter to JacocoReport.executionData for the same reason: it is not yet defined. jettyBeforeIntegrationTest cannot be wrapped with closure, because internally executionData will pass such closure directly to project.files function and the latter has no idea what to do with task. Wrapping jettyBeforeIntegrationTest.jacoco.destinationFile with closure will work.
 
+=== Combining custom JettyBeforeIntegrationTestTask and JettyAfterIntegrationTestTask with jacoco
+
+If you instantiate JettyBeforeIntegrationTestTask and JettyAfterIntegrationTestTask classes yourself, enabling server-side code coverage looks basically the same:
+
+[source,groovy]
+----
+
+task('myIntegrationTest', type: Test) {
+  // ...
+}
+
+task('myBeforeIntegrationTest', type: JettyBeforeIntegrationTestTask) {
+  jacoco {
+    append = false
+    destinationFile = new File(project.buildDir, 'jacoco/integrationTest_server.exec')
+  }
+  integrationTestTask 'myIntegrationTest'
+}
+
+task('myAfterIntegrationTest', type: JettyAfterIntegrationTestTask) {
+  finalizedBy { tasks.integrationTestServerReport }
+  integrationTestTask 'myIntegrationTest'
+}
+
+task('integrationTestServerReport', type: JacocoReport) {
+
+  executionData tasks.myBeforeIntegrationTest
+  
+  sourceDirectories = project.files(project.sourceSets.main.allSource.srcDirs)
+  classDirectories = project.sourceSets.main.output
+  
+  def reportDir = project.reporting.file("jacoco/integrationTest_server/html")
+  reports {
+    html.destination = reportDir
+  }
+  doLast {
+    System.out.println "Jacoco report for server created: file://${reportDir.toURI().path}"
+  }  
+}
+----
+
+== Examples
+
+Gretty contains the complete and working example of client-side and server-side code coverage:
+
+https://github.com/akhikhl/gretty/tree/master/examples/jacocoExample
