@@ -5,11 +5,29 @@ Code coverage of web-apps consists of two parts:
 * **Client-side code coverage** covers the code of integration tests (based on, for example, https://code.google.com/p/spock/[spock] + http://www.gebish.org/[geb] or https://code.google.com/p/spock/[spock] + http://groovy.codehaus.org/modules/http-builder/[HttpBuilder]).
 * **Server-side code coverage** covers the code of web-app itself.
 
+== Client-side code coverage
+
+Client-side code coverage is not related to Gretty at all. It is activated by applying Jacoco plugin to the given project containing integration tests:
+
+[source,groovy]
+----
+apply plugin: 'jacoco'
+----
+
+Side effects of applying Jacoco plugin:
+
+* Jacoco plugin adds http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.plugins.JacocoTaskExtension.html[JacocoTaskExtension] to each http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] task of the given project.
+* Jacoco plugin apppends Jacoco-specific JVM-arguments to each Test task. 
+* When Test task runs, Jacoco gathers code coverage to the file `"${project.buildDir}/jacoco/${task.name}.exec"` ("task.name" is the name of the test task). 
+* If you defined JacocoReport task, it creates a report from collected code coverage - html, xml or csv.
+
 Here is the example of client-side code coverage configuration:
 
 [source,groovy]
 ----
 apply plugin: 'jacoco'
+
+// ...
 
 test {
   include '**/Test*.*'
@@ -28,6 +46,8 @@ task integrationTest(type: Test, dependsOn: 'test') {
 
 task('integrationTestClientReport', type: JacocoReport) {
 
+  tasks.integrationTest.finalizedBy it
+
   executionData project.tasks.integrationTest
   
   sourceDirectories = project.files(project.sourceSets.test.allSource.srcDirs)
@@ -42,22 +62,6 @@ task('integrationTestClientReport', type: JacocoReport) {
   }  
 }
 ----
-
-== Client-side code coverage
-
-Client-side code coverage is not related to Gretty at all. It is activated by applying Jacoco plugin to the given project containing integration tests:
-
-[source,groovy]
-----
-apply plugin: 'jacoco'
-----
-
-Side effects of applying Jacoco plugin:
-
-* Jacoco plugin adds http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.plugins.JacocoTaskExtension.html[JacocoTaskExtension] to each http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] task of the given project.
-* Jacoco plugin apppends Jacoco-specific JVM-arguments to each Test task. 
-* When Test task runs, Jacoco gathers code coverage to the file `"${project.buildDir}/jacoco/${task.name}.exec"` ("task.name" is the name of the test task). 
-* If you defined JacocoReport task, it creates a report from collected code coverage - html, xml or csv.
 
 == Server-side code coverage
 
@@ -75,3 +79,26 @@ Gretty-specific side effects of applying Jacoco plugin:
 * Jacoco plugin apppends Jacoco-specific JVM-arguments to each jetty-start task.
 * When jetty-start task runs, Jacoco gathers code coverage to the file `"${project.buildDir}/jacoco/${task.name}.exec"` ("task.name" is the name of the jetty-start task). 
 * If you defined JacocoReport task, it creates a report from collected code coverage - html, xml or csv.
+
+Here is the example of server-side code coverage configuration:
+
+[source,groovy]
+----
+apply plugin: 'gretty'
+apply plugin: 'jacoco'
+
+// ...
+
+gretty {
+  afterEvaluate {
+
+    tasks.jettyBeforeIntegrationTest.jacoco {
+      append = false
+      destinationFile = new File(project.buildDir, 'jacoco/integrationTest_server.exec')
+    }
+    
+    tasks.jettyAfterIntegrationTest.finalizedBy tasks.integrationTestServerReport
+  }
+}
+
+----
