@@ -14,7 +14,8 @@ link:Fast-reload[Fast reload] +
 link:Web-app-overlays[Web-app Overlays] +
 link:Debugger-support[Debugger support] +
 link:Logging[] +
-link:Integration-tests-support[Integration tests] 
+link:Integration-tests-support[Integration tests] +
+link:Code-coverage-support[Code coverage (jacoco) support]
 
 ==== JEE-specific
 
