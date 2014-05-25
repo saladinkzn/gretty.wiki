@@ -1,17 +1,22 @@
 Since version 0.0.22 Gretty supports http://www.eclemma.org/jacoco/index.html[Jacoco] code coverage tool. Particularly, Gretty provides a method for Jacoco instrumentation of web-app projects. The resulting coverage information can be converted to report with the help of standard gradle task http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.tasks.JacocoReport.html[JacocoReport]. Below are the details.
 
-Code coverage of web-apps consists of two parts - client-side and server-side. 
+Code coverage of web-apps consists of two parts:
 
-* The code covered by client-side coverage is the code of your integration tests (based on, for example, https://code.google.com/p/spock/[spock] + http://www.gebish.org/[geb] or https://code.google.com/p/spock/[spock] + http://groovy.codehaus.org/modules/http-builder/[HttpBuilder]).
-* The code covered by server-side coverage is the code of your web-app.
+* **Client-side code coverage** covers the code of integration tests (based on, for example, https://code.google.com/p/spock/[spock] + http://www.gebish.org/[geb] or https://code.google.com/p/spock/[spock] + http://groovy.codehaus.org/modules/http-builder/[HttpBuilder]).
+* **Server-side code coverage** covers the code of web-app itself.
 
-Client-side coverage is not related to Gretty at all. It is activated by applying Jacoco gradle plugin:
+== Client-side code coverage
+
+Client-side code coverage is not related to Gretty at all. It is activated by applying Jacoco plugin to the given project containing integration tests:
 
 [source,groovy]
 ----
 apply plugin: 'jacoco'
 ----
 
-Effect of applying Jacoco plugin:
+Side effects of applying Jacoco plugin:
 
-* each [Test] task is extended with jacoco task extension.
+* Jacoco plugin adds http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.plugins.JacocoTaskExtension.html[JacocoTaskExtension] to each http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] task of the given project.
+* Jacoco plugin apppends Jacoco-specific JVM-arguments to each http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] task.
+
+How it works during integration tests: 
