@@ -5,6 +5,45 @@ Code coverage of web-apps consists of two parts:
 * **Client-side code coverage** covers the code of integration tests (based on, for example, https://code.google.com/p/spock/[spock] + http://www.gebish.org/[geb] or https://code.google.com/p/spock/[spock] + http://groovy.codehaus.org/modules/http-builder/[HttpBuilder]).
 * **Server-side code coverage** covers the code of web-app itself.
 
+Here is the example of client-side code coverage configuration:
+
+[source,groovy]
+----
+apply plugin: 'jacoco'
+
+test {
+  include '**/Test*.*'
+  include '**/*Test.*'
+  exclude '**/*IT.*'
+}
+
+task integrationTest(type: Test, dependsOn: 'test') {
+  outputs.upToDateWhen { false }
+  include '**/*IT.*'
+}
+
+tasks.integrationTest.jacoco {
+  append = false
+  destinationFile = new File(project.buildDir, 'jacoco/integrationTest_client.exec')
+}
+
+task('integrationTestClientReport', type: JacocoReport) {
+
+  executionData project.tasks.integrationTest
+  
+  sourceDirectories = project.files(project.sourceSets.test.allSource.srcDirs)
+  classDirectories = project.sourceSets.test.output
+  
+  def reportDir = project.reporting.file("jacoco/integrationTest_client/html")
+  reports {
+    html.destination = reportDir
+  }
+  doLast {
+    System.out.println "Jacoco report for client created: file://${reportDir.toURI().path}"
+  }  
+}
+----
+
 == Client-side code coverage
 
 Client-side code coverage is not related to Gretty at all. It is activated by applying Jacoco plugin to the given project containing integration tests:
