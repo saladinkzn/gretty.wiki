@@ -118,3 +118,8 @@ task('integrationTestServerReport', type: JacocoReport) {
 }
 
 ----
+
+Note that jettyBeforeIntegrationTest and jettyAfterIntegrationTest are configured in gretty.afterEvaluate closure: this is because jettyBeforeIntegrationTest and jettyAfterIntegrationTest tasks are not yet defined, when the gradle script is processed.
+
+Note that jettyBeforeIntegrationTest cannot be passed as a parameter to JacocoReport.executionData for the same reason: it is not yet defined. jettyBeforeIntegrationTest cannot wrapped with closure, because internally executionData will pass such closure directly to project.files function and the latter has no idea what to do with task. Wrapping jettyBeforeIntegrationTest.jacoco.destinationFile with closure will work.
+
