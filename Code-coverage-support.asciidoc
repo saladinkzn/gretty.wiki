@@ -21,3 +21,6 @@ Side effects of applying Jacoco plugin:
 
 How it works: Jacoco gathers code coverage to the file `"${project.buildDir}/jacoco/${task.name}.exec"` ("task.name" is the name of the test task). JacocoReport task, when defined, creates a report from collected code coverage - html, xml or csv.
 
+== Server-side code coverage
+
+Server-side code coverage is implemented by Gretty, using Jacoco plugin and task extensions.
