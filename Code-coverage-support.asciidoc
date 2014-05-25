@@ -19,4 +19,4 @@ Side effects of applying Jacoco plugin:
 * Jacoco plugin adds http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.plugins.JacocoTaskExtension.html[JacocoTaskExtension] to each http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] task of the given project.
 * Jacoco plugin apppends Jacoco-specific JVM-arguments to each http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] task.
 
-How it works during integration tests: 
+How it works: Jacoco gathers code coverage to the file "${project.buildDir}/jacoco/${task.name}.exec", where `task.name`.
