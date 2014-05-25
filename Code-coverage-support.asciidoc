@@ -37,6 +37,7 @@ test {
 
 task integrationTest(type: Test, dependsOn: 'test') {
   outputs.upToDateWhen { false }
+  finalizedBy { tasks.integrationTestClientReport }
   include '**/*IT.*'
   jacoco {
     append = false
@@ -45,8 +46,6 @@ task integrationTest(type: Test, dependsOn: 'test') {
 }
 
 task('integrationTestClientReport', type: JacocoReport) {
-
-  tasks.integrationTest.finalizedBy it
 
   executionData project.tasks.integrationTest
   
