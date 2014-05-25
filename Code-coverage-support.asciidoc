@@ -17,10 +17,23 @@ apply plugin: 'jacoco'
 Side effects of applying Jacoco plugin:
 
 * Jacoco plugin adds http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.plugins.JacocoTaskExtension.html[JacocoTaskExtension] to each http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] task of the given project.
-* Jacoco plugin apppends Jacoco-specific JVM-arguments to each http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] task.
-
-How it works: Jacoco gathers code coverage to the file `"${project.buildDir}/jacoco/${task.name}.exec"` ("task.name" is the name of the test task). JacocoReport task, when defined, creates a report from collected code coverage - html, xml or csv.
+* Jacoco plugin apppends Jacoco-specific JVM-arguments to each Test task. 
+* When Test task runs, Jacoco gathers code coverage to the file `"${project.buildDir}/jacoco/${task.name}.exec"` ("task.name" is the name of the test task). 
+* If you defined JacocoReport task, it creates a report from collected code coverage - html, xml or csv.
 
 == Server-side code coverage
 
-Server-side code coverage is implemented by Gretty, using Jacoco plugin and task extensions.
+Server-side code coverage is implemented by Gretty, using Jacoco plugin and task extensions. It is also activated by applying Jacoco plugin:
+
+[source,groovy]
+----
+apply plugin: 'jacoco'
+----
+
+Gretty-specific side effects of applying Jacoco plugin:
+
+* Jacoco plugin adds http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.plugins.JacocoTaskExtension.html[JacocoTaskExtension] to each jetty-start task of the given project - to jettyRun, jettyRunDebug, ... and, most importantly, to jettyBeforeIntegrationTest.
+* By default JacocoTaskExtension is enabled for jettyBeforeIntegrationTest and disabled for all other jetty-start tasks. You can configure this, of course (see below).
+* Jacoco plugin apppends Jacoco-specific JVM-arguments to each jetty-start task, which have JacocoTaskExtension enabled. 
+* When jetty-start task runs and when JacocoTaskExtension is enabled, Jacoco gathers code coverage to the file `"${project.buildDir}/jacoco/${task.name}.exec"` ("task.name" is the name of the test task). 
+* If you defined JacocoReport task, it creates a report from collected code coverage - html, xml or csv.
