@@ -2,7 +2,7 @@ Since version 0.0.22 Gretty supports http://www.eclemma.org/jacoco/index.html[Ja
 
 Code coverage of web-apps consists of two parts:
 
-* **Client-side code coverage** covers the code of integration tests (based on, for example, https://code.google.com/p/spock/[spock] + http://www.gebish.org/[geb] or https://code.google.com/p/spock/[spock] + http://groovy.codehaus.org/modules/http-builder/[HttpBuilder]).
+* **Client-side code coverage** covers the code of integration tests (based on, for example, https://code.google.com/p/spock/[spock] + http://www.gebish.org/[geb] or https://code.google.com/p/spock/[spock] + http://groovy.codehaus.org/modules/http-builder/[HttpBuilder], but actually it can be any JVM code that connects to your web-app).
 * **Server-side code coverage** covers the code of web-app itself.
 
 == Client-side code coverage
