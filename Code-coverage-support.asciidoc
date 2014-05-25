@@ -101,4 +101,20 @@ gretty {
   }
 }
 
+task('integrationTestServerReport', type: JacocoReport) {
+
+  executionData { tasks.jettyBeforeIntegrationTest.jacoco.destinationFile }
+  
+  sourceDirectories = project.files(project.sourceSets.main.allSource.srcDirs)
+  classDirectories = project.sourceSets.main.output
+  
+  def reportDir = project.reporting.file("jacoco/integrationTest_server/html")
+  reports {
+    html.destination = reportDir
+  }
+  doLast {
+    println "Jacoco report for server created: file://${reportDir.toURI().path}"
+  }  
+}
+
 ----
