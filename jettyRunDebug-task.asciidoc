@@ -23,6 +23,31 @@ shuts down.
 
 Note that this task does not depend on "war" task, nor does it use WAR-file.
 
+== Instantiation and extension
+
+The object called jettyRunDebug is actually an instance of link:Gretty-task-classes#jettystarttask[JettyStartTask] class, created and configured for you by Gretty. You can instantiate or even extend this class on your own:
+
+[source,groovy]
+----
+apply plugin: 'gretty'
+
+import org.akhikhl.gretty.JettyStartTask
+
+task('MyRun', type: JettyStartTask) {
+  // ...
+}
+
+class VerySpecialRun extends JettyStartTask {
+  // ...
+}
+
+task('MyRun2', type: VerySpecialRun) {
+  // ...
+}
+----
+
+If you are going to instantiate or extend this task class yourself, make sure you've learned it's properties and methods.
+
 == Workflow
 
 image::http://akhikhl.github.io/gretty/media/jettyRunDebug_StateDiagram.svg[]
