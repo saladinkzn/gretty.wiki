@@ -179,3 +179,7 @@ Gretty contains the complete and working examples of Jacoco code coverage:
 
 * Code coverage with link:Multiple-web-apps-introduction[multiple web-apps]: +
   https://github.com/akhikhl/gretty/tree/master/examples/farmJacoco
+
+== Troubleshooting
+
+If you get exceptions when using combination JDK-8 + Gradle 1.1x + Jacoco + Gretty, you are very likely hitting a problem of compatibility between JDK-8 and earlier versions of Jacoco. See information on how to fix this link:Troubleshooting#exceptions-when-using-jacoco-code-coverage-on-jdk-8[here].
