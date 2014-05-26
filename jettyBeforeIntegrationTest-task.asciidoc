@@ -34,4 +34,6 @@ task('MyBeforeIntegration2', type: VerySpecialBeforeIntegration) {
 }
 ----
 
+If you are going to instantiate or extend this task class yourself, make sure you've learned it's properties and methods.
+
 See also: link:Integration-tests-support[integration tests support].
