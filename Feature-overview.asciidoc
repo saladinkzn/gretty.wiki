@@ -51,6 +51,4 @@ Gretty automatically uses link:jetty.xml-support["jetty.xml"] and link:jetty-env
 Also gretty supports jetty link:Security-realms[security realms] out-of-the-box.
 
 == Integration tests support
-Gretty can start jetty before integration tests and stop it after.
- +
-See more information at link:Integration-tests-support[Integration tests support].
+Gretty link:Integration-tests-support[supports integration tests]: it starts jetty before integration tests and stop it after. Since version 0.0.22 Gretty link:Code-coverage-support[supports Jacoco code coverage] of web-app projects - both client-side and server-side. The resulting coverage information can be converted to report with the help of standard gradle task http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.tasks.JacocoReport.html[JacocoReport].
