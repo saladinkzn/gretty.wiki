@@ -169,6 +169,11 @@ NOTE: Passing myBeforeIntegrationTest as a parameter to JacocoReport.executionDa
 
 == Examples
 
-Gretty contains the complete and working example of client-side and server-side code coverage:
+Gretty contains the complete and working example of Jacoco code coverage:
 
+* Code coverage with standard Gretty tasks:
 https://github.com/akhikhl/gretty/tree/master/examples/jacocoExample
+* Code coverage with instantiated Gretty tasks:
+https://github.com/akhikhl/gretty/tree/master/examples/jacocoInstantiateTasks
+* Code coverage with link:Multiple-web-apps-introduction[Gretty farms]:
+https://github.com/akhikhl/gretty/tree/master/examples/farmJacoco
