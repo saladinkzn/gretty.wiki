@@ -169,7 +169,7 @@ NOTE: Passing myBeforeIntegrationTest as a parameter to JacocoReport.executionDa
 
 == Examples
 
-Gretty contains the complete and working example of Jacoco code coverage:
+Gretty contains the complete and working examples of Jacoco code coverage:
 
 * Code coverage with standard Gretty tasks:
 https://github.com/akhikhl/gretty/tree/master/examples/jacocoExample
