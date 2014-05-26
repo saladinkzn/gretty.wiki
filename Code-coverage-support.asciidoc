@@ -74,7 +74,7 @@ apply plugin: 'jacoco'
 Gretty-specific side effects of applying Jacoco plugin:
 
 * Jacoco plugin adds http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.plugins.JacocoTaskExtension.html[JacocoTaskExtension] to each jetty-start task of the given project - to jettyRun, jettyRunDebug, ... and, most importantly, to jettyBeforeIntegrationTest.
-* By default JacocoTaskExtension is enabled for jettyBeforeIntegrationTest and disabled for all other jetty-start tasks. Code coverage is not collected for the tasks with disabled JacocoTaskExtension. You can configure this, of course (see below).
+* By default JacocoTaskExtension is enabled for jettyBeforeIntegrationTest and disabled for all other jetty-start tasks. Code coverage is not collected for the tasks with disabled JacocoTaskExtension. You can configure this by setting `jettyRun.jacoco.enabled = true`.
 * Jacoco plugin apppends Jacoco-specific JVM-arguments to each jetty-start task.
 * When jetty-start task runs, Jacoco gathers code coverage to the file `"${project.buildDir}/jacoco/${task.name}.exec"` ("task.name" is the name of the jetty-start task). 
 * If you defined JacocoReport task, it creates a report from collected code coverage - html, xml or csv.
