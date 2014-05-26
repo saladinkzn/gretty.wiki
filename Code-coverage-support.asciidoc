@@ -167,6 +167,8 @@ NOTE: When instantiating JettyBeforeIntegrationTestTask and JettyAfterIntegratio
 
 NOTE: Passing myBeforeIntegrationTest as a parameter to JacocoReport.executionData is now simple: task already exists and Jacoco will correctly extract destinationFile from task's Jacoco extension.
 
+TIP: When instantiating JettyBeforeIntegrationTestTask and JettyAfterIntegrationTestTask classes yourself, you can use many nice features, like debugging, by setting up task properties. See more information in link:Gretty-task-classes#jettybeforeintegrationtesttask[JettyBeforeIntegrationTestTask] and link:Gretty-task-classes#jettyafterintegrationtesttask[JettyAfterIntegrationTestTask] class documentation.
+
 == Examples
 
 Gretty contains the complete and working examples of Jacoco code coverage:
