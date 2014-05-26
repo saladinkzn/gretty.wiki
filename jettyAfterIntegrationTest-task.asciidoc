@@ -12,7 +12,7 @@ WARNING: Internal task, please, don't invoke it on command line!
 
 == Instantiation and extension
 
-The object called jettyAfterIntegrationTest is actually an instance of link:Gretty-task-classes#jettybeforeintegrationtesttask[JettyAfterIntegrationTestTask] class, created and configured for you by Gretty. You can instantiate or even extend this class on your own:
+The object called jettyAfterIntegrationTest is actually an instance of link:Gretty-task-classes#jettyafterintegrationtesttask[JettyAfterIntegrationTestTask] class, created and configured for you by Gretty. You can instantiate or even extend this class on your own:
 
 [source,groovy]
 ----
