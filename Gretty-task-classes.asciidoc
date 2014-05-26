@@ -153,20 +153,21 @@ JettyRestart task has no dependencies.
 JettyBeforeIntegrationTestTask extends JettyStartTask. 
 JettyBeforeIntegrationTestTask starts Jetty server automatically before the designated integration test task.
 
-[IMPORTANT] 
-====
-When you are instantiating JettyBeforeIntegrationTestTask yourself, you must call the function setupIntegrationTestTaskDependencies() within the definition or right after the definition of the task:
+By default JettyBeforeIntegrationTestTask operates on the task named "integrationTest" defined in the same project. You can change this by calling `integrationTestTask` function:
 
 [source,groovy]
 ----
 import org.akhikhl.gretty.JettyBeforeIntegrationTestTask
 
+task('MyIntegrationTest') {
+  // ...
+}
+
 task('MyJettyBeforeIntegrationTest', type: JettyBeforeIntegrationTestTask) {
-  // set properties here ...
-  setupIntegrationTestTaskDependencies()
+  integrationTestTask 'MyIntegrationTest'
+  // ...
 }
 ----
-====
 
 === Properties
 
@@ -222,20 +223,21 @@ TBD
 JettyAfterIntegrationTestTask extends JettyStopTask. 
 JettyAfterIntegrationTestTask stops Jetty server automatically after the designated integration test task.
 
-[IMPORTANT] 
-====
-When you are instantiating JettyAfterIntegrationTestTask yourself, you must call the function setupIntegrationTestTaskDependencies() within the definition or right after the definition of the task:
+By default JettyAfterIntegrationTestTask operates on the task named "integrationTest" defined in the same project. You can change this by calling `integrationTestTask` function:
 
 [source,groovy]
 ----
 import org.akhikhl.gretty.JettyAfterIntegrationTestTask
 
+task('MyIntegrationTest') {
+  // ...
+}
+
 task('MyJettyAfterIntegrationTest', type: JettyAfterIntegrationTestTask) {
-  // set properties here ...
-  setupIntegrationTestTaskDependencies()
+  integrationTestTask 'MyIntegrationTest'
+  // ...
 }
 ----
-====
 
 === Properties
 
