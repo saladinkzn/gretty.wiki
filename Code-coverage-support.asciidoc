@@ -1,4 +1,4 @@
-Since version 0.0.22 Gretty supports http://www.eclemma.org/jacoco/index.html[Jacoco] code coverage tool. Particularly, Gretty provides a method for Jacoco instrumentation of web-app projects. The resulting coverage information can be converted to report with the help of standard gradle task http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.tasks.JacocoReport.html[JacocoReport]. Below are the details.
+Since version 0.0.22 Gretty supports http://www.eclemma.org/jacoco/index.html[Jacoco] instrumentation of web-app projects. The resulting coverage information can be converted to report with the help of standard gradle task http://www.gradle.org/docs/current/dsl/org.gradle.testing.jacoco.tasks.JacocoReport.html[JacocoReport]. Below are the details.
 
 Code coverage of web-apps consists of two parts:
 
