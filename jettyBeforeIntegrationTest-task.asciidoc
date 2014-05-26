@@ -11,4 +11,25 @@ link:Gretty-configuration#port[port] (default 8080).
 . Gradle script waits until jetty is online.
 . Gradle script proceeds to integration test task.
 
+The object called jettyBeforeIntegrationTest is actually an instance of link:Gretty-task-classes#jettybeforeintegrationtesttask[JettyBeforeIntegrationTestTask] class, created and configured for you by Gretty. You can instantiate or even extend this class on your own:
+
+[source,groovy]
+----
+apply plugin: 'gretty'
+
+import org.akhikhl.gretty.JettyBeforeIntegrationTestTask
+
+task('MyBeforeIntegration', type: JettyBeforeIntegrationTestTask) {
+  // ...
+}
+
+class VerySpecialBeforeIntegration extends JettyBeforeIntegrationTestTask {
+  // ...
+}
+
+task('MyBeforeIntegration2', type: VerySpecialBeforeIntegration) {
+  // ...
+}
+----
+
 See also: link:Integration-tests-support[integration tests support].
