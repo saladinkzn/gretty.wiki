@@ -78,6 +78,11 @@ See also: link:HTTPS-support[HTTPS support].
 | null
 | Absolute or relative path to the key-store, containing key and certificate for HTTPS connection. If sslKeyStorePath is not specified, all other SSL-related properties are ignored and HTTPS is auto-configured (if it is enabled). Relative path will be resolved relative to project.projectDir, project.webAppDir (default is "src/main/webapp"), "${project.buildDir}/classes/main", "${project.buildDir}/resources/main".
 
+| [[sslKeyStorePassword]] sslKeyStorePassword
+| String
+| null
+| Password for the key-store designated by property sslKeyStorePath. Password can be obfuscated, as described in http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html[official Jetty documentation]. If you are uncomfortable with saving passwords in the sources, consider using http://www.gradle.org/docs/current/userguide/build_environment.html#sec:gradle_configuration_properties[gradle.properties] or http://www.gradle.org/docs/current/userguide/init_scripts.html[gradle init scripts] for configuring password variables outside of project sources.
+
 | [[httpsIdleTimeout]] httpsIdleTimeout
 | int
 | null
