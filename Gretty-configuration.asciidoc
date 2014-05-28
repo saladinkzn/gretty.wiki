@@ -20,7 +20,7 @@ gretty tasks run with reasonable defaults.
 
 Gretty extension supports the following server-specific properties:
 
-[cols="1,1,1,6", options="header"]
+[cols="1,1,1,6a", options="header"]
 |===
 | Property
 | Type
@@ -30,12 +30,25 @@ Gretty extension supports the following server-specific properties:
 | [[jvmArgs]] jvmArgs
 | List<String>
 | []
-| Additional JVM arguments to Jetty process.
+| Additional JVM arguments to Jetty process. The following forms are equivalent:
+[source,groovy]
+----
+jvmArgs = ['aaa', 'bbb']
+jvmArgs 'aaa', 'bbb'
+jvmArg 'aaa', 'bbb'
+----
 
-| [[port]] port
+| [[host]] host
+| String
+| "localhost"
+| host is passed to Jetty connectors. If you use HTTPS, host must match CN of the subject DN of the certificate (if you use HTTPS-support#HTTPS-Auto-configuration[HTTP auto-configuration], this is ensured automatically).
+
+| [[httpPort]] httpPort
 | int
 | 8080
 | TCP-port used by Jetty for incoming HTTP-requests.
+
+| [[port]] port 3+| Same as httpPort
 
 | [[servicePort]] servicePort
 | int
