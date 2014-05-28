@@ -1,6 +1,8 @@
 Since version 0.0.23 Gretty link:HTTPS-support[supports HTTPS protocol] out-of-the-box.
 
-=== Simplest syntax
+== Auto-configured HTTPS
+
+=== Syntax
 
 [source,groovy]
 ----
@@ -9,7 +11,7 @@ gretty {
 }
 ----
 
-==== Effect
+=== Effect
 
 On first run:
 
@@ -30,6 +32,7 @@ On consequent runs:
 . Gretty starts Jetty server with two connectors: HTTP, listening to httpPort (default 8080) and HTTPS, listening to httpsPort (default 8443).
 
 When you open HTTPS page in the browser for the first time, you typically see the message:
+
 image::http://akhikhl.github.io/gretty/media/Connection_is_untrusted.png[]
 
 The message is caused by the fact that Gretty uses self-signed certificate, not chained to http://en.wikipedia.org/wiki/Certificate_authority[Certificate Authority (CA)].
@@ -37,5 +40,5 @@ After you click "I understand the risks" and accept the certificate, the web-bro
 
 [IMPORTANT]
 ====
-This is OK for development environment, but not OK for production
+Using self-signed certificate is OK for development environment, but not OK for production. 
 ====
