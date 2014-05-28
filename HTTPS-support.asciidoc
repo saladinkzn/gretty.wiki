@@ -15,7 +15,7 @@ gretty {
 }
 ----
 
-=== Effect
+=== Effects
 
 On first run:
 
