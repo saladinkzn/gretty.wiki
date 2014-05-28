@@ -63,9 +63,20 @@ See also: http://www.eclipse.org/jetty/documentation/current/configuring-connect
 
 | [[httpsEnabled]] httpsEnabled
 | boolean
-| true
+| false
 | When httpsEnabled is true, Gretty configures HTTPS connector for the designated httpsPort. Otherwise HTTPS protocol is disabled. Normally either httpEnabled or httpsEnabled should be true. +
 See also: link:HTTPS-support[HTTPS support].
+
+| [[httpsPort]] httpsPort
+| int
+| 8443
+| TCP-port used by Jetty for incoming HTTPS-requests. **Attention:** setting httpsPort alone is not enough to enable HTTPS protocol. You must set httpsEnabled=true.
+
+| [[httpsIdleTimeout]] httpsIdleTimeout
+| int
+| null
+| When not null, defines the time, in milliseconds, that the HTTPS connection can be idle before it is closed. +
+See also: http://www.eclipse.org/jetty/documentation/current/configuring-connectors.html[Jetty documentation, configuring connectors].
 
 | [[servicePort]] servicePort
 | int
