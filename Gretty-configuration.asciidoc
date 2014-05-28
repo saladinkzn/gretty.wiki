@@ -55,10 +55,17 @@ jvmArg 'aaa', 'bbb'
 
 | [[port]] port 3+| Same as httpPort
 
+| [[httpIdleTimeout]] httpIdleTimeout
+| int
+| null
+| When not null, defines the time, in milliseconds, that the HTTP connection can be idle before it is closed. +
+See also: http://www.eclipse.org/jetty/documentation/current/configuring-connectors.html[Jetty documentation, configuring connectors].
+
 | [[httpsEnabled]] httpsEnabled
 | boolean
 | true
-| When httpsEnabled is true, Gretty configures HTTPS connector for the designated httpsPort. Otherwise HTTPS protocol is disabled. Normally either httpEnabled or httpsEnabled should be true. See also: link:HTTPS-support[HTTPS support].
+| When httpsEnabled is true, Gretty configures HTTPS connector for the designated httpsPort. Otherwise HTTPS protocol is disabled. Normally either httpEnabled or httpsEnabled should be true. +
+See also: link:HTTPS-support[HTTPS support].
 
 | [[servicePort]] servicePort
 | int
