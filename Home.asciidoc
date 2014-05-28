@@ -11,11 +11,15 @@ link:Troubleshooting[]
 link:Switching-between-Jetty-and-servlet-API-versions[Switching between jetty and servlet-API versions] +
 link:Hot-deployment[Hot deployment] +
 link:Fast-reload[Fast reload] +
-link:Web-app-overlays[Web-app Overlays] +
+link:Web-app-overlays[Web-app overlays] +
+link:HTTPS-support[HTTPS support]
+
+=== Debugging and testing
+
 link:Debugger-support[Debugger support] +
-link:Logging[] +
 link:Integration-tests-support[Integration tests] +
-link:Code-coverage-support[Code coverage (jacoco) support]
+link:Code-coverage-support[Code coverage (jacoco) support] +
+link:Logging[]
 
 ==== JEE-specific
 
