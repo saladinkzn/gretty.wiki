@@ -32,7 +32,7 @@ Overlays are also fully supported when running inplace (without WAR) and when de
 
 == HTTPS support
 
-Since version 0.0.23 Gretty link:HTTPS-Support[supports HTTPS protocol] out-of-the-box. All you have to do is set property `httpsEnabled=true`. Gretty does all heavy-lifting for you: generates necessary cryptographic key, generates X.509 certificate, configures SSL-connector. Of course, you can fully customize HTTPS protocol via Gretty configuration properties or even via "jetty.xml".
+Since version 0.0.23 Gretty link:HTTPS-support[supports HTTPS protocol] out-of-the-box. All you have to do is set property `httpsEnabled=true`. Gretty does all heavy-lifting for you: generates necessary cryptographic key, generates X.509 certificate, configures SSL-connector. Of course, you can fully customize HTTPS protocol via Gretty configuration properties or even via "jetty.xml".
 
 == Debugger and integration tests support
 
