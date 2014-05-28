@@ -41,7 +41,7 @@ jvmArg 'aaa', 'bbb'
 | [[host]] host
 | String
 | "localhost"
-| host is passed to Jetty connectors. If you use HTTPS, host must match CN of the subject DN of the certificate (if you use HTTPS-support#HTTPS-Auto-configuration[HTTP auto-configuration], this is ensured automatically).
+| host is passed to Jetty connectors. If you use HTTPS, host must match CN of the subject DN of the certificate (if you use link:HTTPS-support#HTTPS-Auto-configuration[HTTP auto-configuration], this is ensured automatically).
 
 | [[httpPort]] httpPort
 | int
