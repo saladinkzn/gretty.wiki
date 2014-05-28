@@ -79,30 +79,32 @@ See also: link:HTTPS-support[HTTPS support].
 | [[sslKeyStorePath]] sslKeyStorePath
 | String or java.io.File
 | null
-| Absolute or relative path to the key-store, containing key and certificate for HTTPS connection. If sslKeyStorePath is not specified, all other SSL-related properties are ignored and HTTPS is auto-configured (if it is enabled). Relative path will be resolved relative to project.projectDir, project.webAppDir (default is "src/main/webapp"), project.sourceSets.main.output.files (defaults to [ "${project.buildDir}/classes/main", "${project.buildDir}/resources/main" ]).
+| Absolute or relative path to the key-store, containing key and certificate for HTTPS connection. If sslKeyStorePath is not specified, all other SSL-related properties are ignored and HTTPS is auto-configured (if it is enabled). +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
 
 | [[sslKeyStorePassword]] sslKeyStorePassword
 | String
 | null
-| Password for the key-store designated by property sslKeyStorePath. Password can be obfuscated, as described in http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html[official Jetty documentation]. +
-If you are uncomfortable with saving passwords in the sources, consider using http://www.gradle.org/docs/current/userguide/build_environment.html#sec:gradle_configuration_properties[gradle.properties] or http://www.gradle.org/docs/current/userguide/init_scripts.html[gradle init scripts] for configuring passwords outside of project tree.
+| Password for the key-store designated by property sslKeyStorePath. +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
 
 | [[sslKeyManagerPassword]] sslKeyManagerPassword
 | String
 | sslKeyStorePassword
-| Password for the key of this host, stored in key-store designated by property sslKeyStorePath. Password can be obfuscated, as described in http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html[official Jetty documentation]. +
-If you are uncomfortable with saving passwords in the sources, consider using http://www.gradle.org/docs/current/userguide/build_environment.html#sec:gradle_configuration_properties[gradle.properties] or http://www.gradle.org/docs/current/userguide/init_scripts.html[gradle init scripts] for configuring passwords outside of project tree.
+| Password for the key of this host, stored in key-store designated by property sslKeyStorePath. +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
 
 | [[sslTrustStorePath]] sslTrustStorePath
 | String or java.io.File
 | sslKeyStorePath
-| Absolute or relative path to the trust-store for HTTPS connection. Relative path will be resolved relative to project.projectDir, project.webAppDir (default is "src/main/webapp"), project.sourceSets.main.output.files (defaults to [ "${project.buildDir}/classes/main", "${project.buildDir}/resources/main" ]).
+| Absolute or relative path to the trust-store for HTTPS connection.  +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
 
 | [[sslKeyStorePassword]] sslKeyStorePassword
 | String
 | null
-| Password for the key-store designated by property sslKeyStorePath. Password can be obfuscated, as described in http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html[official Jetty documentation]. +
-If you are uncomfortable with saving passwords in the sources, consider using http://www.gradle.org/docs/current/userguide/build_environment.html#sec:gradle_configuration_properties[gradle.properties] or http://www.gradle.org/docs/current/userguide/init_scripts.html[gradle init scripts] for configuring passwords outside of project tree.
+| Password for the key-store designated by property sslKeyStorePath. +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
 
 | [[httpsIdleTimeout]] httpsIdleTimeout
 | int
