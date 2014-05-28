@@ -53,7 +53,10 @@ jvmArg 'aaa', 'bbb'
 | 8080
 | TCP-port used by Jetty for incoming HTTP-requests.
 
-| [[port]] port 3+| Same as httpPort
+| [[port]] port
+| int
+| 8080
+| This property is exactly the same as httpPort
 
 | [[httpIdleTimeout]] httpIdleTimeout
 | int
