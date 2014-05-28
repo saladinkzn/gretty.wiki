@@ -99,7 +99,7 @@ If you are uncomfortable with saving passwords in the sources, consider using ht
 | String
 | null
 | Password for the key-store designated by property sslKeyStorePath. Password can be obfuscated, as described in http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html[official Jetty documentation]. +
-If you are uncomfortable with saving passwords in the sources, consider using http://www.gradle.org/docs/current/userguide/build_environment.html#sec:gradle_configuration_properties[gradle.properties] or http://www.gradle.org/docs/current/userguide/init_scripts.html[gradle init scripts] for configuring password variables outside of project sources.
+If you are uncomfortable with saving passwords in the sources, consider using http://www.gradle.org/docs/current/userguide/build_environment.html#sec:gradle_configuration_properties[gradle.properties] or http://www.gradle.org/docs/current/userguide/init_scripts.html[gradle init scripts] for configuring passwords outside of project tree.
 
 | [[httpsIdleTimeout]] httpsIdleTimeout
 | int
