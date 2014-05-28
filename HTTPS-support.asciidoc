@@ -1,6 +1,8 @@
 Since version 0.0.23 Gretty link:HTTPS-support[supports HTTPS protocol] out-of-the-box.
 
-== Auto-configured HTTPS
+== HTTPS Auto-configuration
+
+Gretty provides very simple way to auto-configure HTTPS protocol. All you have to do is set `httpsEnabled=true` and launch Gretty start task. Upon successful start HTTPS is immediately available without any additional configuration.
 
 === Syntax
 
@@ -8,6 +10,8 @@ Since version 0.0.23 Gretty link:HTTPS-support[supports HTTPS protocol] out-of-t
 ----
 gretty {
   httpsEnabled = true
+  // optionally you can specify port. 8443 is the default.
+  // httpsPort = 443
 }
 ----
 
@@ -40,5 +44,33 @@ After you click "I understand the risks" and accept the certificate, the web-bro
 
 [IMPORTANT]
 ====
-Using self-signed certificate is OK for development environment, but not OK for production. 
+Using self-signed certificate is OK for development environment, but not OK for production. Please never use the generated key and certificate files outside of Gretty tasks!
 ====
+
+[IMPORTANT]
+====
+Saving passwords to the file system is inherently unsafe. Please never run Gretty with auto-configured HTTPS on production systems!
+====
+
+== HTTPS Manual configuration
+
+Gretty provides the way to specify specific http://docs.oracle.com/javase/8/docs/technotes/guides/security/jsse/JSSERefGuide.html#Stores[key-store and trust-store], so that pre-existing key and certificate are used.
+
+=== Syntax
+
+[source,groovy]
+----
+gretty {
+  sslKeyStorePath = '/some/path/keystore'
+  sslKeyStorePassword = 'someKeystorePassword'
+  sslKeyManagerPassword = 'someKeyManagerPassword'
+  sslTrustStorePath = '/another/path/trust_keystore'
+  sslTrustStorePassword = 'someTrustStorePassword'
+}
+----
+
+If sslKeyStorePath is not specified, all other SSL-related properties are ignored and HTTPS is auto-configured.
+
+sslKeyStorePath and sslTrustStorePath can be set to String or java.io.File. Relative paths will be resolved relative to project.projectDir, project.webAppDir (default is "src/main/webapp"), "${project.buildDir}/classes/main", "${project.buildDir}/resources/main".
+
+Passwords may be obfuscated, as described in http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html[official Jetty documentation]. If you are uncomfortable with saving passwords in the sources, consider using http://www.gradle.org/docs/current/userguide/build_environment.html#sec:gradle_configuration_properties[gradle.properties] or http://www.gradle.org/docs/current/userguide/init_scripts.html[gradle init scripts] for configuring password variables outside of project sources.
