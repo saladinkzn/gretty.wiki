@@ -20,16 +20,38 @@ Jetty before `integrationTest` task and stops it after.
 NOTE: Gretty does not define integration test task nor does it
 augment it in any way. All it does is start and stop Jetty.
 
-[TIP]
-====
-When your integration task supports http://www.gradle.org/docs/current/javadoc/org/gradle/process/JavaForkOptions.html[JavaForkOptions] interface (for example, when integration task is instance of http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] class), Gretty passes the following system properties:
+== Tunneling properties to test code
 
-* `gretty.port`
-* `gretty.contextPath`
-* `gretty.baseURI`
+When your integration task supports http://www.gradle.org/docs/current/javadoc/org/gradle/process/JavaForkOptions.html[JavaForkOptions] interface (for example, when integration task is instance of http://www.gradle.org/docs/current/javadoc/org/gradle/api/tasks/testing/Test.html[Test] class), Gretty passes the following system properties to the java process of integration task:
 
-to the java process of integration task. Your test code can access these properties via System.getProperty function. This allows to parametrize test code with Gretty-specific parameters.
-====
+[cols="1,3a", options="header"]
+|===
+| Property
+| Content/Purpose
+
+| gretty.contextPath
+| The context path of the current web-app project
+
+| gretty.httpPort
+| Currently used HTTP port, when HTTP protocol is enabled; null otherwise.
+
+| gretty.port
+| same as httpPort
+
+| gretty.httpBaseURI
+| `"http://${host}:${httpPort}${contextPath}"`, when HTTP protocol is enabled; null otherwise.
+
+| gretty.baseURI
+| same as gretty.httpBaseURI
+
+| gretty.httpsPort
+| Currently used HTTPS port, when HTTPS protocol is enabled; null otherwise.
+
+| gretty.httpsBaseURI
+| `"http://${host}:${httpsPort}${contextPath}"`, when HTTPS protocol is enabled; null otherwise.
+|===
+
+Your test code can access these properties via System.getProperty function. This allows to parametrize test code with Gretty-specific parameters.
 
 == Workflow
 
