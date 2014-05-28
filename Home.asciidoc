@@ -12,7 +12,10 @@ link:Switching-between-Jetty-and-servlet-API-versions[Switching between jetty an
 link:Hot-deployment[Hot deployment] +
 link:Fast-reload[Fast reload] +
 link:Web-app-overlays[Web-app overlays] +
-link:HTTPS-support[HTTPS support]
+link:HTTPS-support[HTTPS support] +
+link:Gretty-configuration[Gretty configuration] +
+link:Gretty-tasks[Gretty tasks] +
+link:Gretty-task-classes[Gretty task classes]
 
 === Debugging and testing
 
@@ -32,15 +35,6 @@ link:Web-fragments-support[Web fragments support]
 link:Security-realms[Security Realms] +
 link:jetty.xml-support[jetty.xml support] +
 link:jetty-env.xml-support[jetty-env.xml support]
-
-==== Basic configuration
-
-link:Gretty-configuration[Gretty configuration]
-
-==== Basic tasks
-
-link:Gretty-tasks[Gretty tasks] +
-link:Gretty-task-classes[Gretty task classes]
 
 === Multiple web-apps
 
