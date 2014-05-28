@@ -17,7 +17,8 @@ farm {
 
 == Server-specific properties
 
-[cols="1,1,1,6", options="header"]
+
+[cols="1,1,1,10", options="header"]
 |===
 | Property
 | Type
@@ -29,10 +30,79 @@ farm {
 | []
 | Additional JVM arguments to Jetty process.
 
-| [[port]] port
+| [[host]] host
+| String
+| "localhost"
+| host is passed to Jetty connectors. If you use HTTPS, host must match CN of the subject DN of the certificate (if you use link:HTTPS-support#HTTPS-Auto-configuration[HTTP auto-configuration], this is ensured automatically).
+
+| [[httpEnabled]] httpEnabled
+| boolean
+| true
+| When httpEnabled is true, Gretty configures HTTP connector for the designated httpPort. Otherwise HTTP protocol is disabled. Normally either httpEnabled or httpsEnabled should be true.
+
+| [[httpPort]] httpPort
 | int
 | 8080
 | TCP-port used by Jetty for incoming HTTP-requests.
+
+| [[port]] port
+| int
+| 8080
+| This property is exactly the same as httpPort
+
+| [[httpIdleTimeout]] httpIdleTimeout
+| int
+| null
+| When not null, defines the time, in milliseconds, that the HTTP connection can be idle before it is closed. +
+See also: http://www.eclipse.org/jetty/documentation/current/configuring-connectors.html[Jetty documentation, configuring connectors].
+
+| [[httpsEnabled]] httpsEnabled
+| boolean
+| false
+| When httpsEnabled is true, Gretty configures HTTPS connector for the designated httpsPort. Otherwise HTTPS protocol is disabled. Normally either httpEnabled or httpsEnabled should be true. +
+See also: link:HTTPS-support[HTTPS support].
+
+| [[httpsPort]] httpsPort
+| int
+| 8443
+| TCP-port used by Jetty for incoming HTTPS-requests. +
+**Attention:** setting httpsPort alone is not enough to enable HTTPS protocol. You must set httpsEnabled=true in order to enable HTTPS.
+
+| [[sslKeyStorePath]] sslKeyStorePath
+| String or java.io.File
+| null
+| Absolute or relative path to the key-store, containing key and certificate for HTTPS connection. If sslKeyStorePath is not specified, all other SSL-related properties are ignored and HTTPS is auto-configured (if it is enabled). +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
+
+| [[sslKeyStorePassword]] sslKeyStorePassword
+| String
+| null
+| Password for the key-store designated by property sslKeyStorePath. +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
+
+| [[sslKeyManagerPassword]] sslKeyManagerPassword
+| String
+| sslKeyStorePassword
+| Password for the key of this host, stored in key-store designated by property sslKeyStorePath. +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
+
+| [[sslTrustStorePath]] sslTrustStorePath
+| String or java.io.File
+| sslKeyStorePath
+| Absolute or relative path to the trust-store for HTTPS connection.  +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
+
+| [[sslKeyStorePassword]] sslKeyStorePassword
+| String
+| null
+| Password for the key-store designated by property sslKeyStorePath. +
+See also: link:HTTPS-support#https-manual-configuration[HTTPS manual configuration]
+
+| [[httpsIdleTimeout]] httpsIdleTimeout
+| int
+| null
+| When not null, defines the time, in milliseconds, that the HTTPS connection can be idle before it is closed. +
+See also: http://www.eclipse.org/jetty/documentation/current/configuring-connectors.html[Jetty documentation, configuring connectors].
 
 | [[servicePort]] servicePort
 | int
