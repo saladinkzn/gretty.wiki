@@ -29,13 +29,11 @@ On consequent runs:
 . Gretty uses key-store "${project.buildDir}/ssl/keystore" for configuring HTTPS-connector
 . Gretty starts Jetty server with two connectors: HTTP, listening to httpPort (default 8080) and HTTPS, listening to httpsPort (default 8443).
 
-[NOTE]
-====
-When you open HTTPS page in browser for the first time, you typically see the message:
-http://akhikhl.github.io/gretty/media/Connection_is_untrusted.png
+When you open HTTPS page in the browser for the first time, you typically see the message:
+image::http://akhikhl.github.io/gretty/media/Connection_is_untrusted.png[]
+
 The message is caused by the fact that Gretty uses self-signed certificate, not chained to http://en.wikipedia.org/wiki/Certificate_authority[Certificate Authority (CA)].
 After you click "I understand the risks" and accept the certificate, the web-browser shows your web-app.
-====
 
 [IMPORTANT]
 ====
