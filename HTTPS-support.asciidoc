@@ -89,7 +89,7 @@ sslTrustStorePath defaults to sslKeyStorePath.
 
 sslTrustStorePassword defaults to sslKeyStorePassword.
 
-sslKeyStorePath and sslTrustStorePath can be set to String or java.io.File. Relative paths will be resolved relative to project.projectDir, project.webAppDir (default is "src/main/webapp"), "${project.buildDir}/classes/main", "${project.buildDir}/resources/main".
+sslKeyStorePath and sslTrustStorePath can be set to String or java.io.File. Relative paths will be resolved relative to project.projectDir, project.webAppDir (default is "src/main/webapp"), project.sourceSets.main.output.files (defaults to [ "${project.buildDir}/classes/main", "${project.buildDir}/resources/main" ]).
 
 Passwords may be obfuscated, as described in http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html[official Jetty documentation]. If you are uncomfortable with saving passwords in the sources, consider using http://www.gradle.org/docs/current/userguide/build_environment.html#sec:gradle_configuration_properties[gradle.properties] or http://www.gradle.org/docs/current/userguide/init_scripts.html[gradle init scripts] for configuring password variables outside of project sources.
 
