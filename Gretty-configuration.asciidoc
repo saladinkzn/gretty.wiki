@@ -20,7 +20,7 @@ gretty tasks run with reasonable defaults.
 
 Gretty extension supports the following server-specific properties:
 
-[cols="1,1,1,10a", options="header"]
+[cols="1,1,1,10", options="header"]
 |===
 | Property
 | Type
@@ -30,13 +30,7 @@ Gretty extension supports the following server-specific properties:
 | [[jvmArgs]] jvmArgs
 | List<String>
 | []
-| Additional JVM arguments to Jetty process. The following forms are equivalent:
-[source,groovy]
-----
-jvmArgs = ['aaa', 'bbb']
-jvmArgs 'aaa', 'bbb'
-jvmArg 'aaa', 'bbb'
-----
+| Additional JVM arguments to Jetty process.
 
 | [[host]] host
 | String
