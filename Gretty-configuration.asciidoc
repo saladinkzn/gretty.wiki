@@ -43,12 +43,22 @@ jvmArg 'aaa', 'bbb'
 | "localhost"
 | host is passed to Jetty connectors. If you use HTTPS, host must match CN of the subject DN of the certificate (if you use link:HTTPS-support#HTTPS-Auto-configuration[HTTP auto-configuration], this is ensured automatically).
 
+| [[httpEnabled]] httpEnabled
+| boolean
+| true
+| When httpEnabled is true, Gretty configures HTTP connector for the designated httpPort. Otherwise HTTP protocol is disabled. Normally either httpEnabled or httpsEnabled should be true.
+
 | [[httpPort]] httpPort
 | int
 | 8080
 | TCP-port used by Jetty for incoming HTTP-requests.
 
 | [[port]] port 3+| Same as httpPort
+
+| [[httpsEnabled]] httpsEnabled
+| boolean
+| true
+| When httpsEnabled is true, Gretty configures HTTPS connector for the designated httpsPort. Otherwise HTTPS protocol is disabled. Normally either httpEnabled or httpsEnabled should be true. See also: link:HTTPS-support[HTTPS support].
 
 | [[servicePort]] servicePort
 | int
