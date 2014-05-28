@@ -52,6 +52,11 @@ Using self-signed certificate is OK for development environment, but not OK for 
 Saving passwords to the file system is inherently unsafe. Please never run Gretty with auto-configured HTTPS on production systems!
 ====
 
+[TIP]
+====
+"build/ssl" directory is preserved between Jetty runs, so that the same key and certificate are repeatedly used in development. Of course, you can delete the directory "build/ssl" - it will be recreated the next time you start Gretty. If you deleted it, you'll see a message "Connection is untrusted" again.
+====
+
 == HTTPS Manual configuration
 
 Gretty provides the way to specify http://docs.oracle.com/javase/8/docs/technotes/guides/security/jsse/JSSERefGuide.html#Stores[key-store and trust-store], so that pre-existing key and certificate are used.
