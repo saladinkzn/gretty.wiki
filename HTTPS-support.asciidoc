@@ -54,7 +54,12 @@ Saving passwords to the file system is inherently unsafe. Please never run Grett
 
 [TIP]
 ====
-"build/ssl" directory is preserved between Jetty runs, so that the same key and certificate are repeatedly used in development. Of course, you can delete the directory "build/ssl" - it will be recreated the next time you start Gretty. If you deleted it, you'll see a message "Connection is untrusted" again.
+"${project.buildDir}/ssl" directory is preserved between Jetty runs, so that the same key and certificate are repeatedly used in development. Of course, you can delete the directory "${project.buildDir}/ssl" - it will be recreated on the next run. If you delete it, you'll see a message "Connection is untrusted" again.
+====
+
+[TIP]
+====
+The self-signed certificate has issuer-DN "CN=gretty-issuer, OU=None, O=Gretty, L=None, C=None", under which it can be easily found and deleted in the browser settings.
 ====
 
 == HTTPS Manual configuration
