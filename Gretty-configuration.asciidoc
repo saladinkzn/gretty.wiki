@@ -20,7 +20,7 @@ gretty tasks run with reasonable defaults.
 
 Gretty extension supports the following server-specific properties:
 
-[cols="1,1,1,6a", options="header"]
+[cols=",,,a", options="header"]
 |===
 | Property
 | Type
