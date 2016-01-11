@@ -1,0 +1,1 @@
+[Getting started](https://github.com/saladinkzn/gretty/wiki/Getting started)

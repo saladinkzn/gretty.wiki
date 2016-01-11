@@ -1,3 +1,0 @@
-Attention: Gretty documentation has moved from project's wiki to it's own site:
-
-http://akhikhl.github.io/gretty-doc/
